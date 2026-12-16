@@ -29,15 +29,20 @@
 
   /* Highlight the link whose section is in view (home page nav, docs sidebar) */
   if ('IntersectionObserver' in window) {
+    var norm = function (p) { return p.replace(/index\.html$/, ''); };
+    var here = norm(location.pathname);
+    var navLinks = Array.prototype.filter.call(document.querySelectorAll('.nav-links a[href*="#"]'), function (a) {
+      return a.hash && norm(a.pathname) === here;
+    });
     var groups = [
-      { links: document.querySelectorAll('.nav-links a[href^="#"]') },
+      { links: navLinks },
       { links: document.querySelectorAll('.docs-toc a[href^="#"]') }
     ];
     groups.forEach(function (group) {
       var map = {};
       var targets = [];
       group.links.forEach(function (a) {
-        var el = document.getElementById(a.getAttribute('href').slice(1));
+        var el = document.getElementById(a.hash.slice(1));
         if (el) { map[el.id] = a; targets.push(el); }
       });
       if (!targets.length) return;
