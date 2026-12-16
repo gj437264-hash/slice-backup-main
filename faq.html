@@ -35,7 +35,8 @@
       <a href="docs.html">Docs</a>
       <a href="faq.html" class="active">FAQ</a>
       <a href="changelog.html">Changelog</a>
-      <a class="nav-gh" href="https://github.com/gj437264-hash/slice-backup">GitHub</a>
+      <a href="https://github.com/gj437264-hash/slice-backup">GitHub</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a>
     </nav>
   </div>
 </header>
@@ -44,7 +45,7 @@
 <div class="wrap page-head">
   <span class="eyebrow">FAQ</span>
   <h1>Frequently asked questions</h1>
-  <p>Can't find your answer here? Check the <a href="docs.html">full documentation</a> or ask in <a href="https://github.com/gj437264-hash/slice-backup/issues">GitHub Issues</a>.</p>
+  <p>Can't find your answer here? Check the <a href="docs.html">full documentation</a> or ask in the <a href="https://wordpress.org/support/plugin/slice-backup/">WordPress.org support forum</a> or <a href="https://github.com/gj437264-hash/slice-backup/issues">GitHub Issues</a>.</p>
 </div>
 
 <div class="wrap section">
@@ -80,11 +81,11 @@
     </details>
     <details class="faq">
       <summary>A restore went wrong &mdash; can I undo it?</summary>
-      <p class="faq-a">Yes, as of 1.1.0. Restores stage changes and keep a safety copy of what was there before. Undo it from the Restore tab, or run <code>wp slice-backup rollback undo</code>. See <a href="docs.html#rollback">Rollback &amp; safety copy</a>.</p>
+      <p class="faq-a">Yes (since 1.1.0). The safety copy of the replaced database, plugins and themes is kept for 7 days; uploads, WordPress core and translations are copied in place and can't be undone. Restores stage changes and keep a safety copy of what was there before. Undo it from the Restore tab, or run <code>wp slice-backup rollback undo</code>. See <a href="docs.html#rollback">Rollback &amp; safety copy</a>.</p>
     </details>
     <details class="faq">
       <summary>What if my site uses a different PHP version than the backup was made on?</summary>
-      <p class="faq-a">Slice Backup checks plugin and theme compatibility against the destination's PHP version before activating anything. An incompatible plugin is deactivated (files kept); an incompatible theme falls back to a default theme. See <a href="docs.html#restoring">Restoring &amp; migrating</a>.</p>
+      <p class="faq-a">Slice Backup checks plugin and theme compatibility against the destination's PHP version before restoring. Incompatible plugins and themes are listed in the restore report. If you tick the option on the restore screen (or pass <code>--isolate</code> in WP-CLI), incompatible plugins are deactivated (files kept) and the site switches to an already-installed theme. Nothing changes unless you opt in. See <a href="docs.html#restoring">Restoring &amp; migrating</a>.</p>
     </details>
   </div>
 </div>
@@ -119,7 +120,7 @@
 <footer class="footer">
   <div class="wrap foot-row">
     <p>Slice Backup is open source, released under GPL v2 or later.</p>
-    <p><a href="index.html">Home</a><a href="docs.html">Documentation</a><a href="changelog.html">Changelog</a><a href="https://github.com/gj437264-hash/slice-backup">Source</a><a href="https://github.com/gj437264-hash/slice-backup/issues">Issues</a></p>
+    <p><a href="index.html">Home</a><a href="docs.html">Documentation</a><a href="changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a><a href="https://wordpress.org/support/plugin/slice-backup/">Support</a><a href="https://github.com/gj437264-hash/slice-backup">Source</a><a href="https://github.com/gj437264-hash/slice-backup/issues">Issues</a></p>
   </div>
 </footer>
 </body>
