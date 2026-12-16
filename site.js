@@ -73,3 +73,37 @@
     update();
   }
 })();
+
+/* Screenshot lightbox: opens in place, closes with the button, Esc or a click outside the image.
+   Without JS or <dialog> support the thumbnail still links to the full-size image. */
+(function () {
+  'use strict';
+  var shots = document.querySelectorAll('.shot a');
+  if (!shots.length || typeof HTMLDialogElement === 'undefined') return;
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.setAttribute('aria-label', 'Screenshot preview');
+  dlg.innerHTML = '<div class="lightbox-inner"><button type="button" class="lightbox-close">Close &times;</button><img alt=""><p></p></div>';
+  document.body.appendChild(dlg);
+  var img = dlg.querySelector('img');
+  var cap = dlg.querySelector('p');
+  var inner = dlg.querySelector('.lightbox-inner');
+
+  shots.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; /* keep "open in new tab" working */
+      e.preventDefault();
+      var thumb = a.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = thumb ? thumb.alt : '';
+      var fc = a.parentNode.querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : '';
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.lightbox-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) {
+    if (!inner.contains(e.target) || e.target === inner) dlg.close();
+  });
+})();
