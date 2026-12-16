@@ -26,7 +26,8 @@
       <a href="docs.html" class="active">Docs</a>
       <a href="faq.html">FAQ</a>
       <a href="changelog.html">Changelog</a>
-      <a class="nav-gh" href="https://github.com/gj437264-hash/slice-backup">GitHub</a>
+      <a href="https://github.com/gj437264-hash/slice-backup">GitHub</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a>
     </nav>
   </div>
 </header>
@@ -35,7 +36,7 @@
 <div class="wrap page-head">
   <span class="eyebrow">Documentation</span>
   <h1>Everything about running Slice Backup</h1>
-  <p>Installation, the admin screens, WP-CLI commands, the REST API, developer hooks and the security model &mdash; all in one place. This reflects <strong>version 1.1.0</strong>.</p>
+  <p>Installation, the admin screens, WP-CLI commands, the REST API, developer hooks and the security model &mdash; all in one place. This reflects <strong>version 1.1.4</strong>, the release available on <a href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a>.</p>
 </div>
 
 <div class="wrap docs-layout">
@@ -66,10 +67,10 @@
 
 <section id="getting-started">
   <h2>Getting started</h2>
-  <p>Slice Backup requires <strong>WordPress 6.2+</strong> (tested to 7.1) and <strong>PHP 7.4+</strong>. It is a single plugin with no required add-ons.</p>
+  <p>Slice Backup requires <strong>WordPress 6.2+</strong> (tested up to 7.2) and <strong>PHP 7.4+</strong>. It is a single plugin with no required add-ons.</p>
   <h3>Install</h3>
   <ol>
-    <li>Download the <a href="https://github.com/gj437264-hash/slice-backup/archive/refs/heads/main.zip">plugin .zip</a>, or install it from <strong>Plugins &rarr; Add New &rarr; Upload Plugin</strong>.</li>
+    <li>In your dashboard go to <strong>Plugins &rarr; Add New</strong>, search for <strong>Slice Backup</strong>, then click <strong>Install Now</strong>. You can also get it from the <a href="https://wordpress.org/plugins/slice-backup/">WordPress.org plugin directory</a>. Requires WordPress 6.2+ and PHP 7.4+.</li>
     <li>Activate it. On Multisite, <strong>network-activate</strong> it instead.</li>
     <li>Open <strong>Tools &gt; Slice Backup</strong> (on Multisite: <strong>Network Admin &gt; Slice Backup</strong>).</li>
   </ol>
@@ -111,25 +112,25 @@
   <h3>Table prefix differences</h3>
   <p>If the backup's table prefix differs from the destination's (for example restoring a multisite subsite as a standalone install), the prefix is rewritten automatically during restore.</p>
   <h3>PHP compatibility protection</h3>
-  <p>Before activating anything, Slice Backup checks the destination's PHP version against the plugins and theme in the bundle:</p>
+  <p>Before restoring, Slice Backup checks the destination's PHP version against the plugins and theme in the bundle and lists the result in a downloadable report. Nothing is deactivated or switched unless you tick that option on the restore screen (or pass <code>--isolate</code> in WP-CLI). With the option on:</p>
   <ul>
-    <li>A plugin that would crash on this PHP version is <strong>deactivated</strong> in the database (its files are kept, so you can decide what to do with it later).</li>
-    <li>An incompatible active theme <strong>falls back</strong> to an installed default theme (or downloads one) instead of leaving the site unthemed.</li>
+    <li>A plugin that would crash on this PHP version is <strong>deactivated</strong> (its files are kept, so you can decide what to do with it later).</li>
+    <li>An incompatible active theme is replaced by a theme that is <strong>already installed</strong>. Slice Backup never downloads a theme.</li>
     <li>Everything that was changed is listed in the restore report.</li>
   </ul>
-  <p>This is why a restore to a server with a different PHP version typically still leaves you with a working, logged-out-but-browsable site instead of a fatal error.</p>
+  <p>This lets a restore to a server with a different PHP version leave you with a working, browsable site instead of a fatal error.</p>
   <h3>Damaged archives</h3>
   <p>If an archive entry can't be read, extraction logs a warning, skips that entry, and restoration continues with everything else instead of aborting the whole restore.</p>
   <div class="callout callout-info"><strong>You'll likely be logged out.</strong> A database restore replaces users and session data, so existing sessions usually become invalid. Log back in with an account from the restored site once the job finishes &mdash; the restore itself keeps running in the background regardless.</div>
 </section>
 
 <section id="rollback">
-  <h2>Rollback &amp; safety copy <span class="pill">New in 1.1.0</span></h2>
+  <h2>Rollback &amp; safety copy <span class="pill">Since 1.1.0</span></h2>
   <p>Restores are now atomic: the new database and plugin/theme files are staged first, then switched in, while a safety copy of what was there before is kept on disk.</p>
   <ul>
     <li>If a step crashes partway (out of memory, a host time limit), it's detected and retried in smaller pieces instead of repeating indefinitely or leaving a half-applied restore.</li>
     <li>After a restore finishes, you can <strong>undo it</strong> from the Restore tab, or discard the safety copy once you're confident the restore is good.</li>
-    <li>Every restore produces a detailed, downloadable report of what happened and any follow-up action needed (for example, plugins that were deactivated).</li>
+    <li>Every restore produces a detailed, downloadable report of what happened and any follow-up action needed (for example, plugins that are incompatible with this PHP version).</li>
   </ul>
   <p>From WP-CLI:</p>
   <pre><code>wp slice-backup rollback          <span class="c"># shows safety-copy status</span>
@@ -138,7 +139,7 @@ wp slice-backup rollback discard  <span class="c"># deletes the safety copy</spa
 </section>
 
 <section id="link-import">
-  <h2>Import from a share link <span class="pill">New in 1.1.0</span></h2>
+  <h2>Import from a share link <span class="pill">Since 1.1.0</span></h2>
   <p>You can fetch a bundle directly into the backup folder from a publicly-shared link, without downloading it to your computer first. Supported sources:</p>
   <ul>
     <li>Google Drive (<code>drive.google.com</code>, <code>docs.google.com</code>)</li>
@@ -316,7 +317,7 @@ add_action( 'slice_backup_after_restore', function () {
 <footer class="footer">
   <div class="wrap foot-row">
     <p>Slice Backup is open source, released under GPL v2 or later.</p>
-    <p><a href="index.html">Home</a><a href="faq.html">FAQ</a><a href="changelog.html">Changelog</a><a href="https://github.com/gj437264-hash/slice-backup">Source</a><a href="https://github.com/gj437264-hash/slice-backup/issues">Issues</a></p>
+    <p><a href="index.html">Home</a><a href="faq.html">FAQ</a><a href="changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a><a href="https://wordpress.org/support/plugin/slice-backup/">Support</a><a href="https://github.com/gj437264-hash/slice-backup">Source</a><a href="https://github.com/gj437264-hash/slice-backup/issues">Issues</a></p>
   </div>
 </footer>
 </body>
