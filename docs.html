@@ -3,11 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Documentation — Slice Backup</title>
-  <meta name="description" content="Full documentation for Slice Backup: installation, creating backups, restoring and migrating, rollback, cloud storage setup, scheduling, site-to-site transfer, encryption, WP-CLI, REST API, hooks and security.">
+  <title>Slice Backup Docs – Backup, Restore, Migration &amp; WP-CLI</title>
+  <meta name="description" content="Slice Backup documentation: install, create backups, restore and migrate, roll back, set up S3/SFTP/Dropbox storage, schedule, encrypt, WP-CLI, REST API and hooks.">
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/docs.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Slice Backup Docs – Backup, Restore, Migration &amp; WP-CLI">
+  <meta property="og:description" content="Slice Backup documentation: install, create backups, restore and migrate, roll back, set up S3/SFTP/Dropbox storage, schedule, encrypt, WP-CLI, REST API and hooks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/docs.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slice Backup Docs – Backup, Restore, Migration &amp; WP-CLI">
+  <meta name="twitter:description" content="Slice Backup documentation: install, create backups, restore and migrate, roll back, set up S3/SFTP/Dropbox storage, schedule, encrypt, WP-CLI, REST API and hooks.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
   <meta name="theme-color" content="#2f5bea">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232F5BEA'/><path d='M22 40h56M22 60h56' stroke='white' stroke-width='9' stroke-linecap='round'/></svg>">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/docs.html#webpage",
+        "url": "https://gj437264-hash.github.io/slice-backup-main/docs.html",
+        "name": "Documentation – Slice Backup",
+        "isPartOf": {"@type": "WebSite", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/"},
+        "about": {"@type": "SoftwareApplication", "name": "Slice Backup", "url": "https://wordpress.org/plugins/slice-backup/"},
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://gj437264-hash.github.io/slice-backup-main/docs.html"}
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -20,10 +63,12 @@
 <header class="nav">
   <div class="wrap nav-row">
     <a class="brand" href="index.html">Slice Backup</a>
-    <nav class="nav-links" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
       <a href="index.html#problems">Why it works</a>
       <a href="index.html#features">Features</a>
-      <a href="docs.html" class="active">Docs</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="docs.html" aria-current="page">Docs</a>
       <a href="faq.html">FAQ</a>
       <a href="changelog.html">Changelog</a>
       <a href="https://github.com/gj437264-hash/slice-backup">GitHub</a>
@@ -34,7 +79,7 @@
 
 <main id="main">
 <div class="wrap page-head">
-  <span class="eyebrow">Documentation</span>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Documentation</span></nav>
   <h1>Everything about running Slice Backup</h1>
   <p>Installation, the admin screens, WP-CLI commands, the REST API, developer hooks and the security model &mdash; all in one place. This reflects <strong>version 1.1.4</strong>, the release available on <a href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a>.</p>
 </div>
@@ -320,5 +365,6 @@ add_action( 'slice_backup_after_restore', function () {
     <p><a href="index.html">Home</a><a href="faq.html">FAQ</a><a href="changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a><a href="https://wordpress.org/support/plugin/slice-backup/">Support</a><a href="https://github.com/gj437264-hash/slice-backup">Source</a><a href="https://github.com/gj437264-hash/slice-backup/issues">Issues</a></p>
   </div>
 </footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 </body>
 </html>

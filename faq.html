@@ -3,37 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FAQ — Slice Backup</title>
-  <meta name="description" content="Frequently asked questions about Slice Backup: pricing, encryption passphrases, scheduled backups, where backups are stored, restores, and what happens on uninstall.">
+  <title>Slice Backup FAQ – Pricing, Encryption &amp; Restores</title>
+  <meta name="description" content="Answers about Slice Backup: pricing, encryption passphrases, scheduled backups, where backups are stored, undoing a restore, PHP compatibility and uninstalling.">
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/faq.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Slice Backup FAQ – Pricing, Encryption &amp; Restores">
+  <meta property="og:description" content="Answers about Slice Backup: pricing, encryption passphrases, scheduled backups, where backups are stored, undoing a restore, PHP compatibility and uninstalling.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/faq.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slice Backup FAQ – Pricing, Encryption &amp; Restores">
+  <meta name="twitter:description" content="Answers about Slice Backup: pricing, encryption passphrases, scheduled backups, where backups are stored, undoing a restore, PHP compatibility and uninstalling.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
   <meta name="theme-color" content="#2f5bea">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232F5BEA'/><path d='M22 40h56M22 60h56' stroke='white' stroke-width='9' stroke-linecap='round'/></svg>">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type": "Question", "name": "Do I need to pay for anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. Slice Backup is free and includes all of its features. Cloud storage is billed separately by the storage provider under your own account."}},
-      {"@type": "Question", "name": "What happens if I lose the encryption passphrase?", "acceptedAnswer": {"@type": "Answer", "text": "An encrypted backup cannot be opened without its passphrase, and Slice Backup cannot recover a lost one. Keep it somewhere safe."}},
-      {"@type": "Question", "name": "Do scheduled backups run if nobody visits the site?", "acceptedAnswer": {"@type": "Answer", "text": "Scheduled backups use WP-Cron, which is normally triggered by site visits. For low-traffic sites, configure a real server cron job to call wp-cron.php periodically."}},
-      {"@type": "Question", "name": "Will I be logged out after a restore?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, because a database restore replaces users and session data. Log back in with an account from the restored site once the job finishes."}}
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/faq.html#webpage",
+        "url": "https://gj437264-hash.github.io/slice-backup-main/faq.html",
+        "name": "FAQ – Slice Backup",
+        "isPartOf": {"@type": "WebSite", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/"},
+        "about": {"@type": "SoftwareApplication", "name": "Slice Backup", "url": "https://wordpress.org/plugins/slice-backup/"},
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://gj437264-hash.github.io/slice-backup-main/faq.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/faq.html#faq",
+        "mainEntity": [
+        {"@type": "Question", "name": "Do I need to pay for anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. Slice Backup is free and open source (GPL v2 or later), and every feature is built in — there are no paid add-ons, license keys, or a Slice Backup cloud account. Cloud storage itself (S3, Dropbox, SFTP hosting, etc.) is billed separately by that provider under your own account. The settings screen links to each provider's pricing page."}},
+        {"@type": "Question", "name": "Does Slice Backup send my data anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Only to destinations you explicitly configure: your own cloud storage, SFTP server, or Dropbox app; another WordPress site you created a transfer key for; your notification email address; or your webhook URL. Slice Backup does not send backup data to its authors."}},
+        {"@type": "Question", "name": "Do scheduled backups run if nobody visits the site?", "acceptedAnswer": {"@type": "Answer", "text": "Scheduled backups use WP-Cron, which WordPress normally triggers on site visits. For low-traffic sites, set up a real server cron job to call wp-cron.php every few minutes so the schedule keeps firing. The System tab will also warn you when a scheduled backup is running late."}},
+        {"@type": "Question", "name": "Where are backups stored?", "acceptedAnswer": {"@type": "Answer", "text": "Temporary and local backup files live in wp-content/uploads/slice-backup-temp/. If cloud storage is configured, a copy is also stored in your configured bucket, SFTP folder, or Dropbox App folder."}},
+        {"@type": "Question", "name": "Will I be logged out after a restore?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes — a database restore replaces the site's users and session data, so existing sessions can become invalid. Log back in using an account from the restored site once the job completes. The restore process itself keeps running in the background regardless of whether you're logged in to watch it."}},
+        {"@type": "Question", "name": "A restore went wrong — can I undo it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes (since 1.1.0). The safety copy of the replaced database, plugins and themes is kept for 7 days; uploads, WordPress core and translations are copied in place and can't be undone. Restores stage changes and keep a safety copy of what was there before. Undo it from the Restore tab, or run wp slice-backup rollback undo. See Rollback & safety copy."}},
+        {"@type": "Question", "name": "What if my site uses a different PHP version than the backup was made on?", "acceptedAnswer": {"@type": "Answer", "text": "Slice Backup checks plugin and theme compatibility against the destination's PHP version before restoring. Incompatible plugins and themes are listed in the restore report. If you tick the option on the restore screen (or pass --isolate in WP-CLI), incompatible plugins are deactivated (files kept) and the site switches to an already-installed theme. Nothing changes unless you opt in. See Restoring & migrating."}},
+        {"@type": "Question", "name": "What happens if I lose the encryption passphrase?", "acceptedAnswer": {"@type": "Answer", "text": "An encrypted backup cannot be opened without its passphrase. Keep your encryption passphrase somewhere safe — Slice Backup cannot recover a lost one, by design: that's what makes the encryption meaningful."}},
+        {"@type": "Question", "name": "Where is the passphrase stored?", "acceptedAnswer": {"@type": "Answer", "text": "If you save it in the plugin's settings, it's encrypted using your site's own WordPress security keys and never stored in plain text. You can instead avoid storing it in the database entirely by defining SLICE_BACKUP_ENCRYPTION_PASSPHRASE in wp-config.php."}},
+        {"@type": "Question", "name": "What happens to my backups when I delete the plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Settings, scheduled tasks and temporary files are removed. Backup bundles are kept by default, and cloud backups are never deleted automatically. To also delete local bundles on uninstall, define SLICE_BACKUP_DELETE_BUNDLES_ON_UNINSTALL as true in wp-config.php before removing the plugin."}}
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
-<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-row">
     <a class="brand" href="index.html">Slice Backup</a>
-    <nav class="nav-links" aria-label="Main">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
       <a href="index.html#problems">Why it works</a>
       <a href="index.html#features">Features</a>
+      <a href="index.html#screenshots">Screenshots</a>
       <a href="docs.html">Docs</a>
-      <a href="faq.html" class="active">FAQ</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
       <a href="changelog.html">Changelog</a>
       <a href="https://github.com/gj437264-hash/slice-backup">GitHub</a>
       <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a>
@@ -43,7 +92,7 @@
 
 <main id="main">
 <div class="wrap page-head">
-  <span class="eyebrow">FAQ</span>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">FAQ</span></nav>
   <h1>Frequently asked questions</h1>
   <p>Can't find your answer here? Check the <a href="docs.html">full documentation</a> or ask in the <a href="https://wordpress.org/support/plugin/slice-backup/">WordPress.org support forum</a> or <a href="https://github.com/gj437264-hash/slice-backup/issues">GitHub Issues</a>.</p>
 </div>
@@ -123,5 +172,6 @@
     <p><a href="index.html">Home</a><a href="docs.html">Documentation</a><a href="changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/">WordPress.org</a><a href="https://wordpress.org/support/plugin/slice-backup/">Support</a><a href="https://github.com/gj437264-hash/slice-backup">Source</a><a href="https://github.com/gj437264-hash/slice-backup/issues">Issues</a></p>
   </div>
 </footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 </body>
 </html>
