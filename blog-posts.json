@@ -1,0 +1,57 @@
+[
+  {
+    "title": "WordPress backup best practices: a practical checklist",
+    "slug": "wordpress-backup-best-practices",
+    "url": "blog/wordpress-backup-best-practices.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T09:50:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "A practical WordPress backup checklist: what to back up, how often, where to keep copies, how to encrypt them and how to prove you can restore.",
+    "category": "WordPress Backup",
+    "readingTimeMinutes": 8
+  },
+  {
+    "title": "How to migrate a WordPress site to a new host, step by step",
+    "slug": "migrate-wordpress-site-to-new-host",
+    "url": "blog/migrate-wordpress-site-to-new-host.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T09:40:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Move WordPress to a new host or domain safely: prepare, copy files and database, replace URLs without breaking serialized data, test, then switch DNS.",
+    "category": "WordPress Migration",
+    "readingTimeMinutes": 7
+  },
+  {
+    "title": "Why WordPress backups fail on large sites, and how to fix it",
+    "slug": "wordpress-backup-fails-large-sites",
+    "url": "blog/wordpress-backup-fails-large-sites.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T09:30:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Backups timing out, stalling or running out of memory? Learn the usual causes on large WordPress sites, how to check your limits and what actually helps.",
+    "category": "Troubleshooting",
+    "readingTimeMinutes": 7
+  },
+  {
+    "title": "How to restore a WordPress site from a backup",
+    "slug": "restore-wordpress-from-backup",
+    "url": "blog/restore-wordpress-from-backup.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T09:20:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "How to restore WordPress from a backup: choose the right restore type, test on staging first, check the result and undo a restore that goes wrong.",
+    "category": "WordPress Restore",
+    "readingTimeMinutes": 6
+  },
+  {
+    "title": "Where to store WordPress backups: S3, SFTP, Dropbox and more",
+    "slug": "wordpress-backup-storage-options",
+    "url": "blog/wordpress-backup-storage-options.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T09:10:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Compare places to store WordPress backups, from S3-compatible storage to SFTP and Dropbox, and learn how to choose, secure and test off-site copies.",
+    "category": "Backup Storage",
+    "readingTimeMinutes": 5
+  }
+]

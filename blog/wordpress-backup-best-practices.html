@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>WordPress Backup Best Practices: A Practical Checklist</title>
+  <meta name="description" content="A practical WordPress backup checklist: what to back up, how often, where to keep copies, how to encrypt them and how to prove you can restore."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-best-practices.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T09:50:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T09:50:00+00:00">
+  <meta property="article:section" content="WordPress Backup"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="WordPress Backup Best Practices: A Practical Checklist">
+  <meta property="og:description" content="A practical WordPress backup checklist: what to back up, how often, where to keep copies, how to encrypt them and how to prove you can restore.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-best-practices.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WordPress Backup Best Practices: A Practical Checklist">
+  <meta name="twitter:description" content="A practical WordPress backup checklist: what to back up, how often, where to keep copies, how to encrypt them and how to prove you can restore.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-best-practices.html#article",
+        "headline": "WordPress backup best practices: a practical checklist",
+        "description": "A practical WordPress backup checklist: what to back up, how often, where to keep copies, how to encrypt them and how to prove you can restore.",
+        "datePublished": "2026-12-20T09:50:00+00:00",
+        "dateModified": "2026-12-20T09:50:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "WordPress Backup",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-best-practices.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "WordPress backup best practices: a practical checklist", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-best-practices.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": "How often should I back up my WordPress site?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how often your site changes and how much recent work you can afford to lose. A rarely edited brochure site may be fine with weekly backups, while a shop or membership site usually needs daily backups or better, plus a manual backup before updates and migrations."}},
+          {"@type": "Question", "name": "Are my hosting provider's backups enough?", "acceptedAnswer": {"@type": "Answer", "text": "They can be a useful extra layer, but check how long they are kept, where they are stored and whether you can download them. Many people also keep a copy they control at a separate provider, so a problem with the hosting account does not take the backups with it."}},
+          {"@type": "Question", "name": "What is the 3-2-1 backup rule?", "acceptedAnswer": {"@type": "Answer", "text": "Keep three copies of your data (the live site counts as one), on two different types of storage, with one copy off-site. For a WordPress site that usually means the live site, a recent local backup, and a copy in separate cloud or SFTP storage."}},
+          {"@type": "Question", "name": "Do I need to back up WordPress core files?", "acceptedAnswer": {"@type": "Answer", "text": "Core can be downloaded again, so some people exclude it to keep backups small. Including it lets you restore the exact version you were running, which can matter when you are moving a site or recovering from a bad update."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap post">
+  <header class="post-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">WordPress backup best practices</span></nav>
+    <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+    <h1>WordPress backup best practices: a practical checklist</h1>
+    <p class="lead">Most backup advice comes down to a few habits: back up the right things, keep copies somewhere else, keep them long enough, and prove that a restore works. Here is how to set that up for a WordPress site without over-engineering it.</p>
+  </header>
+
+  <div class="docs-content post-body">
+  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+    <li><a href="#what-to-back-up">What a complete WordPress backup contains</a></li>
+    <li><a href="#how-often">Decide how often to back up</a></li>
+    <li><a href="#321">Keep more than one copy, and not all in one place</a></li>
+    <li><a href="#retention">Keep backups long enough to notice a problem</a></li>
+    <li><a href="#encryption">Encrypt backups that leave the server</a></li>
+    <li><a href="#automate">Automate it, and make failures visible</a></li>
+    <li><a href="#test-restore">Test a restore, not just a backup</a></li>
+    <li><a href="#mistakes">Common WordPress backup mistakes</a></li>
+    <li><a href="#slice-backup">Where Slice Backup fits</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+
+<section id="what-to-back-up">
+  <h2>What a complete WordPress backup contains</h2>
+  <p>A WordPress site lives in two places, and a backup that misses either one cannot rebuild the site:</p>
+  <ul>
+    <li><strong>The database.</strong> Posts, pages, comments, users, settings, plugin options, and in a shop, the orders and customers.</li>
+    <li><strong>The files.</strong> Uploaded media in <code>wp-content/uploads</code>, your themes and plugins, and any custom code or must-use plugins. WordPress core can be downloaded again, but keeping it in the backup means you can bring back the exact version you were running.</li>
+  </ul>
+  <p>Being able to choose the scope is useful, because a nightly copy of a 40&nbsp;GB media library is overkill when only the database changes daily. Slice Backup, for example, lets you pick a full site, a full site plus WordPress core, database only, media only, or a custom set of components, and shows a size estimate before the job starts. Whatever tool you use, check what it leaves out by default.</p>
+</section>
+
+<section id="how-often">
+  <h2>Decide how often to back up</h2>
+  <p>The useful question is not &ldquo;how often do people back up?&rdquo; but &ldquo;how much recent work can I afford to lose?&rdquo; If a daily backup runs at 03:00 and the site breaks at 17:00, you lose up to fourteen hours of changes. For a brochure site that is nothing. For a shop it is orders.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Suggested starting points for backup frequency">
+  <table>
+    <thead><tr><th>Type of site</th><th>A reasonable starting point</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Brochure site, edited a few times a month</td><td>Weekly, plus a manual backup before any change</td><td>Little changes between backups, so a short gap costs little.</td></tr>
+      <tr><td>Blog or news site</td><td>Daily</td><td>New posts and comments arrive continuously.</td></tr>
+      <tr><td>Shop, membership or booking site</td><td>Daily at the least, and more often for the database if your tool allows it</td><td>Orders, sign-ups and form entries live in the database and cannot be recreated.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="post-note">These are starting points, not rules. Adjust them to how much you can afford to lose and how large the backup is.</p>
+  <p>Also take a backup right before anything risky: a major plugin or theme update, a PHP version change, a migration. A scheduled backup from the night before is not the same as one taken five minutes earlier.</p>
+</section>
+
+<section id="321">
+  <h2>Keep more than one copy, and not all in one place</h2>
+  <p>The classic guideline is the <strong>3-2-1 rule</strong>: three copies of your data, on two different types of storage, with one copy off-site. The live site counts as the first copy. In practice for WordPress that can look like this:</p>
+  <ol>
+    <li>The live site on your host.</li>
+    <li>A recent backup on the server or on your computer, for quick restores.</li>
+    <li>A copy in an account you control at a different provider, such as object storage, an SFTP server or Dropbox.</li>
+  </ol>
+  <p>A backup that sits in the same hosting account as the site is only partly a backup. If the account is suspended, the server fails, or someone with access deletes things, both go together. Our guide to <a href="wordpress-backup-storage-options.html">where to store WordPress backups</a> compares the off-site options.</p>
+</section>
+
+<section id="retention">
+  <h2>Keep backups long enough to notice a problem</h2>
+  <p>Some problems are not noticed straight away: a hacked file, a broken checkout, a slow database corruption. If you only keep the latest backup, the first thing that runs after the problem starts can overwrite your last good copy.</p>
+  <p>A common answer is <strong>Grandfather-Father-Son (GFS) retention</strong>: keep the newest backup from each of the last <em>N</em> days, <em>N</em> weeks and <em>N</em> months. That gives you recent restore points and older ones without keeping everything forever. Slice Backup applies this rule to both local and cloud backups, and its scheduled-retention rule never removes manual backups.</p>
+</section>
+
+<section id="encryption">
+  <h2>Encrypt backups that leave the server</h2>
+  <p>A backup contains your whole database: user accounts, email addresses, form submissions, maybe customer data. Once a copy sits in cloud storage or on a laptop, protect it like the site itself.</p>
+  <ul>
+    <li>Use encryption with a passphrase only you hold. Slice Backup can encrypt bundles with AES-256-GCM, with the key derived from your passphrase.</li>
+    <li><strong>Store the passphrase somewhere safe and separate.</strong> An encrypted backup cannot be opened without it, and Slice Backup cannot recover a lost one. A password manager works well.</li>
+    <li>Restrict who can reach the storage account, and use a dedicated access key rather than your main account credentials.</li>
+  </ul>
+</section>
+
+<section id="automate">
+  <h2>Automate it, and make failures visible</h2>
+  <p>Manual backups get skipped on busy weeks. Schedule them, and make sure someone is told when one fails; a job that silently stopped three months ago is a common way to discover you have no recent backup.</p>
+  <p>One WordPress-specific detail: scheduled tasks run on <strong>WP-Cron</strong>, which is normally triggered by site visits. On a low-traffic site a scheduled backup can run late. The usual fix is to have the server call <code>wp-cron.php</code> on a timer (every few minutes) instead of waiting for visitors. Slice Backup supports email and JSON webhook notifications after backups, and its System tab warns when a scheduled backup is late.</p>
+</section>
+
+<section id="test-restore">
+  <h2>Test a restore, not just a backup</h2>
+  <p>A backup you have never restored is an assumption. Files can be incomplete, the database export can be truncated, or the archive may need a passphrase nobody wrote down. Run a restore drill now and then, on a staging site or a throwaway install, never on the live site:</p>
+  <ol>
+    <li>Restore the most recent backup to a separate environment.</li>
+    <li>Log in, open a few pages and posts, check that images load, and submit a test form.</li>
+    <li>Note how long it took and what needed manual fixing. That is your real recovery time.</li>
+  </ol>
+  <p>The full process, including what to check afterwards, is in <a href="restore-wordpress-from-backup.html">how to restore a WordPress site from a backup</a>.</p>
+</section>
+
+<section id="mistakes">
+  <h2>Common WordPress backup mistakes</h2>
+  <ul>
+    <li><strong>Keeping backups only on the same server</strong> as the site.</li>
+    <li><strong>Never testing a restore</strong>, so the first attempt happens during an outage.</li>
+    <li><strong>Backing up only the database or only the files.</strong> You need both.</li>
+    <li><strong>Relying on one copy</strong> that the next run overwrites.</li>
+    <li><strong>Losing the encryption passphrase</strong> or the storage credentials.</li>
+    <li><strong>Ignoring failure notices,</strong> or never setting them up.</li>
+    <li><strong>Letting backups back up backups.</strong> Exclude old backup archives and cache folders, or they bloat every run.</li>
+    <li><strong>Assuming the host has it covered.</strong> Hosting backups can be useful, but check how long they are kept, where they live and whether you can download them yourself.</li>
+    <li><strong>Backups that only work on small sites.</strong> If your backups start timing out as the site grows, see <a href="wordpress-backup-fails-large-sites.html">why WordPress backups fail on large sites</a>.</li>
+  </ul>
+</section>
+
+<section id="slice-backup">
+  <h2>Where Slice Backup fits</h2>
+  <p>None of the practices above depend on a particular plugin. If you want one tool that covers scheduling, encryption, off-site storage and restores, <a href="../index.html">Slice Backup</a> is a free, open-source option: its features are built in, with no paid add-ons or license keys, and you connect your own storage account. Backups and restores run as resumable background jobs, which helps on hosts with tight time and memory limits.</p>
+  <p>Whatever you choose, work through the list: complete scope, sensible frequency, an off-site copy, enough retention, encryption, alerts, and a tested restore.</p>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>How often should I back up my WordPress site?</summary><p class="faq-a">It depends on how often your site changes and how much recent work you can afford to lose. A rarely edited brochure site may be fine with weekly backups, while a shop or membership site usually needs daily backups or better, plus a manual backup before updates and migrations.</p></details>
+  <details class="faq"><summary>Are my hosting provider&#x27;s backups enough?</summary><p class="faq-a">They can be a useful extra layer, but check how long they are kept, where they are stored and whether you can download them. Many people also keep a copy they control at a separate provider, so a problem with the hosting account does not take the backups with it.</p></details>
+  <details class="faq"><summary>What is the 3-2-1 backup rule?</summary><p class="faq-a">Keep three copies of your data (the live site counts as one), on two different types of storage, with one copy off-site. For a WordPress site that usually means the live site, a recent local backup, and a copy in separate cloud or SFTP storage.</p></details>
+  <details class="faq"><summary>Do I need to back up WordPress core files?</summary><p class="faq-a">Core can be downloaded again, so some people exclude it to keep backups small. Including it lets you restore the exact version you were running, which can matter when you are moving a site or recovering from a bad update.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Want backups that cover the checklist?</h2>
+  <p>Slice Backup is a free WordPress plugin for scheduled, encrypted backups to your own storage, with restore and migration built in.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+<aside class="post-related" aria-labelledby="related-title">
+  <h2 id="related-title">Keep reading</h2>
+  <ul>
+    <li><a href="restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></li>
+    <li><a href="wordpress-backup-storage-options.html">Where to store WordPress backups: S3, SFTP, Dropbox and more</a></li>
+    <li><a href="wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></li>
+    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
+  </ul>
+</aside>
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

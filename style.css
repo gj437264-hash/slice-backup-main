@@ -1452,3 +1452,104 @@ details.faq .faq-a { color: var(--ink-muted); padding: 0 0 1.15rem; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .hero-bg .lane i { animation: none !important; opacity: .5; }
 }
+
+/* ==========================================================================
+   18. Blog (index cards, article layout, pagination)
+   Uses the same tokens as the rest of the site; no new colors or fonts.
+   ========================================================================== */
+.post-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.25rem;
+}
+.post-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.4rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+}
+.post-card:hover, .post-card:focus-within { border-color: var(--brand-border); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.post-card h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.015em; }
+.post-card h2 a { color: var(--ink-primary); }
+.post-card h2 a:hover { color: var(--brand-primary); }
+.post-card p { color: var(--ink-muted); font-size: 0.95rem; }
+.post-card .more-link { margin-top: auto; padding-top: 0.4rem; }
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.post-meta p, .post-meta span { color: inherit; }
+
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 2.5rem; }
+.pagination a, .pagination span {
+  min-width: 2.5rem;
+  text-align: center;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.pagination [aria-current="page"] { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
+
+/* Article */
+.post { max-width: 780px; padding-bottom: clamp(3rem, 6vw, 5rem); }
+.post-head { padding-block: clamp(2rem, 5vw, 3rem) 0.5rem; }
+.post-head h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin: 0.6rem 0 1rem; }
+.post-head .lead { max-width: none; }
+.post-toc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem 1.1rem;
+  margin: 1.75rem 0 2.25rem;
+  font-size: 0.95rem;
+}
+.post-toc strong { display: block; margin-bottom: 0.4rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+.post-toc ol { padding-left: 1.2rem; display: grid; gap: 0.2rem; }
+.post-body { font-size: 1.04rem; line-height: 1.75; }
+.post-body section { margin-bottom: clamp(2rem, 4vw, 2.75rem); }
+.post-body h2 { font-size: clamp(1.45rem, 2.6vw, 1.8rem); border-bottom: none; padding-bottom: 0; margin-bottom: 0.9rem; }
+.post-body h3 { font-size: 1.2rem; }
+.post-body p { margin: 0 0 1rem; }
+.post-body ul, .post-body ol { margin: 0 0 1.2rem; padding-left: 1.4rem; display: grid; gap: 0.4rem; }
+.post-body a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+.post-body .table-scroll { margin-block: 0.5rem 1.4rem; }
+.post-body .table-scroll table { min-width: 520px; }
+.post-body .table-scroll:focus-visible { outline-offset: 2px; }
+.post-faq details.faq { margin-bottom: 0.65rem; }
+.post-cta {
+  background: var(--brand-light);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.5rem;
+  margin-block: 2.5rem;
+}
+.post-cta h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+.post-cta p { margin: 0 0 1rem; color: var(--ink-secondary); }
+.post-cta .btn + .btn { margin-left: 0.5rem; }
+.post-related { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-hairline); }
+.post-related h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.post-related ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.post-note { font-size: 0.88rem; color: var(--ink-muted); }
+@media (max-width: 640px) {
+  .post-cta .btn { width: 100%; }
+  .post-cta .btn + .btn { margin: 0.5rem 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card { transition: none; }
+  .post-card:hover, .post-card:focus-within { transform: none; }
+}

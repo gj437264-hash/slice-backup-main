@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>Why WordPress Backups Fail on Large Sites (and How to Fix It)</title>
+  <meta name="description" content="Backups timing out, stalling or running out of memory? Learn the usual causes on large WordPress sites, how to check your limits and what actually helps."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-fails-large-sites.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T09:30:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T09:30:00+00:00">
+  <meta property="article:section" content="Troubleshooting"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Why WordPress Backups Fail on Large Sites (and How to Fix It)">
+  <meta property="og:description" content="Backups timing out, stalling or running out of memory? Learn the usual causes on large WordPress sites, how to check your limits and what actually helps.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-fails-large-sites.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why WordPress Backups Fail on Large Sites (and How to Fix It)">
+  <meta name="twitter:description" content="Backups timing out, stalling or running out of memory? Learn the usual causes on large WordPress sites, how to check your limits and what actually helps.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-fails-large-sites.html#article",
+        "headline": "Why WordPress backups fail on large sites, and how to fix it",
+        "description": "Backups timing out, stalling or running out of memory? Learn the usual causes on large WordPress sites, how to check your limits and what actually helps.",
+        "datePublished": "2026-12-20T09:30:00+00:00",
+        "dateModified": "2026-12-20T09:30:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "Troubleshooting",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-fails-large-sites.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "Why WordPress backups fail on large sites, and how to fix it", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-fails-large-sites.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": "How much PHP memory does a WordPress backup need?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single number. It depends on how the backup tool works: tools that load whole tables or archives into memory need more as the site grows, while tools that stream data in small batches need much less. Check the memory limit shown in Site Health and the tool's own requirements."}},
+          {"@type": "Question", "name": "Why does my backup work manually but fail when scheduled?", "acceptedAnswer": {"@type": "Answer", "text": "Scheduled backups run through WP-Cron, which can run under different limits and depends on site visits to start on time. Check that WP-Cron is firing, consider a real server cron job that calls wp-cron.php, and compare the PHP limits in both contexts."}},
+          {"@type": "Question", "name": "Can I back up a large WordPress site without a plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export the database with WP-CLI (wp db export) or mysqldump and copy the files with rsync or an archive tool, usually from the command line where web timeouts do not apply. A plugin mainly adds scheduling, retention, storage and an easier restore."}},
+          {"@type": "Question", "name": "Is it safe to raise memory_limit and max_execution_time?", "acceptedAnswer": {"@type": "Answer", "text": "Within reason, yes, if your host allows it, but higher limits are a workaround rather than a fix, and shared hosts may cap them anyway. Excluding unneeded files and using a step-based tool usually helps more."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap post">
+  <header class="post-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Why WordPress backups fail on large sites</span></nav>
+    <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T09:30:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+    <h1>Why WordPress backups fail on large sites, and how to fix it</h1>
+    <p class="lead">A backup that worked fine on a small site can start failing as the media library and database grow. The cause is usually one of a handful of server limits. This guide shows how to recognise each one and what to do about it.</p>
+  </header>
+
+  <div class="docs-content post-body">
+  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+    <li><a href="#symptoms">Recognise the symptom first</a></li>
+    <li><a href="#limits">The limits behind most failures</a></li>
+    <li><a href="#fixes">Fixes, in a sensible order</a></li>
+    <li><a href="#resumable">What &ldquo;resumable&rdquo; backups actually do</a></li>
+    <li><a href="#limitations">What step-based backups do not fix</a></li>
+    <li><a href="#checklist">A checklist for large sites</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+
+<section id="symptoms">
+  <h2>Recognise the symptom first</h2>
+  <p>The error message or behaviour usually points at the limit you hit:</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Backup failure symptoms and likely causes">
+  <table>
+    <thead><tr><th>What you see</th><th>Likely cause</th></tr></thead>
+    <tbody>
+      <tr><td><code>Allowed memory size of ... bytes exhausted</code></td><td>The PHP <code>memory_limit</code> was reached, often because a large file list, table or archive was held in memory.</td></tr>
+      <tr><td>Progress stops at the same percentage; the job never finishes</td><td>PHP&rsquo;s <code>max_execution_time</code> was reached, or the host killed the process.</td></tr>
+      <tr><td>502, 503 or 504 errors, or a blank screen after a long wait</td><td>A web server or proxy timeout cut off a long request.</td></tr>
+      <tr><td>Manual backup works, scheduled one fails</td><td>The scheduled run happens under different conditions (WP-Cron, a different limit, or no visitor to trigger it).</td></tr>
+      <tr><td>The archive is small, incomplete or will not open</td><td>The process was interrupted mid-write, or the disk filled up.</td></tr>
+      <tr><td>Upload to cloud storage fails on big files</td><td>A single long upload request timed out or was interrupted.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>The limits behind most failures</h2>
+  <ul>
+    <li><strong>PHP memory limit (<code>memory_limit</code>).</strong> The most memory one PHP request may use. Backup code that reads a whole table or builds a whole archive in memory runs into this as the site grows.</li>
+    <li><strong>PHP execution time (<code>max_execution_time</code>).</strong> How long one web request may run. Zipping tens of gigabytes in one request will not fit under a typical web limit.</li>
+    <li><strong>Web server and proxy timeouts.</strong> Separate from PHP, and set by the host. A gateway can close a connection while PHP is still working.</li>
+    <li><strong>Disk space.</strong> A backup needs room for temporary files and the finished archive, so a site that uses 60% of its disk may not have space for a full backup beside it.</li>
+    <li><strong>Host throttling.</strong> Shared hosting often limits CPU, I/O or the number of processes, which can slow or kill a long job.</li>
+    <li><strong>Upload limits on the restore side.</strong> <code>upload_max_filesize</code> and <code>post_max_size</code> can stop you from uploading a large bundle through the browser.</li>
+  </ul>
+  <p>In <strong>Tools &rarr; Site Health &rarr; Info &rarr; Server</strong> you can see the PHP version, memory limit, time limit and upload size that WordPress is actually running with. Check the numbers on the server that runs the backup, not just what you assume you configured.</p>
+</section>
+
+<section id="fixes">
+  <h2>Fixes, in a sensible order</h2>
+  <ol>
+    <li><strong>Check free disk space.</strong> It is the cheapest thing to rule out.</li>
+    <li><strong>Shrink what you back up.</strong> Exclude cache folders, old backup archives (including other backup plugins&rsquo; folders), and logs. Backups that back up backups grow quickly.</li>
+    <li><strong>Split the job.</strong> Back up the database daily and the media library less often, or take media in its own run. Some tools let you choose components; for example, Slice Backup offers database only, media only and custom selections.</li>
+    <li><strong>Raise the limits if your host allows it.</strong> Higher <code>memory_limit</code> and <code>max_execution_time</code> values can be set through your hosting panel, <code>php.ini</code> or <code>.user.ini</code>. Note that <code>WP_MEMORY_LIMIT</code> in <code>wp-config.php</code> only raises what WordPress asks for, and cannot exceed the server&rsquo;s own cap.</li>
+    <li><strong>Run it outside the web request.</strong> PHP on the command line usually has no execution-time limit, so WP-CLI or a server cron job avoids web timeouts. Memory still matters.</li>
+    <li><strong>Use a tool that works in small steps.</strong> If limits are fixed and you cannot change them, the design of the backup tool is what decides whether a large site can be backed up at all.</li>
+    <li><strong>Move the archive off the server in parts.</strong> Large files should be uploaded to cloud storage in resumable pieces rather than one long request.</li>
+  </ol>
+</section>
+
+<section id="resumable">
+  <h2>What &ldquo;resumable&rdquo; backups actually do</h2>
+  <p>Instead of one long request, a step-based backup breaks the work into many short ones. Each step does a bounded amount of work, saves where it stopped, and the next step continues from there. No single request needs much memory or time, so the limits above matter much less.</p>
+  <p>Slice Backup works this way. Backups and restores run as background jobs of short steps (20 seconds each by default), and each step records its position. Steps can be driven by the open WordPress admin page, by WordPress loopback requests, or by WP-Cron, so closing the browser does not cancel a running job. Database export and search-replace batches are sized by available memory rather than a fixed number of rows. If a step crashes, for example from running out of memory or a host time limit, it is detected and retried in smaller pieces. Large bundles are uploaded to cloud storage in resumable parts, and browser uploads and downloads are chunked as well.</p>
+  <p>Our <a href="../index.html#problems">overview of the problems Slice Backup is built around</a> lists the design choices in more detail.</p>
+</section>
+
+<section id="limitations">
+  <h2>What step-based backups do not fix</h2>
+  <p>It is worth being clear about the limits of this approach, whichever plugin you use:</p>
+  <ul>
+    <li><strong>Disk space still matters.</strong> A backup has to be written somewhere.</li>
+    <li><strong>Something has to drive the steps.</strong> On a low-traffic site, WP-Cron may not run on time unless the server calls <code>wp-cron.php</code> on a schedule. Slice Backup&rsquo;s System tab checks server readiness and warns when a scheduled backup is late.</li>
+    <li><strong>Very restrictive hosts</strong> that kill background processes or throttle heavily can still slow a job down, even if they do not stop it.</li>
+    <li><strong>Restores need the same care.</strong> Test restoring a large backup on staging before you need it; see <a href="restore-wordpress-from-backup.html">how to restore a WordPress site from a backup</a>.</li>
+  </ul>
+</section>
+
+<section id="checklist">
+  <h2>A checklist for large sites</h2>
+  <ul>
+    <li>Confirm the real PHP and server limits in Site Health.</li>
+    <li>Exclude caches, logs and old backup archives.</li>
+    <li>Schedule backups for quiet hours and use a real server cron for WP-Cron.</li>
+    <li>Send copies to off-site storage and verify they arrive (<a href="wordpress-backup-storage-options.html">storage options compared</a>).</li>
+    <li>Keep a retention policy so old backups do not fill the disk (see the <a href="wordpress-backup-best-practices.html">backup best practices checklist</a>).</li>
+    <li>Restore a recent backup on staging at least occasionally.</li>
+  </ul>
+  <p>If you want a plugin built around these constraints, <a href="../index.html">Slice Backup</a> is free and open source, and you can read how its jobs run in the <a href="../docs.html#backups">documentation</a>.</p>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>How much PHP memory does a WordPress backup need?</summary><p class="faq-a">There is no single number. It depends on how the backup tool works: tools that load whole tables or archives into memory need more as the site grows, while tools that stream data in small batches need much less. Check the memory limit shown in Site Health and the tool&#x27;s own requirements.</p></details>
+  <details class="faq"><summary>Why does my backup work manually but fail when scheduled?</summary><p class="faq-a">Scheduled backups run through WP-Cron, which can run under different limits and depends on site visits to start on time. Check that WP-Cron is firing, consider a real server cron job that calls wp-cron.php, and compare the PHP limits in both contexts.</p></details>
+  <details class="faq"><summary>Can I back up a large WordPress site without a plugin?</summary><p class="faq-a">Yes. Export the database with WP-CLI (wp db export) or mysqldump and copy the files with rsync or an archive tool, usually from the command line where web timeouts do not apply. A plugin mainly adds scheduling, retention, storage and an easier restore.</p></details>
+  <details class="faq"><summary>Is it safe to raise memory_limit and max_execution_time?</summary><p class="faq-a">Within reason, yes, if your host allows it, but higher limits are a workaround rather than a fix, and shared hosts may cap them anyway. Excluding unneeded files and using a step-based tool usually helps more.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Backups that keep going on big sites</h2>
+  <p>Slice Backup runs backups and restores as resumable background jobs, so a host time limit does not lose progress.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+<aside class="post-related" aria-labelledby="related-title">
+  <h2 id="related-title">Keep reading</h2>
+  <ul>
+    <li><a href="wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></li>
+    <li><a href="wordpress-backup-storage-options.html">Where to store WordPress backups: S3, SFTP, Dropbox and more</a></li>
+    <li><a href="restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></li>
+    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
+  </ul>
+</aside>
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

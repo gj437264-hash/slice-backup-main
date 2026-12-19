@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>How to Migrate a WordPress Site to a New Host, Step by Step</title>
+  <meta name="description" content="Move WordPress to a new host or domain safely: prepare, copy files and database, replace URLs without breaking serialized data, test, then switch DNS."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-site-to-new-host.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T09:40:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T09:40:00+00:00">
+  <meta property="article:section" content="WordPress Migration"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Migrate a WordPress Site to a New Host, Step by Step">
+  <meta property="og:description" content="Move WordPress to a new host or domain safely: prepare, copy files and database, replace URLs without breaking serialized data, test, then switch DNS.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-site-to-new-host.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Migrate a WordPress Site to a New Host, Step by Step">
+  <meta name="twitter:description" content="Move WordPress to a new host or domain safely: prepare, copy files and database, replace URLs without breaking serialized data, test, then switch DNS.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-site-to-new-host.html#article",
+        "headline": "How to migrate a WordPress site to a new host, step by step",
+        "description": "Move WordPress to a new host or domain safely: prepare, copy files and database, replace URLs without breaking serialized data, test, then switch DNS.",
+        "datePublished": "2026-12-20T09:40:00+00:00",
+        "dateModified": "2026-12-20T09:40:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "WordPress Migration",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-site-to-new-host.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "How to migrate a WordPress site to a new host, step by step", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-site-to-new-host.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": "How long does a WordPress migration take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends mostly on the size of the site and the transfer speed between the servers. Preparing, copying, testing and switching DNS can be done in an afternoon for a small site; large media libraries take longer to copy, and DNS changes can take time to reach every visitor."}},
+          {"@type": "Question", "name": "Can I migrate WordPress without downtime?", "acceptedAnswer": {"@type": "Answer", "text": "You can usually keep the old site live while you build and test the copy, then switch DNS at the end, so visitors see little or no interruption. Content added to the old site after you copied it will not be on the new one, so plan a short content freeze or a final re-sync."}},
+          {"@type": "Question", "name": "Do I need to move WordPress core files?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. A fresh WordPress install on the new host plus your wp-content folder and database is enough for many moves. A full-site-plus-core backup is useful when you want an exact clone of the original version."}},
+          {"@type": "Question", "name": "Will migrating hurt my search rankings?", "acceptedAnswer": {"@type": "Answer", "text": "Moving to a new host with the same domain and the same URLs should not change what search engines see, apart from possible slowness or errors during the move. If the domain or URL structure changes, set up 301 redirects from the old addresses and monitor Search Console."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap post">
+  <header class="post-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Migrate a WordPress site to a new host</span></nav>
+    <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+    <h1>How to migrate a WordPress site to a new host, step by step</h1>
+    <p class="lead">Moving a WordPress site is mostly about order of operations: copy everything, fix the URLs, test it privately, and only then point your domain at the new server. This guide covers the manual route, the plugin route, and the parts that most often go wrong.</p>
+  </header>
+
+  <div class="docs-content post-body">
+  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+    <li><a href="#before-you-start">Before you start</a></li>
+    <li><a href="#methods">Choose a migration method</a></li>
+    <li><a href="#manual">The manual route in outline</a></li>
+    <li><a href="#urls">Why changing the URL can break a site</a></li>
+    <li><a href="#test-first">Test the new site before changing DNS</a></li>
+    <li><a href="#switch-dns">Switch DNS and watch the transition</a></li>
+    <li><a href="#after">After the move</a></li>
+    <li><a href="#slice-backup">Migrating with Slice Backup</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+
+<section id="before-you-start">
+  <h2>Before you start</h2>
+  <p>Ten minutes of preparation prevents most migration problems.</p>
+  <ul>
+    <li><strong>Take a full backup</strong> of the current site and keep a copy off the server. If anything goes wrong, you can go back to where you started.</li>
+    <li><strong>Note your current setup:</strong> PHP version, WordPress version, active plugins, and whether the site uses a CDN, caching or a security plugin that restricts access.</li>
+    <li><strong>Write down your DNS records,</strong> especially MX records if email runs on the domain. Changing nameservers carelessly is a classic way to break email.</li>
+    <li><strong>Lower the DNS TTL</strong> on the records you will change, ideally a day before the move, so the switch takes effect faster.</li>
+    <li><strong>Get access to both sides:</strong> hosting panel or SSH/SFTP on the old and the new server, and a new empty database on the destination.</li>
+    <li><strong>Decide whether the domain is changing.</strong> A move to a new host on the same domain is simpler than a move that also changes the URL.</li>
+  </ul>
+</section>
+
+<section id="methods">
+  <h2>Choose a migration method</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of WordPress migration methods">
+  <table>
+    <thead><tr><th>Method</th><th>Good for</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td>Host&rsquo;s migration service</td><td>Moving to a host that offers it, with little technical work</td><td>Availability and conditions vary by host. Still take your own backup first.</td></tr>
+      <tr><td>Manual copy (files + database)</td><td>Full control, no plugin needed</td><td>More steps, and URL replacement must handle serialized data.</td></tr>
+      <tr><td>Backup-and-restore plugin</td><td>Packing the site into one bundle you can restore elsewhere</td><td>Upload limits, memory and time limits on either host.</td></tr>
+      <tr><td>Site-to-site transfer</td><td>Sending a backup straight from one server to another</td><td>Needs a plugin on both sites and the old site still reachable.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="manual">
+  <h2>The manual route in outline</h2>
+  <ol>
+    <li><strong>Copy the files.</strong> Download or <code>rsync</code> the WordPress folder, at least <code>wp-content</code> (themes, plugins, uploads), to the new server.</li>
+    <li><strong>Export the database</strong> from the old site, with phpMyAdmin or WP-CLI: <code>wp db export site.sql</code>.</li>
+    <li><strong>Create a database and user</strong> on the new host and import the file: <code>wp db import site.sql</code>.</li>
+    <li><strong>Update <code>wp-config.php</code></strong> on the new server with the new database name, user, password and host. Keep the same table prefix as the imported tables.</li>
+    <li><strong>Replace the URL</strong> if the domain or protocol changes (see the next section).</li>
+    <li><strong>Test</strong> before touching DNS.</li>
+  </ol>
+</section>
+
+<section id="urls">
+  <h2>Why changing the URL can break a site</h2>
+  <p>WordPress stores the site address in many places in the database: settings, post content, widget and theme options. Many of those values are <strong>serialized</strong>, which means a string is stored together with its length:</p>
+  <pre><code>s:24:"https://new-site.example";</code></pre>
+  <p>If you swap a domain with a plain text find-and-replace, the stored length no longer matches the new string. PHP then fails to read the value, and widgets, theme settings or page-builder layouts can silently reset. Safer options:</p>
+  <ul>
+    <li><code>wp search-replace 'https://old.example' 'https://new.example' --all-tables --dry-run</code> from WP-CLI, which understands serialized data. Run the dry run first, then repeat without <code>--dry-run</code>.</li>
+    <li>A migration plugin that handles serialized data for you. Slice Backup replaces URLs across text columns while recalculating serialized string lengths, and does it without calling <code>unserialize()</code> on site data. It also handles JSON-escaped URLs and both <code>http://</code> and <code>https://</code> variants.</li>
+  </ul>
+  <p class="post-note">Whatever tool you use, do the replacement on the copy of the database, never on the live site.</p>
+</section>
+
+<section id="test-first">
+  <h2>Test the new site before changing DNS</h2>
+  <p>You can preview the new server while the public still sees the old one. The usual trick is to edit the <code>hosts</code> file on your own computer so the domain name points to the new server&rsquo;s IP address, but only for you. Then check:</p>
+  <ul>
+    <li>Home page, a few posts and pages, and the admin login.</li>
+    <li>Images and downloads (broken media often means paths or URLs were not updated).</li>
+    <li>Forms, search, checkout or login flows, if you have them.</li>
+    <li>Plugin warnings in <strong>Site Health</strong>, especially if the PHP version differs from the old host.</li>
+  </ul>
+  <p>Remove the hosts entry when you have finished, or you will keep seeing the new server after everyone else has moved.</p>
+</section>
+
+<section id="switch-dns">
+  <h2>Switch DNS and watch the transition</h2>
+  <ol>
+    <li><strong>Pause content changes</strong> on the old site shortly before the switch (new orders, comments, posts), or plan to re-sync them afterwards.</li>
+    <li><strong>Update the A record</strong> (or nameservers) to point to the new server. Leave MX and other records as noted earlier.</li>
+    <li><strong>Keep the old hosting active</strong> for several days. During DNS propagation some visitors still reach the old server.</li>
+    <li><strong>Issue or confirm the SSL certificate</strong> on the new host, and check that the site loads over HTTPS without mixed-content warnings.</li>
+  </ol>
+</section>
+
+<section id="after">
+  <h2>After the move</h2>
+  <ul>
+    <li>In <strong>Settings &rarr; Permalinks</strong>, click Save to refresh rewrite rules if pretty links return 404 errors.</li>
+    <li>Clear any page, object or CDN cache.</li>
+    <li>Recreate server-level things that do not travel with the site: cron jobs, email settings, security rules.</li>
+    <li>If the domain changed, add 301 redirects from the old URLs and tell search engines, for example with Google Search Console&rsquo;s change-of-address tool.</li>
+    <li><strong>Set up backups on the new host</strong> straight away, and read our <a href="wordpress-backup-best-practices.html">backup checklist</a> while you are at it.</li>
+  </ul>
+</section>
+
+<section id="slice-backup">
+  <h2>Migrating with Slice Backup</h2>
+  <p>If you would rather not move files and databases by hand, a backup-and-restore plugin turns the move into two steps. With <a href="../index.html#how-it-works">Slice Backup</a> the flow is:</p>
+  <ol>
+    <li>On the existing site, create a backup. Choose full site, or full site plus WordPress core if you want a turnkey copy.</li>
+    <li>On the destination, install a fresh WordPress, then install and activate Slice Backup.</li>
+    <li>Bring the bundle over: upload it (uploads are chunked and resumable), pick it from your cloud storage, paste a share link, or pull it from the old site with a transfer key.</li>
+    <li>Enter the new site address and restore. The old URL is replaced in the database, and differing table prefixes are converted.</li>
+  </ol>
+  <p>Before restoring, it checks the plugins and theme in the bundle against the destination&rsquo;s PHP version and lists anything incompatible in the restore report. It changes nothing unless you tick the option to deactivate incompatible plugins. A restore also keeps a safety copy of what was replaced, so you can undo it from the Restore tab. The <a href="../docs.html#restoring">restore and migration docs</a> describe each step, and the <a href="../docs.html#transfer">site-to-site transfer</a> section covers push and pull.</p>
+  <p>The same job can be run from a terminal:</p>
+  <pre><code>wp slice-backup import backup.zip \
+  --old-url="https://old.example" \
+  --new-url="https://new.example"</code></pre>
+  <p>As with any method, try it on a staging copy first if the site is important, and keep your own backup until you have verified the result.</p>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>How long does a WordPress migration take?</summary><p class="faq-a">It depends mostly on the size of the site and the transfer speed between the servers. Preparing, copying, testing and switching DNS can be done in an afternoon for a small site; large media libraries take longer to copy, and DNS changes can take time to reach every visitor.</p></details>
+  <details class="faq"><summary>Can I migrate WordPress without downtime?</summary><p class="faq-a">You can usually keep the old site live while you build and test the copy, then switch DNS at the end, so visitors see little or no interruption. Content added to the old site after you copied it will not be on the new one, so plan a short content freeze or a final re-sync.</p></details>
+  <details class="faq"><summary>Do I need to move WordPress core files?</summary><p class="faq-a">Not always. A fresh WordPress install on the new host plus your wp-content folder and database is enough for many moves. A full-site-plus-core backup is useful when you want an exact clone of the original version.</p></details>
+  <details class="faq"><summary>Will migrating hurt my search rankings?</summary><p class="faq-a">Moving to a new host with the same domain and the same URLs should not change what search engines see, apart from possible slowness or errors during the move. If the domain or URL structure changes, set up 301 redirects from the old addresses and monitor Search Console.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Moving a site soon?</h2>
+  <p>Slice Backup packs a WordPress site into one bundle, rewrites URLs safely and keeps a safety copy so you can undo a restore.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+<aside class="post-related" aria-labelledby="related-title">
+  <h2 id="related-title">Keep reading</h2>
+  <ul>
+    <li><a href="restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></li>
+    <li><a href="wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></li>
+    <li><a href="wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></li>
+    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
+  </ul>
+</aside>
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

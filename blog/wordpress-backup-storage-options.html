@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>Where to Store WordPress Backups: S3, SFTP, Dropbox &amp; More</title>
+  <meta name="description" content="Compare places to store WordPress backups, from S3-compatible storage to SFTP and Dropbox, and learn how to choose, secure and test off-site copies."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-storage-options.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T09:10:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T09:10:00+00:00">
+  <meta property="article:section" content="Backup Storage"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Where to Store WordPress Backups: S3, SFTP, Dropbox &amp; More">
+  <meta property="og:description" content="Compare places to store WordPress backups, from S3-compatible storage to SFTP and Dropbox, and learn how to choose, secure and test off-site copies.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-storage-options.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Where to Store WordPress Backups: S3, SFTP, Dropbox &amp; More">
+  <meta name="twitter:description" content="Compare places to store WordPress backups, from S3-compatible storage to SFTP and Dropbox, and learn how to choose, secure and test off-site copies.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-storage-options.html#article",
+        "headline": "Where to store WordPress backups: S3, SFTP, Dropbox and more",
+        "description": "Compare places to store WordPress backups, from S3-compatible storage to SFTP and Dropbox, and learn how to choose, secure and test off-site copies.",
+        "datePublished": "2026-12-20T09:10:00+00:00",
+        "dateModified": "2026-12-20T09:10:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "Backup Storage",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-storage-options.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "Where to store WordPress backups: S3, SFTP, Dropbox and more", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-backup-storage-options.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": "Is Dropbox good enough for WordPress backups?", "acceptedAnswer": {"@type": "Answer", "text": "For small and medium sites it can work well, especially if you already use it, as long as your plan has enough space and you accept its limits. For large archives or many sites, object storage or SFTP is often a better fit."}},
+          {"@type": "Question", "name": "Do I have to pay for cloud storage?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes, though some providers have free tiers with limits. With Slice Backup, the plugin itself is free and has no paid add-ons; storage is billed by whichever provider you connect."}},
+          {"@type": "Question", "name": "Is it safe to keep WordPress backups in the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, if you use a dedicated key limited to the backup location, turn on multi-factor authentication, and encrypt the backup before upload so the provider only stores encrypted data."}},
+          {"@type": "Question", "name": "How many backups should I keep off-site?", "acceptedAnswer": {"@type": "Answer", "text": "Enough to cover problems that are noticed late. A retention scheme such as keeping the newest backup for each of the last several days, weeks and months gives you recent and older restore points without keeping everything."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap post">
+  <header class="post-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Where to store WordPress backups</span></nav>
+    <p class="post-meta"><span class="pill">Backup Storage</span><time datetime="2026-12-20T09:10:00+00:00">December 20, 2026</time><span>5 min read</span></p>
+    <h1>Where to store WordPress backups: S3, SFTP, Dropbox and more</h1>
+    <p class="lead">A backup is only as safe as the place it is kept. This guide compares the common storage options for WordPress backups, what to look for when choosing, and how to lock the destination down.</p>
+  </header>
+
+  <div class="docs-content post-body">
+  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+    <li><a href="#why-off-site">Why &ldquo;on the server&rdquo; is not enough</a></li>
+    <li><a href="#options">The main options compared</a></li>
+    <li><a href="#choose">How to choose</a></li>
+    <li><a href="#secure">Lock down the destination</a></li>
+    <li><a href="#slice-backup">Storage in Slice Backup</a></li>
+    <li><a href="#verify">Prove you can get it back</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+
+<section id="why-off-site">
+  <h2>Why &ldquo;on the server&rdquo; is not enough</h2>
+  <p>A backup stored in the same hosting account as your site shares its fate: if the account is suspended, the server fails, or access is lost, both disappear. Keeping at least one copy somewhere else is the &ldquo;1&rdquo; in the 3-2-1 rule, which our <a href="wordpress-backup-best-practices.html">backup checklist</a> explains. The real question is where that second location should be.</p>
+</section>
+
+<section id="options">
+  <h2>The main options compared</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of WordPress backup storage options">
+  <table>
+    <thead><tr><th>Option</th><th>Good for</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td>Folder on the web server</td><td>Fast local restores</td><td>Same failure domain as the site. Make sure it is not web-accessible.</td></tr>
+      <tr><td>Download to your computer</td><td>A quick manual copy before a change</td><td>Easy to forget, and slow for large sites.</td></tr>
+      <tr><td>S3-compatible object storage (Amazon S3, Cloudflare R2, Google Cloud Storage with HMAC keys, Wasabi, Backblaze B2, DigitalOcean Spaces, MinIO)</td><td>Large archives, scheduled uploads, fine-grained access keys</td><td>Pricing differs by provider, including storage, retrieval and minimum retention. Read each provider&rsquo;s pricing page.</td></tr>
+      <tr><td>SFTP / SSH server</td><td>Using a server you already have, or a different host</td><td>You are responsible for its disk space, uptime and security.</td></tr>
+      <tr><td>Dropbox</td><td>Small and medium sites, and people who already use it</td><td>Storage quota and API limits of your plan.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="post-note">Prices and limits change, so this table deliberately does not quote them. Check the provider&rsquo;s own pricing and terms before you commit.</p>
+</section>
+
+<section id="choose">
+  <h2>How to choose</h2>
+  <ul>
+    <li><strong>Independence.</strong> Use an account that does not depend on the same login or provider as your hosting.</li>
+    <li><strong>Cost model.</strong> Look at storage cost, any charge for downloading data back out, and minimum storage periods. A cheap place to put backups can be expensive to restore from.</li>
+    <li><strong>Location.</strong> If your data has to stay in a region for legal reasons, choose a region accordingly.</li>
+    <li><strong>Protection against deletion.</strong> Some object storage providers offer versioning or object lock, which can protect backups from being overwritten or removed. Availability varies, so check yours.</li>
+    <li><strong>Size and speed.</strong> A large site needs storage that accepts big uploads reliably, ideally in parts that can resume.</li>
+    <li><strong>Simplicity.</strong> The backup you actually keep running beats a clever setup you abandon.</li>
+  </ul>
+</section>
+
+<section id="secure">
+  <h2>Lock down the destination</h2>
+  <ol>
+    <li><strong>Create a dedicated access key</strong> for backups, not your main account credentials.</li>
+    <li><strong>Give it the least access it needs.</strong> For object storage that usually means one bucket (and, if you like, one folder prefix) with permission to write, list and delete only there.</li>
+    <li><strong>Encrypt the backup itself</strong> before it leaves the server, so the storage provider only ever holds ciphertext. Keep the passphrase separately.</li>
+    <li><strong>Turn on multi-factor authentication</strong> for the storage account.</li>
+    <li><strong>Know where the secrets live.</strong> Credentials stored in a WordPress database should be encrypted there.</li>
+  </ol>
+</section>
+
+<section id="slice-backup">
+  <h2>Storage in Slice Backup</h2>
+  <p><a href="../index.html#modules">Slice Backup</a> does not run its own storage service. There is no Slice Backup cloud and nothing is resold; you connect your own account, and it is billed by that provider. Supported destinations are:</p>
+  <ul>
+    <li><strong>S3-compatible storage:</strong> Amazon S3, Cloudflare R2, Google Cloud Storage (with HMAC keys), Wasabi, Backblaze B2, DigitalOcean Spaces, MinIO and other S3-compatible servers.</li>
+    <li><strong>SFTP / SSH:</strong> password or private-key authentication. The server&rsquo;s host-key fingerprint is pinned on the first connection, and a later change makes the plugin refuse to connect.</li>
+    <li><strong>Dropbox:</strong> through a Dropbox app you create in your own account, with files kept in that app&rsquo;s App folder. It uses OAuth 2 PKCE, so no app secret is stored.</li>
+  </ul>
+  <p>Useful details:</p>
+  <ul>
+    <li><strong>Test Connection</strong> writes, lists and deletes a test file, and reports the provider&rsquo;s error if it fails, so you find permission problems before you rely on the setup.</li>
+    <li>Large bundles are uploaded in resumable parts, and can be downloaded back to the server and restored.</li>
+    <li>Scheduled backups can encrypt, upload automatically and optionally delete the server copy after upload.</li>
+    <li>Retention rules apply to both local and cloud backups.</li>
+    <li>Saved passphrases and cloud secret keys are encrypted using your site&rsquo;s WordPress security keys and not stored in plain text.</li>
+  </ul>
+  <p>Step-by-step setup for each provider is in the <a href="../docs.html#cloud-storage">cloud storage documentation</a>.</p>
+</section>
+
+<section id="verify">
+  <h2>Prove you can get it back</h2>
+  <p>Once backups are arriving off-site, check three things at least occasionally:</p>
+  <ul>
+    <li>The newest file is really there, with a plausible size and date.</li>
+    <li>You can download or fetch it without relying on the site you are protecting.</li>
+    <li>A restore from that copy works, including the passphrase if it is encrypted. The <a href="restore-wordpress-from-backup.html">restore guide</a> walks through it.</li>
+  </ul>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Is Dropbox good enough for WordPress backups?</summary><p class="faq-a">For small and medium sites it can work well, especially if you already use it, as long as your plan has enough space and you accept its limits. For large archives or many sites, object storage or SFTP is often a better fit.</p></details>
+  <details class="faq"><summary>Do I have to pay for cloud storage?</summary><p class="faq-a">Usually, yes, though some providers have free tiers with limits. With Slice Backup, the plugin itself is free and has no paid add-ons; storage is billed by whichever provider you connect.</p></details>
+  <details class="faq"><summary>Is it safe to keep WordPress backups in the cloud?</summary><p class="faq-a">It can be, if you use a dedicated key limited to the backup location, turn on multi-factor authentication, and encrypt the backup before upload so the provider only stores encrypted data.</p></details>
+  <details class="faq"><summary>How many backups should I keep off-site?</summary><p class="faq-a">Enough to cover problems that are noticed late. A retention scheme such as keeping the newest backup for each of the last several days, weeks and months gives you recent and older restore points without keeping everything.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Send backups to storage you control</h2>
+  <p>Slice Backup uploads to your own S3-compatible, SFTP or Dropbox account, with no add-ons or license keys.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+<aside class="post-related" aria-labelledby="related-title">
+  <h2 id="related-title">Keep reading</h2>
+  <ul>
+    <li><a href="wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></li>
+    <li><a href="wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></li>
+    <li><a href="migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></li>
+    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
+  </ul>
+</aside>
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

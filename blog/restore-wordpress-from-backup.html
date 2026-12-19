@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>How to Restore a WordPress Site from a Backup, Safely</title>
+  <meta name="description" content="How to restore WordPress from a backup: choose the right restore type, test on staging first, check the result and undo a restore that goes wrong."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/restore-wordpress-from-backup.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T09:20:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T09:20:00+00:00">
+  <meta property="article:section" content="WordPress Restore"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Restore a WordPress Site from a Backup, Safely">
+  <meta property="og:description" content="How to restore WordPress from a backup: choose the right restore type, test on staging first, check the result and undo a restore that goes wrong.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/restore-wordpress-from-backup.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Restore a WordPress Site from a Backup, Safely">
+  <meta name="twitter:description" content="How to restore WordPress from a backup: choose the right restore type, test on staging first, check the result and undo a restore that goes wrong.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/restore-wordpress-from-backup.html#article",
+        "headline": "How to restore a WordPress site from a backup",
+        "description": "How to restore WordPress from a backup: choose the right restore type, test on staging first, check the result and undo a restore that goes wrong.",
+        "datePublished": "2026-12-20T09:20:00+00:00",
+        "dateModified": "2026-12-20T09:20:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "WordPress Restore",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/restore-wordpress-from-backup.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "How to restore a WordPress site from a backup", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/restore-wordpress-from-backup.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": "Will restoring a backup delete my newer content?", "acceptedAnswer": {"@type": "Answer", "text": "A database restore replaces the current database, so posts, comments and orders created after the backup was taken will be lost unless you export them first. That is why it helps to take a fresh backup of the current state before you restore."}},
+          {"@type": "Question", "name": "Can I restore only one plugin or just the database?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes. Manual restores can copy a single plugin folder or import only the database, and many backup tools let you choose components, for example database only, media only or a custom selection."}},
+          {"@type": "Question", "name": "Can I restore a backup to a different domain?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but the old URL has to be replaced throughout the database, including serialized values. Use a tool that handles serialized data safely, such as WP-CLI search-replace or a migration plugin."}},
+          {"@type": "Question", "name": "Why was I logged out after restoring?", "acceptedAnswer": {"@type": "Answer", "text": "A database restore replaces the users and session data, so existing login sessions usually stop working. Log in with an account that exists in the restored backup."}},
+          {"@type": "Question", "name": "Can I undo a restore?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you prepared for it. Some tools keep a safety copy of what was replaced. Otherwise, take a backup of the current state first and restore that if needed."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap post">
+  <header class="post-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Restore a WordPress site from a backup</span></nav>
+    <p class="post-meta"><span class="pill">WordPress Restore</span><time datetime="2026-12-20T09:20:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+    <h1>How to restore a WordPress site from a backup</h1>
+    <p class="lead">Restoring is the part of backups people rarely practise. This guide explains what to decide before you restore, the main ways to do it, what to check afterwards, and how to recover if the restore itself goes wrong.</p>
+  </header>
+
+  <div class="docs-content post-body">
+  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+    <li><a href="#before">Before you restore anything</a></li>
+    <li><a href="#methods">Ways to restore</a></li>
+    <li><a href="#staging">Restore on staging first when you can</a></li>
+    <li><a href="#verify">What to check after a restore</a></li>
+    <li><a href="#slice-backup">Restoring with Slice Backup</a></li>
+    <li><a href="#troubleshooting">If the restore goes wrong</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+
+<section id="before">
+  <h2>Before you restore anything</h2>
+  <ol>
+    <li><strong>Decide what is broken.</strong> A bad plugin update, deleted content, a hacked site and a failed server need different restores (see the table below).</li>
+    <li><strong>Choose the right backup.</strong> Pick the newest one from <em>before</em> the problem started, not simply the newest one.</li>
+    <li><strong>Back up the current state first,</strong> even if it is broken. A restore replaces data, and the broken site may contain content newer than your backup.</li>
+    <li><strong>Check you have what the backup needs:</strong> the encryption passphrase if it is encrypted, and credentials for wherever it is stored.</li>
+  </ol>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="What to restore in common situations">
+  <table>
+    <thead><tr><th>Situation</th><th>What to restore</th></tr></thead>
+    <tbody>
+      <tr><td>A plugin or theme update broke the site</td><td>Plugin or theme files, or the full site if you are unsure what changed.</td></tr>
+      <tr><td>Posts or settings were deleted or changed</td><td>The database. Expect to lose anything added after the backup.</td></tr>
+      <tr><td>Media files are missing</td><td>The uploads folder only.</td></tr>
+      <tr><td>The site was hacked</td><td>A full restore from before the compromise, then update everything and change all passwords and keys. A backup taken after the compromise can bring the problem back.</td></tr>
+      <tr><td>The server failed or you are moving host</td><td>A full restore onto a fresh WordPress, with the URL replaced if the address changes.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="methods">
+  <h2>Ways to restore</h2>
+  <h3>From your host&rsquo;s control panel</h3>
+  <p>Many hosts offer a one-click restore of their own backups. It is fast, but you depend on how long the host keeps backups and what they include.</p>
+  <h3>With a backup plugin</h3>
+  <p>If you made the backup with a plugin, restoring is usually done from the same plugin: pick the backup, choose what to restore, and start the job. This is the easiest route if WordPress still loads. If it does not, you may first need a clean WordPress install with the plugin added, then upload or fetch the backup.</p>
+  <h3>Manually</h3>
+  <ol>
+    <li>Copy the files back over SFTP or SSH (at least <code>wp-content</code>).</li>
+    <li>Import the database: <code>wp db import backup.sql</code>, or through phpMyAdmin.</li>
+    <li>Check that <code>wp-config.php</code> still has the right database credentials and table prefix.</li>
+    <li>If the site address changed, run a search-replace that handles serialized data (see <a href="migrate-wordpress-site-to-new-host.html#urls">why changing the URL can break a site</a>).</li>
+  </ol>
+</section>
+
+<section id="staging">
+  <h2>Restore on staging first when you can</h2>
+  <p>If the live site is down, you may not have time. Otherwise, restoring to a staging site or a spare subdomain first answers three questions safely: does the backup open, is it complete, and how long does it take? Doing this on a schedule turns a stressful, unknown process into a rehearsed one. It is also how you find out that the passphrase is missing before you need it.</p>
+</section>
+
+<section id="verify">
+  <h2>What to check after a restore</h2>
+  <ul>
+    <li><strong>Log in.</strong> A database restore replaces the site&rsquo;s users and session data, so you will usually be logged out. Sign in with an account from the restored site.</li>
+    <li><strong>Open the front end,</strong> several posts and pages, and the main menu.</li>
+    <li><strong>Check media.</strong> Missing images suggest the uploads were not restored or the URLs are wrong.</li>
+    <li><strong>Permalinks.</strong> If pretty links 404, save <strong>Settings &rarr; Permalinks</strong> once.</li>
+    <li><strong>Forms, checkout and email,</strong> with a test submission.</li>
+    <li><strong>Scheduled tasks and caches.</strong> Clear caches and confirm scheduled backups are still configured.</li>
+    <li><strong>Site Health.</strong> Look for PHP version warnings or plugins that no longer load.</li>
+  </ul>
+</section>
+
+<section id="slice-backup">
+  <h2>Restoring with Slice Backup</h2>
+  <p>Restores in <a href="../index.html">Slice Backup</a> run under <strong>Tools &rarr; Slice Backup &rarr; Restore</strong>. You can upload a bundle (chunked and resumable, so browser and PHP upload limits do not cap its size), choose one from connected cloud storage, pull it from another site with a transfer key, or paste a Google Drive, OneDrive or Dropbox share link. An encrypted bundle needs its passphrase. Then you pick which components to restore and, if the address changed, enter the new one.</p>
+  <p>A few behaviours are worth knowing:</p>
+  <ul>
+    <li><strong>PHP check.</strong> Before restoring, it compares the bundle&rsquo;s plugins and theme with the destination&rsquo;s PHP version and lists problems in a downloadable report. Nothing is deactivated unless you tick the option for that.</li>
+    <li><strong>Staged, then switched.</strong> The new database tables and plugin and theme files are prepared next to the live ones and switched in together.</li>
+    <li><strong>A safety copy is kept.</strong> The replaced database, plugins and themes are kept for 7 days. Uploads, WordPress core and translations are copied in place and cannot be undone this way.</li>
+    <li><strong>Undo.</strong> From the Restore tab, or with <code>wp slice-backup rollback undo</code>. You can also discard the safety copy once you are happy.</li>
+    <li><strong>Crash recovery.</strong> If a step crashes, it is retried in smaller pieces instead of repeating forever.</li>
+  </ul>
+  <p>Details are in the <a href="../docs.html#restoring">restore documentation</a> and the <a href="../docs.html#rollback">rollback and safety copy</a> section.</p>
+</section>
+
+<section id="troubleshooting">
+  <h2>If the restore goes wrong</h2>
+  <ul>
+    <li><strong>White screen or fatal error.</strong> Turn on <code>WP_DEBUG_LOG</code> and read <code>wp-content/debug.log</code>. WordPress&rsquo;s own recovery mode can also pause a plugin or theme that causes a fatal error.</li>
+    <li><strong>Redirects to the old domain.</strong> The <code>siteurl</code> and <code>home</code> values still hold the old address. Fix them with a URL replacement.</li>
+    <li><strong>Different PHP version.</strong> Some plugins and themes do not run on newer or older PHP. Look for them in the restore report or the debug log.</li>
+    <li><strong>Backup will not upload.</strong> Large files can hit upload limits. A resumable or chunked upload, or fetching from storage directly, avoids them.</li>
+    <li><strong>Wrong backup restored.</strong> If your tool keeps a safety copy, undo and try another. Otherwise, restore your pre-restore backup.</li>
+  </ul>
+  <p>If restores of big sites time out, read <a href="wordpress-backup-fails-large-sites.html">why WordPress backups fail on large sites</a>; the same limits apply.</p>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Will restoring a backup delete my newer content?</summary><p class="faq-a">A database restore replaces the current database, so posts, comments and orders created after the backup was taken will be lost unless you export them first. That is why it helps to take a fresh backup of the current state before you restore.</p></details>
+  <details class="faq"><summary>Can I restore only one plugin or just the database?</summary><p class="faq-a">Often yes. Manual restores can copy a single plugin folder or import only the database, and many backup tools let you choose components, for example database only, media only or a custom selection.</p></details>
+  <details class="faq"><summary>Can I restore a backup to a different domain?</summary><p class="faq-a">Yes, but the old URL has to be replaced throughout the database, including serialized values. Use a tool that handles serialized data safely, such as WP-CLI search-replace or a migration plugin.</p></details>
+  <details class="faq"><summary>Why was I logged out after restoring?</summary><p class="faq-a">A database restore replaces the users and session data, so existing login sessions usually stop working. Log in with an account that exists in the restored backup.</p></details>
+  <details class="faq"><summary>Can I undo a restore?</summary><p class="faq-a">Only if you prepared for it. Some tools keep a safety copy of what was replaced. Otherwise, take a backup of the current state first and restore that if needed.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Make restores less stressful</h2>
+  <p>Slice Backup stages each restore, reports what happened, and keeps a safety copy for 7 days so you can undo it.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+<aside class="post-related" aria-labelledby="related-title">
+  <h2 id="related-title">Keep reading</h2>
+  <ul>
+    <li><a href="wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></li>
+    <li><a href="migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></li>
+    <li><a href="wordpress-backup-storage-options.html">Where to store WordPress backups: S3, SFTP, Dropbox and more</a></li>
+    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
+  </ul>
+</aside>
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

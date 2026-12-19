@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build blog index, manifest and sitemap
+        run: python3 scripts/build-blog.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
