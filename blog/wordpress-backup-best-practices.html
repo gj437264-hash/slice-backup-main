@@ -24,6 +24,7 @@
   <meta property="article:modified_time" content="2026-12-20T09:50:00+00:00">
   <meta property="article:section" content="WordPress Backup"><!-- REQUIRED: category label shown on the card -->
   <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/wordpress-backup-best-practices.svg">
   <meta property="og:site_name" content="Slice Backup">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="WordPress Backup Best Practices: A Practical Checklist">
@@ -112,16 +113,35 @@
 </header>
 
 <main id="main">
-<article class="wrap post">
-  <header class="post-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">WordPress backup best practices</span></nav>
-    <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
-    <h1>WordPress backup best practices: a practical checklist</h1>
-    <p class="lead">Most backup advice comes down to a few habits: back up the right things, keep copies somewhere else, keep them long enough, and prove that a restore works. Here is how to set that up for a WordPress site without over-engineering it.</p>
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">WordPress backup best practices</span></nav>
+      <p class="post-meta"><span class="pill">WordPress Backup</span></p>
+      <h1>WordPress backup best practices: a practical checklist</h1>
+      <p class="lead">Most backup advice comes down to a few habits: back up the right things, keep copies somewhere else, keep them long enough, and prove that a restore works. Here is how to set that up for a WordPress site without over-engineering it.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span><!--auto:read-->7 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-backup-best-practices.html&amp;text=WordPress%20backup%20best%20practices%3A%20a%20practical%20checklist" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-backup-best-practices.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=WordPress%20backup%20best%20practices%3A%20a%20practical%20checklist&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-backup-best-practices.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
   </header>
 
-  <div class="docs-content post-body">
-  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
     <li><a href="#what-to-back-up">What a complete WordPress backup contains</a></li>
     <li><a href="#how-often">Decide how often to back up</a></li>
     <li><a href="#321">Keep more than one copy, and not all in one place</a></li>
@@ -133,7 +153,18 @@
     <li><a href="#slice-backup">Where Slice Backup fits</a></li>
     <li><a href="#faq">Frequently asked questions</a></li>
   </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>Back up both the database and the files, and keep at least one copy outside your hosting account.</li>
+          <li>Match backup frequency to how much recent work you can afford to lose.</li>
+          <li>A backup you have never restored is an assumption, so test it on staging.</li>
+        </ul>
+      </div>
 
+      <div class="docs-content post-body">
 <section id="what-to-back-up">
   <h2>What a complete WordPress backup contains</h2>
   <p>A WordPress site lives in two places, and a backup that misses either one cannot rebuild the site:</p>
@@ -240,19 +271,49 @@
   <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
   <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
 </aside>
+      </div>
 
-<aside class="post-related" aria-labelledby="related-title">
-  <h2 id="related-title">Keep reading</h2>
-  <ul>
-    <li><a href="restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></li>
-    <li><a href="wordpress-backup-storage-options.html">Where to store WordPress backups: S3, SFTP, Dropbox and more</a></li>
-    <li><a href="wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></li>
-    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
-  </ul>
-</aside>
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-site-to-new-host.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-fails-large-sites.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T09:30:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/restore-wordpress-from-backup.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Restore</span><time datetime="2026-12-20T09:20:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
   </div>
 </article>
 </main>
+
 
 <footer class="footer">
   <div class="wrap foot-row">

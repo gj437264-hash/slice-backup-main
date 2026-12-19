@@ -6,10 +6,16 @@ CI runs it before every GitHub Pages deploy (see .github/workflows).
 
 What it does
   1. Reads every blog/*.html (files starting with "_" are templates/drafts and are skipped).
-  2. Pulls the metadata out of each article's own <head>/<h1>, validates it.
-  3. Writes blog-posts.json         (machine-readable manifest)
-          blog.html, blog-page-N.html   (static, crawlable index pages; no JavaScript needed)
-          sitemap.xml                   (core pages are preserved; blog URLs are regenerated)
+  2. Pulls the metadata out of each article's own <head>/<h1>, and validates it.
+  3. Writes   blog-posts.json            machine-readable manifest
+              blog.html, blog-page-N.html  static, crawlable index pages (no JavaScript needed)
+              sitemap.xml                  core pages are preserved; blog URLs are regenerated
+  4. Refreshes the auto-generated blocks inside each article, so you never maintain them by hand:
+              <!--auto:toc-->      table of contents (from the <section id><h2> headings)
+              <!--auto:related-->  "Keep reading" cards (same category first, then newest)
+              <!--auto:share-->    share links
+              <!--auto:read-->     reading time
+
 Python standard library only. Exits non-zero if any article has a metadata problem,
 so a broken post fails the deploy instead of shipping.
 """
@@ -21,13 +27,16 @@ import sys
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://gj437264-hash.github.io/slice-backup-main/"
-POSTS_PER_PAGE = 12
+POSTS_PER_PAGE = 12          # the first page's featured post counts towards this
+DEFAULT_COVER = "assets/blog/default.svg"
 BLOG_DIR = ROOT / "blog"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
+ARROW = '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>'
 
 
 class Meta(HTMLParser):
@@ -41,9 +50,11 @@ class Meta(HTMLParser):
         self.h1 = []
         self.h1_count = 0
         self.jsonld = []
-        self.words = 0
+        self.body_words = 0
+        self.article_words = 0
         self._stack = []
         self._in_article = 0
+        self._body_depth = 0
         self._cur_script_ld = False
 
     def handle_starttag(self, tag, attrs):
@@ -62,6 +73,11 @@ class Meta(HTMLParser):
         elif tag == "script" and a.get("type") == "application/ld+json":
             self._cur_script_ld = True
             self.jsonld.append("")
+        if tag == "div":
+            if self._body_depth:
+                self._body_depth += 1
+            elif "post-body" in (a.get("class") or "").split():
+                self._body_depth = 1
 
     def handle_endtag(self, tag):
         while self._stack:
@@ -71,6 +87,8 @@ class Meta(HTMLParser):
             self._in_article -= 1
         if tag == "script":
             self._cur_script_ld = False
+        if tag == "div" and self._body_depth:
+            self._body_depth -= 1
 
     def handle_data(self, data):
         if self._cur_script_ld:
@@ -80,8 +98,13 @@ class Meta(HTMLParser):
             self.title += data
         if "h1" in self._stack:
             self.h1.append(data)
-        if self._in_article and "script" not in self._stack and "style" not in self._stack:
-            self.words += len(data.split())
+        if "script" in self._stack or "style" in self._stack:
+            return
+        n = len(data.split())
+        if self._in_article:
+            self.article_words += n
+        if self._body_depth:
+            self.body_words += n
 
 
 def parse_when(value):
@@ -106,8 +129,9 @@ def read_posts():
             continue
         slug = path.stem
         rel = f"blog/{path.name}"
+        text = path.read_text(encoding="utf-8")
         p = Meta()
-        p.feed(path.read_text(encoding="utf-8"))
+        p.feed(text)
         problems = []
 
         title = re.sub(r"\s+", " ", p.title).strip()
@@ -116,6 +140,7 @@ def read_posts():
         published = p.meta.get("article:published_time", "").strip()
         modified = p.meta.get("article:modified_time", "").strip() or published
         section = p.meta.get("article:section", "").strip()
+        cover = p.meta.get("slice:cover", "").strip() or DEFAULT_COVER
         expected = f"{BASE}blog/{path.name}"
 
         if not title:
@@ -140,10 +165,12 @@ def read_posts():
             problems.append(f"canonical must be {expected} (got {p.canonical!r})")
         if p.meta.get("og:url") != expected:
             problems.append("og:url must equal the canonical URL")
-        if "%%" in path.read_text(encoding="utf-8"):
+        if "%%" in text:
             problems.append("unreplaced %%TOKEN%% placeholder")
         if "noindex" in p.meta.get("robots", ""):
             problems.append("robots is noindex: set it to index, follow when you publish (or keep the file name starting with _ while drafting)")
+        if not (ROOT / cover).is_file():
+            problems.append(f"cover image not found: {cover} (set <meta name=\"slice:cover\"> or add the file)")
         ld_ok = False
         for block in p.jsonld:
             try:
@@ -165,6 +192,7 @@ def read_posts():
         if problems:
             errors.append((rel, problems))
             continue
+        words = p.body_words or p.article_words
         posts.append({
             "title": h1,
             "slug": slug,
@@ -174,28 +202,65 @@ def read_posts():
             "modified": modified[:10],
             "excerpt": desc,
             "category": section,
-            "readingTimeMinutes": max(1, math.ceil(p.words / 220)),
+            "cover": cover,
+            "readingTimeMinutes": max(1, math.ceil(words / 220)),
             "_when": when,
+            "_path": path,
         })
     posts.sort(key=lambda x: (x["_when"], x["slug"]), reverse=True)  # newest first
-    for post in posts:
-        del post["_when"]
     return posts, errors
 
 
-def card(post):
+# ---------------------------------------------------------------- rendering
+
+def meta_row(post):
+    return (f'<p class="post-meta"><span class="pill">{html.escape(post["category"])}</span>'
+            f'<time datetime="{post["published"]}">{human_date(post["date"])}</time>'
+            f'<span>{post["readingTimeMinutes"]} min read</span></p>')
+
+
+def cover_img(post, prefix, eager=False):
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img class="post-cover-img" src="{prefix}{html.escape(post["cover"])}" '
+            f'width="1200" height="630" {loading} alt="">')
+
+
+def card_link(post, prefix):
+    t, u = html.escape(post["title"]), prefix + html.escape(post["url"])
+    return f'<a class="card-link" href="{u}">Read article<span class="sr-only">: {t}</span>{ARROW}</a>'
+
+
+def card(post, prefix="", compact=False):
     t = html.escape(post["title"])
-    u = html.escape(post["url"])
+    u = prefix + html.escape(post["url"])
+    head = "h3"
+    parts = [
+        '    <li><article class="post-card">',
+        f'      {cover_img(post, prefix)}',
+        '      <div class="post-card-body">',
+        f'        {meta_row(post)}',
+        f'        <{head}><a class="stretched" href="{u}">{t}</a></{head}>',
+    ]
+    if not compact:
+        parts.append(f'        <p class="excerpt">{html.escape(post["excerpt"])}</p>')
+        parts.append(f'        {card_link(post, prefix)}')
+    parts += ["      </div>", "    </article></li>"]
+    return "\n".join(parts)
+
+
+def feature(post):
+    t, u = html.escape(post["title"]), html.escape(post["url"])
     return (
-        '    <li><article class="post-card">\n'
-        f'      <p class="post-meta"><span class="pill">{html.escape(post["category"])}</span>'
-        f'<time datetime="{post["date"]}">{human_date(post["date"])}</time>'
-        f'<span>{post["readingTimeMinutes"]} min read</span></p>\n'
-        f'      <h2><a href="{u}">{t}</a></h2>\n'
-        f'      <p>{html.escape(post["excerpt"])}</p>\n'
-        f'      <a class="more-link" href="{u}">Read article<span class="sr-only">: {t}</span> &rarr;</a>\n'
-        "    </article></li>"
-    )
+        '  <article class="feature">\n'
+        f'    {cover_img(post, "", eager=True)}\n'
+        '    <div class="feature-body">\n'
+        '      <span class="feature-label">Latest article</span>\n'
+        f'      {meta_row(post)}\n'
+        f'      <h2><a class="stretched" href="{u}">{t}</a></h2>\n'
+        f'      <p class="excerpt">{html.escape(post["excerpt"])}</p>\n'
+        f'      {card_link(post, "")}\n'
+        '    </div>\n'
+        '  </article>\n')
 
 
 def page_name(n):
@@ -247,6 +312,17 @@ def render_index(posts):
                 {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "blog.html"}]},
         ]
         jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+        top = ""
+        rest = chunk
+        if n == 1 and chunk:
+            top = feature(chunk[0])
+            rest = chunk[1:]
+        grid = ""
+        if rest:
+            grid = ('  <h2 class="blog-section-title">' + ("More articles" if n == 1 else "Articles") + '</h2>\n'
+                    '  <ul class="post-grid">\n' + "\n".join(card(p) for p in rest) + "\n  </ul>\n")
+        if not chunk:
+            grid = "  <p>No posts yet.</p>\n"
         page = (template
                 .replace("%%TITLE%%", title)
                 .replace("%%DESCRIPTION%%", html.escape(desc))
@@ -254,14 +330,73 @@ def render_index(posts):
                 .replace("%%HEAD_LINKS%%", "\n".join(head_links))
                 .replace("%%BASE%%", BASE)
                 .replace("%%JSONLD%%", jsonld.replace("&", "\\u0026").replace("<", "\\u003c"))
-                .replace("%%PAGE_NOTE%%", "" if posts else '  <p>No posts yet.</p>\n')
-                .replace("%%POSTS%%", "\n".join(card(p) for p in chunk))
+                .replace("%%FEATURE%%", top)
+                .replace("%%GRID%%", grid)
                 .replace("%%PAGINATION%%", pagination(n, total)))
-        # collapse the empty line left by an empty %%HEAD_LINKS%%
         page = page.replace('">\n\n  <meta name="robots"', '">\n  <meta name="robots"')
         out[page_name(n)] = page
     return out, total
 
+
+# ---------------------------------------------------------------- article auto blocks
+
+def auto_block(text, name, content):
+    pattern = re.compile(rf"<!--auto:{name}-->.*?<!--/auto:{name}-->", re.S)
+    if not pattern.search(text):
+        return text
+    return pattern.sub(lambda m: f"<!--auto:{name}-->{content}<!--/auto:{name}-->", text, count=1)
+
+
+def toc_html(text):
+    body = text.split('class="docs-content post-body"', 1)[-1]
+    items = re.findall(r'<section id="([^"]+)"[^>]*>\s*<h2[^>]*>(.*?)</h2>', body, re.S)
+    if not items:
+        return ""
+    lis = "\n".join(f'    <li><a href="#{i}">{t}</a></li>' for i, t in items)
+    return ('\n    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>\n'
+            f'  <ol>\n{lis}\n  </ol></nav>\n    ')
+
+
+def share_html(post):
+    url = quote(BASE + post["url"], safe="")
+    title = quote(post["title"], safe="")
+    return ('\n      <div class="share"><span>Share</span>'
+            f'<a href="https://twitter.com/intent/tweet?url={url}&amp;text={title}" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a>'
+            f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={url}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>'
+            f'<a href="mailto:?subject={title}&amp;body={url}">Email</a></div>\n      ')
+
+
+def related_html(post, posts):
+    others = [p for p in posts if p["slug"] != post["slug"]]
+    others.sort(key=lambda p: (p["category"] != post["category"], -p["_when"].timestamp()))
+    pick = others[:3]
+    if not pick:
+        return ""
+    cards = "\n".join(card(p, prefix="../", compact=True) for p in pick)
+    return ('\n  <aside class="post-related" aria-labelledby="related-title">\n'
+            '    <h2 id="related-title">Keep reading</h2>\n'
+            f'    <ul class="post-grid">\n{cards}\n    </ul>\n'
+            '    <p><a href="../blog.html">All Slice Backup blog posts</a></p>\n'
+            '  </aside>\n  ')
+
+
+def refresh_articles(posts):
+    changed = []
+    for post in posts:
+        path = post["_path"]
+        text = path.read_text(encoding="utf-8")
+        new = text
+        new = auto_block(new, "toc", toc_html(new))
+        new = auto_block(new, "share", share_html(post))
+        new = auto_block(new, "related", related_html(post, posts))
+        new = auto_block(new, "read", f'{post["readingTimeMinutes"]} min read')
+        if new != text:
+            path.write_text(new, encoding="utf-8", newline="\n")
+            changed.append(f'blog/{path.name}')
+    return changed
+
+
+# ---------------------------------------------------------------- sitemap, output
 
 def build_sitemap(posts, pages_total):
     path = ROOT / "sitemap.xml"
@@ -306,8 +441,9 @@ def main():
         return 1
 
     pages, total = render_index(posts)
-    changed = []
-    if write(ROOT / "blog-posts.json", json.dumps(posts, indent=2, ensure_ascii=False) + "\n"):
+    changed = refresh_articles(posts)
+    manifest = [{k: v for k, v in p.items() if not k.startswith("_")} for p in posts]
+    if write(ROOT / "blog-posts.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"):
         changed.append("blog-posts.json")
     for name, text in pages.items():
         if write(ROOT / name, text):

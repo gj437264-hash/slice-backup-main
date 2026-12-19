@@ -24,6 +24,7 @@
   <meta property="article:modified_time" content="2026-12-20T09:10:00+00:00">
   <meta property="article:section" content="Backup Storage"><!-- REQUIRED: category label shown on the card -->
   <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/wordpress-backup-storage-options.svg">
   <meta property="og:site_name" content="Slice Backup">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Where to Store WordPress Backups: S3, SFTP, Dropbox &amp; More">
@@ -112,16 +113,35 @@
 </header>
 
 <main id="main">
-<article class="wrap post">
-  <header class="post-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Where to store WordPress backups</span></nav>
-    <p class="post-meta"><span class="pill">Backup Storage</span><time datetime="2026-12-20T09:10:00+00:00">December 20, 2026</time><span>5 min read</span></p>
-    <h1>Where to store WordPress backups: S3, SFTP, Dropbox and more</h1>
-    <p class="lead">A backup is only as safe as the place it is kept. This guide compares the common storage options for WordPress backups, what to look for when choosing, and how to lock the destination down.</p>
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Where to store WordPress backups</span></nav>
+      <p class="post-meta"><span class="pill">Backup Storage</span></p>
+      <h1>Where to store WordPress backups: S3, SFTP, Dropbox and more</h1>
+      <p class="lead">A backup is only as safe as the place it is kept. This guide compares the common storage options for WordPress backups, what to look for when choosing, and how to lock the destination down.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T09:10:00+00:00">December 20, 2026</time><span><!--auto:read-->5 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-backup-storage-options.html&amp;text=Where%20to%20store%20WordPress%20backups%3A%20S3%2C%20SFTP%2C%20Dropbox%20and%20more" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-backup-storage-options.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=Where%20to%20store%20WordPress%20backups%3A%20S3%2C%20SFTP%2C%20Dropbox%20and%20more&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-backup-storage-options.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
   </header>
 
-  <div class="docs-content post-body">
-  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/wordpress-backup-storage-options.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
     <li><a href="#why-off-site">Why &ldquo;on the server&rdquo; is not enough</a></li>
     <li><a href="#options">The main options compared</a></li>
     <li><a href="#choose">How to choose</a></li>
@@ -130,7 +150,18 @@
     <li><a href="#verify">Prove you can get it back</a></li>
     <li><a href="#faq">Frequently asked questions</a></li>
   </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>Keep one copy outside your hosting account; the live site counts as the first of three.</li>
+          <li>Use a dedicated, least-privilege access key and encrypt the backup before it leaves the server.</li>
+          <li>Slice Backup supports S3-compatible storage, SFTP and Dropbox, always with your own account.</li>
+        </ul>
+      </div>
 
+      <div class="docs-content post-body">
 <section id="why-off-site">
   <h2>Why &ldquo;on the server&rdquo; is not enough</h2>
   <p>A backup stored in the same hosting account as your site shares its fate: if the account is suspended, the server fails, or access is lost, both disappear. Keeping at least one copy somewhere else is the &ldquo;1&rdquo; in the 3-2-1 rule, which our <a href="wordpress-backup-best-practices.html">backup checklist</a> explains. The real question is where that second location should be.</p>
@@ -219,19 +250,49 @@
   <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
   <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
 </aside>
+      </div>
 
-<aside class="post-related" aria-labelledby="related-title">
-  <h2 id="related-title">Keep reading</h2>
-  <ul>
-    <li><a href="wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></li>
-    <li><a href="wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></li>
-    <li><a href="migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></li>
-    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
-  </ul>
-</aside>
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-site-to-new-host.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-fails-large-sites.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T09:30:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
   </div>
 </article>
 </main>
+
 
 <footer class="footer">
   <div class="wrap foot-row">

@@ -24,6 +24,7 @@
   <meta property="article:modified_time" content="2026-12-20T09:40:00+00:00">
   <meta property="article:section" content="WordPress Migration"><!-- REQUIRED: category label shown on the card -->
   <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/migrate-wordpress-site-to-new-host.svg">
   <meta property="og:site_name" content="Slice Backup">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="How to Migrate a WordPress Site to a New Host, Step by Step">
@@ -112,16 +113,35 @@
 </header>
 
 <main id="main">
-<article class="wrap post">
-  <header class="post-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Migrate a WordPress site to a new host</span></nav>
-    <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>7 min read</span></p>
-    <h1>How to migrate a WordPress site to a new host, step by step</h1>
-    <p class="lead">Moving a WordPress site is mostly about order of operations: copy everything, fix the URLs, test it privately, and only then point your domain at the new server. This guide covers the manual route, the plugin route, and the parts that most often go wrong.</p>
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Migrate a WordPress site to a new host</span></nav>
+      <p class="post-meta"><span class="pill">WordPress Migration</span></p>
+      <h1>How to migrate a WordPress site to a new host, step by step</h1>
+      <p class="lead">Moving a WordPress site is mostly about order of operations: copy everything, fix the URLs, test it privately, and only then point your domain at the new server. This guide covers the manual route, the plugin route, and the parts that most often go wrong.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span><!--auto:read-->6 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-site-to-new-host.html&amp;text=How%20to%20migrate%20a%20WordPress%20site%20to%20a%20new%20host%2C%20step%20by%20step" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-site-to-new-host.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=How%20to%20migrate%20a%20WordPress%20site%20to%20a%20new%20host%2C%20step%20by%20step&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-site-to-new-host.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
   </header>
 
-  <div class="docs-content post-body">
-  <nav class="post-toc" aria-label="In this article"><strong>In this article</strong><ol>
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/migrate-wordpress-site-to-new-host.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
     <li><a href="#before-you-start">Before you start</a></li>
     <li><a href="#methods">Choose a migration method</a></li>
     <li><a href="#manual">The manual route in outline</a></li>
@@ -132,7 +152,18 @@
     <li><a href="#slice-backup">Migrating with Slice Backup</a></li>
     <li><a href="#faq">Frequently asked questions</a></li>
   </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>Copy the site, fix the URLs with a method that handles serialized data, and test privately before touching DNS.</li>
+          <li>Lower the DNS TTL beforehand and keep the old host running until the move is verified.</li>
+          <li>A backup-and-restore plugin turns the move into one backup and one restore.</li>
+        </ul>
+      </div>
 
+      <div class="docs-content post-body">
 <section id="before-you-start">
   <h2>Before you start</h2>
   <p>Ten minutes of preparation prevents most migration problems.</p>
@@ -249,19 +280,49 @@
   <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
   <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
 </aside>
+      </div>
 
-<aside class="post-related" aria-labelledby="related-title">
-  <h2 id="related-title">Keep reading</h2>
-  <ul>
-    <li><a href="restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></li>
-    <li><a href="wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></li>
-    <li><a href="wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></li>
-    <li><a href="../blog.html">All Slice Backup blog posts</a></li>
-  </ul>
-</aside>
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-fails-large-sites.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T09:30:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/restore-wordpress-from-backup.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Restore</span><time datetime="2026-12-20T09:20:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
   </div>
 </article>
 </main>
+
 
 <footer class="footer">
   <div class="wrap foot-row">

@@ -23,12 +23,24 @@ manifest and the sitemap, and then publishes the site. The workflow also commits
 | Excerpt | `<meta name="description">` (keep it under about 160 characters) |
 | Date | `<meta property="article:published_time">` (`YYYY-MM-DD`, or a full timestamp to order posts published on the same day) |
 | Category | `<meta property="article:section">` |
-| Reading time | counted from the text inside `<article>` |
+| Reading time | counted from the text inside `.post-body` |
+| Cover image | `<meta name="slice:cover" content="assets/blog/your-image.svg">` (any 1200x630 image in `assets/blog/`; omit it to use `assets/blog/default.svg`) |
 | URL | the file name; the canonical URL must be `https://gj437264-hash.github.io/slice-backup-main/blog/<file>.html` |
 
 The build **fails** (and nothing is deployed) if a post has a missing description, a canonical that does not match
 its file name, a malformed date, no `BlogPosting` JSON-LD, several `<h1>`s, or leftover placeholders. The error
 message names the file and the problem.
+
+## Parts of a post that update themselves
+
+Inside each article the builder refreshes these blocks on every build. Leave the markers in place and never edit what is between them:
+
+- `<!--auto:toc-->`: the table of contents, built from each `<section id="..."><h2>`
+- `<!--auto:related-->`: "Keep reading" cards (same category first, then the newest posts)
+- `<!--auto:share-->`: share links
+- `<!--auto:read-->`: the reading time
+
+Write the body as `<section id="short-id"><h2>Heading</h2>...</section>` blocks and the contents list is built for you.
 
 ## Drafts
 

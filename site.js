@@ -36,7 +36,8 @@
     });
     var groups = [
       { links: navLinks },
-      { links: document.querySelectorAll('.docs-toc a[href^="#"]') }
+      { links: document.querySelectorAll('.docs-toc a[href^="#"]') },
+      { links: document.querySelectorAll('.post-toc a[href^="#"]') }
     ];
     groups.forEach(function (group) {
       var map = {};

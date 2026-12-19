@@ -34,13 +34,13 @@ jobs:
       - name: Build blog index, manifest and sitemap
         run: python3 scripts/build-blog.py
       - name: Commit regenerated blog files
-        # Keeps blog.html, blog-posts.json and sitemap.xml in the repo in step with the deployed site.
+        # Keeps blog.html, blog-posts.json, sitemap.xml and the auto-generated blocks inside posts in the repo in step with the deployed site.
         # Pushes made with GITHUB_TOKEN do not start another workflow run, so this cannot loop.
         run: |
-          if [ -n "$(git status --porcelain -- blog.html "blog-page-*.html" blog-posts.json sitemap.xml)" ]; then
+          if [ -n "$(git status --porcelain -- blog blog.html "blog-page-*.html" blog-posts.json sitemap.xml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A -- blog.html "blog-page-*.html" blog-posts.json sitemap.xml
+            git add -A -- blog blog.html "blog-page-*.html" blog-posts.json sitemap.xml
             git commit -m "Update blog index and sitemap [automated]"
             git push || echo "Could not push (protected branch or a newer commit exists); the deployed site is still up to date."
           fi

@@ -24,6 +24,7 @@
   <meta property="article:modified_time" content="%%DATE%%">
   <meta property="article:section" content="%%SECTION%%"><!-- REQUIRED: category label shown on the card -->
   <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/default.svg"><!-- cover image path from the site root; omit to use assets/blog/default.svg -->
   <meta property="og:site_name" content="Slice Backup">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="%%META_TITLE%%">
@@ -104,19 +105,56 @@
 </header>
 
 <main id="main">
-<article class="wrap post">
-  <header class="post-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">%%CRUMB%%</span></nav>
-    <p class="post-meta"><span class="pill">%%SECTION%%</span><time datetime="%%DATE%%">%%DATE_HUMAN%%</time><span>%%READ_MIN%% min read</span></p>
-    <h1>%%H1%%</h1>
-    <p class="lead">%%LEAD%%</p>
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">%%CRUMB%%</span></nav>
+      <p class="post-meta"><span class="pill">%%SECTION%%</span></p>
+      <h1>%%H1%%</h1>
+      <p class="lead">%%LEAD%%</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="%%DATE%%">%%DATE_HUMAN%%</time><span><!--auto:read-->%%READ_MIN%% min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share--><!--/auto:share-->
+      </div>
+    </div>
   </header>
 
-  <div class="docs-content post-body">
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/default.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc--><!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+%%KEY%%
+        </ul>
+      </div>
+
+      <div class="docs-content post-body">
 %%BODY%%
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related--><!--/auto:related-->
+    </div>
   </div>
 </article>
 </main>
+
 
 <footer class="footer">
   <div class="wrap foot-row">
