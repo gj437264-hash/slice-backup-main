@@ -208,13 +208,15 @@
 <section id="urls">
   <h2>Why changing the URL can break a site</h2>
   <p>WordPress stores the site address in many places in the database: settings, post content, widget and theme options. Many of those values are <strong>serialized</strong>, which means a string is stored together with its length:</p>
-  <pre><code>s:24:"https://new-site.example";</code></pre>
+  <pre tabindex="0" role="group" aria-label="Code example"><code>s:24:"https://new-site.example";</code></pre>
   <p>If you swap a domain with a plain text find-and-replace, the stored length no longer matches the new string. PHP then fails to read the value, and widgets, theme settings or page-builder layouts can silently reset. Safer options:</p>
   <ul>
     <li><code>wp search-replace 'https://old.example' 'https://new.example' --all-tables --dry-run</code> from WP-CLI, which understands serialized data. Run the dry run first, then repeat without <code>--dry-run</code>.</li>
     <li>A migration plugin that handles serialized data for you (our <a href="wordpress-serialized-data-search-replace.html">guide to serialized data and domain changes</a> explains how to tell a safe one from an unsafe one). Slice Backup replaces URLs across text columns while recalculating serialized string lengths, and does it without calling <code>unserialize()</code> on site data. It also handles JSON-escaped URLs and both <code>http://</code> and <code>https://</code> variants.</li>
   </ul>
   <p class="post-note">Whatever tool you use, do the replacement on the copy of the database, never on the live site.</p>
+  <div class="callout callout-warn"><strong>Do not run a plain SQL find-and-replace on the whole database.</strong> WordPress stores some settings as serialized strings that record their own length. Changing the domain inside one without updating that length makes the value unreadable, and widgets, menus or theme options can silently reset.</div>
+
 </section>
 
 <section id="test-first">
@@ -248,6 +250,8 @@
     <li>If the domain changed, add 301 redirects from the old URLs and tell search engines, for example with Google Search Console&rsquo;s change-of-address tool.</li>
     <li><strong>Set up backups on the new host</strong> straight away, and read our <a href="wordpress-backup-best-practices.html">backup checklist</a> while you are at it.</li>
   </ul>
+  <div class="callout callout-info"><strong>Slice Backup tip.</strong> After a restore, the Address check on the Restore tab lists which public addresses are unchanged, moved or missing, and can be downloaded as CSV. It only reports; it changes nothing.</div>
+
 </section>
 
 <section id="slice-backup">
@@ -261,10 +265,12 @@
   </ol>
   <p>Before restoring, it checks the plugins and theme in the bundle against the destination&rsquo;s PHP version and lists anything incompatible in the restore report. It changes nothing unless you tick the option to deactivate incompatible plugins. A restore also keeps a 7-day safety copy of the replaced database, plugins and themes, so you can undo that part from the Restore tab. The <a href="../docs.html#restoring">restore and migration docs</a> describe each step, and the <a href="../docs.html#transfer">site-to-site transfer</a> section covers push and pull.</p>
   <p>The same job can be run from a terminal:</p>
-  <pre><code>wp slice-backup import backup.zip \
+  <pre tabindex="0" role="group" aria-label="Code example"><code>wp slice-backup import backup.zip \
   --old-url="https://old.example" \
   --new-url="https://new.example"</code></pre>
   <p>As with any method, try it on a staging copy first if the site is important, and keep your own backup until you have verified the result.</p>
+<figure class="diagram"><ol class="d-flow" aria-label="Migrating a site with Slice Backup"><li><strong>Back up</strong><span>Full site on the old host, encrypted if you like</span></li><li><strong>Move the bundle</strong><span>Upload it, pull it with a transfer key, or paste a share link</span></li><li><strong>Restore</strong><span>Set the new address; URLs and table prefixes are converted</span></li><li><strong>Test, then switch DNS</strong><span>Check the new host before visitors see it</span></li></ol><figcaption>The same four steps as the manual route, with the copying and the URL rewrite handled for you.</figcaption></figure>
+
 </section>
 
 <section id="faq" class="post-faq">
@@ -283,6 +289,7 @@
 </aside>
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

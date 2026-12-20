@@ -211,6 +211,8 @@
   <p>Instead of one long request, a step-based backup breaks the work into many short ones. Each step does a bounded amount of work, saves where it stopped, and the next step continues from there. No single request needs much memory or time, so the limits above matter much less.</p>
   <p>Slice Backup works this way. Backups and restores run as background jobs of short steps (20 seconds each by default), and each step records its position. Steps can be driven by the open WordPress admin page, by WordPress loopback requests, or by WP-Cron, so closing the browser does not cancel a running job. Database export batches are sized by available memory rather than a fixed number of rows. If a step crashes, for example from running out of memory or a host time limit, it is detected and retried in smaller pieces. Large bundles are uploaded to cloud storage in resumable parts, and browser uploads and downloads are chunked as well.</p>
   <p>Our <a href="../index.html#problems">overview of the problems Slice Backup is built around</a> lists the design choices in more detail.</p>
+<figure class="diagram"><ol class="d-flow" aria-label="How a step-based backup runs"><li><strong>Run one step</strong><span>About 20 seconds of work, sized to the memory available</span></li><li><strong>Save position</strong><span>Written down before the step ends</span></li><li><strong>Queue the next step</strong><span>From the open admin page, a loopback request or WP-Cron</span></li><li class="d-loop"><strong>Repeat until done</strong><span>An interrupted step resumes instead of starting over</span></li></ol><figcaption>One long request becomes many short ones, so no single request has to survive the host&rsquo;s time limit.</figcaption></figure>
+
 </section>
 
 <section id="limitations">
@@ -222,6 +224,8 @@
     <li><strong>Very restrictive hosts</strong> that kill background processes or throttle heavily can still slow a job down, even if they do not stop it.</li>
     <li><strong>Restores need the same care.</strong> Test restoring a large backup on staging before you need it; see <a href="restore-wordpress-from-backup.html">how to restore a WordPress site from a backup</a>.</li>
   </ul>
+  <div class="callout callout-warn"><strong>Disk space is the limit steps cannot work around.</strong> A backup needs room for the bundle itself, and verifying or restoring an encrypted backup needs room for one decrypted copy. Check free space before a large run.</div>
+
 </section>
 
 <section id="checklist">
@@ -253,6 +257,7 @@
 </aside>
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

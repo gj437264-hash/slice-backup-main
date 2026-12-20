@@ -215,19 +215,19 @@
     <li><strong>Build a staging copy</strong> on the same server stack you are moving to, with the target PHP version. Staging on the old PHP version proves nothing.</li>
     <li><strong>Update WordPress core</strong> to a release that supports your target PHP version. Check the grid above first.</li>
     <li><strong>Audit plugins.</strong> List what is installed, what is active and what has updates. For each active plugin, check the last update date, the &ldquo;Requires PHP&rdquo; and &ldquo;Tested up to&rdquo; details in the plugin directory, and recent support threads.
-<pre><code>wp plugin list --status=active --fields=name,version,update
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp plugin list --status=active --fields=name,version,update
 wp theme list --fields=name,status,version,update</code></pre>
 </li>
     <li><strong>Audit the theme and child theme.</strong> Custom code in <code>functions.php</code> and template files is the most common place for old syntax. A commercial theme bundles its own copies of plugins.</li>
     <li><strong>Run a PHP compatibility scan.</strong> <a href="https://github.com/PHPCompatibility/PHPCompatibilityWP" target="_blank" rel="noopener noreferrer">PHPCompatibilityWP<span class="sr-only"> (opens in a new tab)</span></a> is a PHP_CodeSniffer ruleset made for WordPress code:
-<pre><code>phpcs -p wp-content/plugins wp-content/themes \
+<pre tabindex="0" role="group" aria-label="Code example"><code>phpcs -p wp-content/plugins wp-content/themes \
   --standard=PHPCompatibilityWP \
   --runtime-set testVersion 8.3- \
   --extensions=php --ignore=&#x27;*/vendor/*&#x27;</code></pre>
 
     Read errors first and deprecations second. Static analysis does not see data-dependent failures.</li>
     <li><strong>Review the error log</strong> on staging with debugging on, and click through the site while you watch it.
-<pre><code>// wp-config.php on staging only
+<pre tabindex="0" role="group" aria-label="Code example"><code>// wp-config.php on staging only
 define( &#x27;WP_DEBUG&#x27;, true );
 define( &#x27;WP_DEBUG_LOG&#x27;, true );
 define( &#x27;WP_DEBUG_DISPLAY&#x27;, false );</code></pre>
@@ -256,7 +256,7 @@ define( &#x27;WP_DEBUG_DISPLAY&#x27;, false );</code></pre>
   </table>
   </div>
   <p>To identify the plugin when the admin is unreachable, WordPress&rsquo;s <a href="https://make.wordpress.org/core/2019/04/16/fatal-error-recovery-mode-in-5-2/" target="_blank" rel="noopener noreferrer">fatal error recovery mode<span class="sr-only"> (opens in a new tab)</span></a> emails the site administrator a link when it pauses a plugin or theme. Over SSH, WP-CLI can skip loading them while you work:</p>
-<pre><code>wp plugin deactivate suspect-plugin --skip-plugins --skip-themes
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp plugin deactivate suspect-plugin --skip-plugins --skip-themes
 # or, with no WP-CLI: rename wp-content/plugins/suspect-plugin so WordPress skips it</code></pre>
 
 </section>
@@ -275,11 +275,11 @@ define( &#x27;WP_DEBUG_DISPLAY&#x27;, false );</code></pre>
   <p>It also notes when the move is a major shift from PHP 7 to PHP 8, and must-use plugins that would stop the site loading are not copied into place, with a warning in the report.</p>
   <div class="callout callout-warn"><strong>This is not a full compatibility scanner.</strong> It does not look for dynamic properties, nullable-parameter deprecations, type errors or most of the table above. The scan has limits (a cap on files per package, a size cap per file and a time budget, with a flag when it times out). A clean report means &ldquo;no known fatal syntax found&rdquo;, not &ldquo;compatible&rdquo;. Use it alongside the steps above.</div>
   <p>The check only audits what you restore. If you restore only the database and uploads, plugins and themes are not inspected, so include them:</p>
-<pre><code>wp slice-backup import backup.zip --restore=db,uploads,plugins,themes</code></pre>
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp slice-backup import backup.zip --restore=db,uploads,plugins,themes</code></pre>
 
   <h3>Optional isolation with <code>--isolate</code></h3>
   <p>By default nothing is changed: incompatible items are only listed, and WordPress&rsquo;s own recovery mode may pause a plugin that fatals. If you ask for it, Slice Backup acts on the conflicts:</p>
-<pre><code>wp slice-backup import backup.zip \
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp slice-backup import backup.zip \
   --restore=db,uploads,plugins,themes \
   --isolate</code></pre>
 
@@ -323,6 +323,7 @@ define( &#x27;WP_DEBUG_DISPLAY&#x27;, false );</code></pre>
 
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

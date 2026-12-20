@@ -249,7 +249,7 @@
   <h3>Using a short passphrase is the weak point</h3>
   <p>An attacker who has the file can try passphrases offline, and the iteration count only slows each attempt. The <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Password Storage Cheat Sheet<span class="sr-only"> (opens in a new tab)</span></a> currently suggests 600,000 iterations for PBKDF2-HMAC-SHA256 when storing passwords; Slice Backup uses 310,000, so the strength of the passphrase matters more, not less. Use a long random passphrase, at least six random words or 24 random characters from a password manager. The Slice Backup settings screen requires at least 8 characters, which is a floor, not a recommendation.</p>
   <h3>Turning it on</h3>
-<pre><code># encrypt with the saved passphrase (or the wp-config.php constant)
+<pre tabindex="0" role="group" aria-label="Code example"><code># encrypt with the saved passphrase (or the wp-config.php constant)
 wp slice-backup export --encrypt
 
 # restore an encrypted bundle
@@ -305,6 +305,7 @@ wp slice-backup import example-com-full-20261220-020000-abc123def456.slicebk</co
 
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

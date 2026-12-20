@@ -201,6 +201,8 @@
     <li>A copy in an account you control at a different provider, such as object storage, an SFTP server or Dropbox.</li>
   </ol>
   <p>A backup that sits in the same hosting account as the site is only partly a backup. If the account is suspended, the server fails, or someone with access deletes things, both go together. Our guide to <a href="wordpress-backup-storage-options.html">where to store WordPress backups</a> compares the off-site options.</p>
+<figure class="diagram"><ol class="d-flow" aria-label="The 3-2-1 rule for WordPress"><li><strong>Live site</strong><span>Copy 1, on your host</span></li><li><strong>Recent backup</strong><span>Copy 2, on the server or your computer, for quick restores</span></li><li><strong>Off-site copy</strong><span>Copy 3, in object storage, an SFTP server or Dropbox you control</span></li></ol><figcaption>The 3-2-1 rule in practice: three copies, on two types of storage, with one copy somewhere your hosting account cannot reach.</figcaption></figure>
+
 </section>
 
 <section id="retention">
@@ -217,12 +219,16 @@
     <li><strong>Store the passphrase somewhere safe and separate.</strong> An encrypted backup cannot be opened without it, and Slice Backup cannot recover a lost one. A password manager works well.</li>
     <li>Restrict who can reach the storage account, and use a dedicated access key rather than your main account credentials.</li>
   </ul>
+  <div class="callout callout-danger"><strong>There is no recovery for a lost passphrase.</strong> An encrypted Slice Backup bundle cannot be opened without its passphrase, by anyone. Store the passphrase separately from the backup, for example in a password manager.</div>
+
 </section>
 
 <section id="automate">
   <h2>Automate it, and make failures visible</h2>
   <p>Manual backups get skipped on busy weeks. Schedule them, and make sure someone is told when one fails; a job that silently stopped three months ago is a common way to discover you have no recent backup.</p>
   <p>One WordPress-specific detail: scheduled tasks run on <strong>WP-Cron</strong>, which is normally triggered by site visits. On a low-traffic site a scheduled backup can run late. The usual fix is to have the server call <code>wp-cron.php</code> on a timer (every few minutes) instead of waiting for visitors, or to run the backup itself from cron, as described in <a href="automate-wordpress-backups-wp-cli-cron.html">automating WordPress backups with WP-CLI and server cron</a>. Slice Backup supports email and JSON webhook notifications after backups, and its System tab warns when a scheduled backup is late.</p>
+  <div class="callout callout-info"><strong>Slice Backup tip.</strong> The System tab warns when a scheduled backup is more than an hour late, which is the quickest way to notice that WP-Cron is not firing on a low-traffic site.</div>
+
 </section>
 
 <section id="test-restore">
@@ -273,6 +279,7 @@
 </aside>
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

@@ -223,11 +223,11 @@
   <h2>System cron: two patterns</h2>
   <h3>Pattern A: keep the built-in schedule, drive WP-Cron from system cron</h3>
   <p>Set the schedule in Slice Backup as usual (frequency, encryption, upload, email and webhook notifications). Then stop depending on visitors:</p>
-<pre><code>// wp-config.php
+<pre tabindex="0" role="group" aria-label="Code example"><code>// wp-config.php
 define( &#x27;DISABLE_WP_CRON&#x27;, true );</code></pre>
 
   <p>and call <code>wp-cron.php</code> over HTTP every five minutes. Slice Backup runs a long backup as a series of short steps, and each step queues the next through a loopback request or a WP-Cron event, which only a web request can trigger (a WP-CLI process does not queue it):</p>
-<pre><code># crontab -e   (as the user that owns the site&#x27;s files)
+<pre tabindex="0" role="group" aria-label="Code example"><code># crontab -e   (as the user that owns the site&#x27;s files)
 SHELL=/bin/bash
 PATH=/usr/local/bin:/usr/bin:/bin
 */5 * * * * curl -fsS -m 60 https://example.com/wp-cron.php &gt;/dev/null 2&gt;&amp;1</code></pre>
@@ -235,7 +235,7 @@ PATH=/usr/local/bin:/usr/bin:/bin
   <p>Each step is short (20 seconds by default), so web request limits are not the problem here; the site does need working loopback requests. <code>wp cron event run --due-now</code> is not a substitute: from the command line only the first step of a Slice Backup job runs, and the job then waits until you run <code>wp slice-backup resume</code> or open the admin page. For a large site, use Pattern B instead. This pattern keeps Slice Backup&rsquo;s own email and webhook alerts, and its grandfather-father-son retention for scheduled backups, locally and in cloud storage.</p>
   <h3>Pattern B: call the backup from cron directly</h3>
   <p>For full control over timing, logging and alerting, schedule the export itself:</p>
-<pre><code># crontab -e
+<pre tabindex="0" role="group" aria-label="Code example"><code># crontab -e
 15 2 * * * /usr/local/bin/slice-backup-nightly.sh</code></pre>
 
   <p>This is the better fit when you manage a fleet from one place, when you want one set of alerting for everything, or when the web stack should never run backups at all.</p>
@@ -262,7 +262,7 @@ PATH=/usr/local/bin:/usr/bin:/bin
   </table>
   </div>
   <p>Realistic one-liners:</p>
-<pre><code># nightly database-only backup, encrypted, sent to cloud storage
+<pre tabindex="0" role="group" aria-label="Code example"><code># nightly database-only backup, encrypted, sent to cloud storage
 wp slice-backup export --preset=db_only --exclude-transients --encrypt --upload
 
 # weekly full backup, without spam and revisions
@@ -286,7 +286,7 @@ wp slice-backup rollback undo --yes</code></pre>
 <section id="wrapper">
   <h2>A production-style wrapper script</h2>
   <p>A bare cron line gives you no log, no alert and no protection against overlap. This wrapper adds those, using <code>flock</code> for locking and a ping URL for monitoring (any health-check service or webhook receiver will do).</p>
-<pre><code>#!/usr/bin/env bash
+<pre tabindex="0" role="group" aria-label="Code example"><code>#!/usr/bin/env bash
 # /usr/local/bin/slice-backup-nightly.sh   (run as the site&#x27;s user)
 set -Eeuo pipefail
 
@@ -345,7 +345,7 @@ curl -fsS -m 10 &quot;${PING_URL}&quot; &gt; /dev/null || true</code></pre>
   <p>Both hooks below were checked in the plugin source. They are ordinary WordPress hooks, so register them in a plugin or a must-use plugin that WP-CLI loads.</p>
   <h3><code>slice_backup_chunk_size</code> (filter)</h3>
   <p>Signature: <code>apply_filters( 'slice_backup_chunk_size', int $rows ): int</code>. It controls how many database rows are read per query during export. The default comes from the plugin&rsquo;s settings (2,500, allowed range 500 to 10,000), the filtered value is never lower than 100, and the plugin&rsquo;s memory budget may still reduce a batch. It does not control the 1 MB encryption chunks, which are fixed.</p>
-<pre><code>// mu-plugins/slice-backup-tuning.php
+<pre tabindex="0" role="group" aria-label="Code example"><code>// mu-plugins/slice-backup-tuning.php
 add_filter( &#x27;slice_backup_chunk_size&#x27;, function ( int $rows ): int {
     // Smaller batches on a memory-constrained shared host.
     return 1000;
@@ -353,7 +353,7 @@ add_filter( &#x27;slice_backup_chunk_size&#x27;, function ( int $rows ): int {
 
   <h3><code>slice_backup_after_restore</code> (action)</h3>
   <p>Signature: <code>do_action( 'slice_backup_after_restore', array $result )</code>, one argument. The array includes <code>success</code>, <code>filename</code>, <code>finishedAt</code>, <code>summary</code>, <code>compatibilityReport</code>, <code>reloginRequired</code>, <code>canRollback</code>, <code>logFile</code> and <code>actions</code>. It fires when a restore job finishes. The restore replaces the plugin folders on disk, but the process that finishes the job loaded its code before that, so a callback in a must-use plugin you control is the dependable place for it.</p>
-<pre><code>add_action( &#x27;slice_backup_after_restore&#x27;, function ( array $result ): void {
+<pre tabindex="0" role="group" aria-label="Code example"><code>add_action( &#x27;slice_backup_after_restore&#x27;, function ( array $result ): void {
     wp_cache_flush();
     wp_remote_post( &#x27;https://hooks.example.net/restore-finished&#x27;, array(
         &#x27;blocking&#x27; =&gt; false,
@@ -397,6 +397,7 @@ add_filter( &#x27;slice_backup_chunk_size&#x27;, function ( int $rows ): int {
 
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

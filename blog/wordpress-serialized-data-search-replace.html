@@ -209,7 +209,7 @@
 <section id="what-is-serialization">
   <h2>What PHP serialization is, and why WordPress uses it</h2>
   <p>WordPress options, post meta, user meta and widget data are stored in text columns, but their values are often arrays or objects. Before writing them, WordPress calls <code>maybe_serialize()</code>, which turns the structure into a string PHP can read back later. Each string is written with its length in bytes:</p>
-<pre><code>s:19:&quot;https://old.example&quot;;
+<pre tabindex="0" role="group" aria-label="Code example"><code>s:19:&quot;https://old.example&quot;;
 a:2:{s:7:&quot;siteurl&quot;;s:28:&quot;https://old.example/logo.png&quot;;s:5:&quot;title&quot;;s:4:&quot;Acme&quot;;}</code></pre>
 
   <p>In <code>s:19:"https://old.example";</code>, <code>s</code> means string, <code>19</code> is its length, and the text follows in quotes. An array is <code>a:&lt;count&gt;:{...}</code> with alternating keys and values, and objects use <code>O:</code> with a class name. The length counts <strong>bytes</strong>, not characters, so <code>Caf&eacute;</code> is <code>s:5</code>.</p>
@@ -219,15 +219,15 @@ a:2:{s:7:&quot;siteurl&quot;;s:28:&quot;https://old.example/logo.png&quot;;s:5:&
 <section id="how-it-breaks">
   <h2>Why a naive replace corrupts the data</h2>
   <p>Suppose you run the obvious query:</p>
-<pre><code>UPDATE wp_options
+<pre tabindex="0" role="group" aria-label="Code example"><code>UPDATE wp_options
 SET option_value = REPLACE(option_value, &#x27;https://old.example&#x27;, &#x27;https://new-site.example&#x27;);</code></pre>
 
   <p>The stored array above becomes:</p>
-<pre><code>a:2:{s:7:&quot;siteurl&quot;;s:28:&quot;https://new-site.example/logo.png&quot;;s:5:&quot;title&quot;;s:4:&quot;Acme&quot;;}</code></pre>
+<pre tabindex="0" role="group" aria-label="Code example"><code>a:2:{s:7:&quot;siteurl&quot;;s:28:&quot;https://new-site.example/logo.png&quot;;s:5:&quot;title&quot;;s:4:&quot;Acme&quot;;}</code></pre>
 
   <p>The text is now 33 bytes long, but the counter still says 28. When PHP reads the value it consumes 28 bytes, finds no closing quote where it expects one, and gives up. <code>unserialize()</code> reports an error (a notice on older PHP, a warning from PHP 8.3) and returns <code>false</code>. The plugin sees &ldquo;no settings&rdquo;, falls back to defaults, and the next time anyone saves, the defaults overwrite the broken original. That is when a recoverable problem becomes data loss.</p>
   <p>Nesting makes it worse. A serialized string inside another has two counters to fix, the inner and the outer:</p>
-<pre><code>a:1:{s:6:&quot;config&quot;;s:45:&quot;a:1:{s:3:&quot;url&quot;;s:21:&quot;https://old.example/x&quot;;}&quot;;}</code></pre>
+<pre tabindex="0" role="group" aria-label="Code example"><code>a:1:{s:6:&quot;config&quot;;s:45:&quot;a:1:{s:3:&quot;url&quot;;s:21:&quot;https://old.example/x&quot;;}&quot;;}</code></pre>
 
   <p>A text replace gets both wrong. The same trap applies to editing a SQL dump with <code>sed</code> before importing it, which is how many migrations go wrong without anyone running a query on the live site.</p>
 </section>
@@ -278,14 +278,14 @@ SET option_value = REPLACE(option_value, &#x27;https://old.example&#x27;, &#x27;
   <h2>Unsafe approach, why it fails, safer approach</h2>
   <h3>1. SQL REPLACE on options</h3>
   <p><strong>Unsafe:</strong> the <code>UPDATE ... REPLACE()</code> shown earlier. <strong>Why it fails:</strong> string lengths no longer match. <strong>Safer:</strong> a dry run first, then the real run, skipping the guid column:</p>
-<pre><code>wp search-replace &#x27;https://old.example&#x27; &#x27;https://new-site.example&#x27; --all-tables --skip-columns=guid --dry-run
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp search-replace &#x27;https://old.example&#x27; &#x27;https://new-site.example&#x27; --all-tables --skip-columns=guid --dry-run
 wp search-replace &#x27;https://old.example&#x27; &#x27;https://new-site.example&#x27; --all-tables --skip-columns=guid</code></pre>
 
   <h3>2. Editing the SQL dump</h3>
   <p><strong>Unsafe:</strong> <code>sed -i 's#old.example#new-site.example#g' dump.sql</code>. <strong>Why it fails:</strong> every serialized value containing the host is now wrong, and you only find out after import. <strong>Safer:</strong> import the dump unchanged into a staging database, then rewrite with a serialization-aware tool.</p>
   <h3>3. Replacing only the plain form</h3>
   <p><strong>Unsafe:</strong> replacing <code>https://old.example</code> and stopping. <strong>Why it fails:</strong> the JSON-escaped copies in builder data still point at the old site, so some images and links keep loading from it, until the old host is turned off. <strong>Safer:</strong> run the escaped form too, then search for the bare hostname:</p>
-<pre><code>wp search-replace &#x27;https:\/\/old.example&#x27; &#x27;https:\/\/new-site.example&#x27; --all-tables --skip-columns=guid
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp search-replace &#x27;https:\/\/old.example&#x27; &#x27;https:\/\/new-site.example&#x27; --all-tables --skip-columns=guid
 wp search-replace &#x27;old.example&#x27; &#x27;new-site.example&#x27; --all-tables --skip-columns=guid --dry-run</code></pre>
 
   <p>That last command should report nothing left to change, or only values you chose to leave alone.</p>
@@ -302,7 +302,7 @@ wp search-replace &#x27;old.example&#x27; &#x27;new-site.example&#x27; --all-tab
     <li><strong>Large values.</strong> Very large rows are handled in pieces to stay inside memory limits.</li>
   </ul>
   <p>Run it from WP-CLI like this:</p>
-<pre><code>wp slice-backup import backup.zip \
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp slice-backup import backup.zip \
   --old-url=&quot;https://old.example&quot; \
   --new-url=&quot;https://new-site.example&quot;</code></pre>
 
@@ -338,6 +338,7 @@ wp search-replace &#x27;old.example&#x27; &#x27;new-site.example&#x27; --all-tab
 
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

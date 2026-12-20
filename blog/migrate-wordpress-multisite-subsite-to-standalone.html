@@ -214,14 +214,14 @@
   <p>This is the outline most administrators follow. Do all of it against a copy: a scratch database and a fresh WordPress install, never the live network.</p>
   <ol>
     <li><strong>Identify the site and its tables.</strong> Find the ID, then list that site&rsquo;s tables. The <code>--all-tables-with-prefix</code> flag matters, because plugin tables such as <code>wp_3_wc_orders</code> are not registered with WordPress core and are skipped otherwise.
-<pre><code>wp site list --fields=blog_id,url
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp site list --fields=blog_id,url
 wp db tables --all-tables-with-prefix --url=https://network.example/site3 --format=csv</code></pre>
 
     For site 1 this trick breaks down, because every other site&rsquo;s tables also start with <code>wp_</code>. You must exclude tables whose name begins with a real site ID.</li>
     <li><strong>Export those tables</strong> with <code>wp db export --tables=...</code> or <code>mysqldump</code>.</li>
     <li><strong>Export the right users.</strong> Take only the <code>wp_users</code> rows for people who have a role on this site, and only their <code>wp_usermeta</code> rows, with the per-site keys renamed.</li>
     <li><strong>Rename in a scratch database.</strong> Strip the site number from table names, from the <code>user_roles</code> option and from the capability keys in user meta.
-<pre><code>-- scratch database only: shown for site 3
+<pre tabindex="0" role="group" aria-label="Code example"><code>-- scratch database only: shown for site 3
 RENAME TABLE wp_3_posts TO wp_posts, wp_3_postmeta TO wp_postmeta, wp_3_options TO wp_options;
 -- ...and every other wp_3_ table
 UPDATE wp_options  SET option_name = &#x27;wp_user_roles&#x27; WHERE option_name = &#x27;wp_3_user_roles&#x27;;
@@ -257,7 +257,7 @@ UPDATE wp_usermeta SET meta_key = REPLACE(meta_key, &#x27;wp_3_&#x27;, &#x27;wp_
     <li><strong>A standalone single-site bundle</strong>, using <code>--subsite=&lt;id&gt; --standalone</code>.</li>
   </ul>
   <p>From the network&rsquo;s WordPress folder:</p>
-<pre><code>wp site list --fields=blog_id,url
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp site list --fields=blog_id,url
 wp slice-backup export --subsite=3 --standalone</code></pre>
 
   <p>Pass both flags together. The CLI only reads <code>--standalone</code> when <code>--subsite</code> is present, so <code>--standalone</code> on its own exports the whole network. In wp-admin, the same choices are on the Network Admin &rarr; Slice Backup screen, which by default only Super Administrators can open.</p>
@@ -274,7 +274,7 @@ wp slice-backup export --subsite=3 --standalone</code></pre>
   <p>The main site (ID 1) is supported too: its export skips the other sites&rsquo; tables and the <code>uploads/sites</code> folder.</p>
   <h3>Restoring it on a normal WordPress install</h3>
   <p>On the destination, install a fresh single-site WordPress, add Slice Backup, then restore with the plugins and themes included, since the default restore covers only the database and uploads:</p>
-<pre><code>wp slice-backup import network-example-full-20261220-101500-abc123def456.zip \
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp slice-backup import network-example-full-20261220-101500-abc123def456.zip \
   --restore=db,uploads,plugins,themes \
   --new-url=&quot;https://standalone.example&quot;</code></pre>
 
@@ -287,7 +287,7 @@ wp slice-backup export --subsite=3 --standalone</code></pre>
   <div class="callout callout-warn"><strong>The uploads path inside post content is not rewritten.</strong> The files move to the uploads root, and the site address is replaced, but the plugin does not rewrite <code>/uploads/sites/3/</code> inside post content. Run a dry run first, then the replacement:</div>
 $1$2
 <p>Block-editor and page-builder data stores the same path with escaped slashes, so run the escaped form too, again with <code>--dry-run</code> first:</p>
-<pre><code>wp search-replace &#x27;\/wp-content\/uploads\/sites\/3\/&#x27; &#x27;\/wp-content\/uploads\/&#x27; --all-tables --skip-columns=guid --dry-run
+<pre tabindex="0" role="group" aria-label="Code example"><code>wp search-replace &#x27;\/wp-content\/uploads\/sites\/3\/&#x27; &#x27;\/wp-content\/uploads\/&#x27; --all-tables --skip-columns=guid --dry-run
 wp search-replace &#x27;\/wp-content\/uploads\/sites\/3\/&#x27; &#x27;\/wp-content\/uploads\/&#x27; --all-tables --skip-columns=guid</code></pre>
 
   <ul>
@@ -317,6 +317,7 @@ wp search-replace &#x27;\/wp-content\/uploads\/sites\/3\/&#x27; &#x27;\/wp-conte
 
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

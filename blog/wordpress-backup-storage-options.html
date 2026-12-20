@@ -205,6 +205,8 @@
     <li><strong>Turn on multi-factor authentication</strong> for the storage account.</li>
     <li><strong>Know where the secrets live.</strong> Credentials stored in a WordPress database should be encrypted there.</li>
   </ol>
+  <div class="callout callout-warn"><strong>Use a dedicated key, not your main account.</strong> Create an access key that can reach only the one bucket or folder used for backups, so a leaked key cannot touch anything else.</div>
+
 </section>
 
 <section id="slice-backup">
@@ -224,6 +226,8 @@
     <li>Saved passphrases and cloud secret keys are encrypted using your site&rsquo;s WordPress security keys and not stored in plain text.</li>
   </ul>
   <p>Step-by-step setup for each provider is in the <a href="../docs.html#cloud-storage">cloud storage documentation</a>.</p>
+  <div class="callout callout-info"><strong>Slice Backup tip.</strong> &ldquo;Test connection&rdquo; writes, lists and deletes a small test file, and shows the provider&rsquo;s own error if one step fails. For SFTP, it is also where you confirm the server&rsquo;s fingerprint before any login is tried.</div>
+
 </section>
 
 <section id="verify">
@@ -252,6 +256,7 @@
 </aside>
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>

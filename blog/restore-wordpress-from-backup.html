@@ -183,6 +183,8 @@
     </tbody>
   </table>
   </div>
+  <div class="callout callout-warn"><strong>A restore replaces the live site.</strong> Take a fresh backup of the current state first, even if the site is broken. It is the only way back if the restore turns out to be the wrong one.</div>
+
 </section>
 
 <section id="methods">
@@ -242,6 +244,8 @@
     <li><strong>Wrong backup restored.</strong> If your tool keeps a safety copy, undo and try another. Otherwise, restore your pre-restore backup.</li>
   </ul>
   <p>If restores of big sites time out, read <a href="wordpress-backup-fails-large-sites.html">why WordPress backups fail on large sites</a>; the same limits apply.</p>
+  <div class="callout callout-info"><strong>What Slice Backup can undo.</strong> The safety copy covers the replaced database, plugins and themes for 7 days. Uploads, WordPress core, translations and root files are copied in place and cannot be undone this way.</div>
+
 </section>
 
 <section id="faq" class="post-faq">
@@ -261,6 +265,7 @@
 </aside>
       </div>
 
+      <p class="post-verified">Reviewed against Slice Backup 2.2.0 on December 21, 2026. Found something out of date? <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Tell us<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <div class="author-box">
         <span class="avatar" aria-hidden="true">GJ</span>
         <div><strong>Written by Ganesh Jadhav</strong>
