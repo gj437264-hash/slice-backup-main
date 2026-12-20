@@ -200,7 +200,7 @@
     <li><strong>Shrink what you back up.</strong> Exclude cache folders, old backup archives (including other backup plugins&rsquo; folders), and logs. Backups that back up backups grow quickly.</li>
     <li><strong>Split the job.</strong> Back up the database daily and the media library less often, or take media in its own run. Some tools let you choose components; for example, Slice Backup offers database only, media only and custom selections.</li>
     <li><strong>Raise the limits if your host allows it.</strong> Higher <code>memory_limit</code> and <code>max_execution_time</code> values can be set through your hosting panel, <code>php.ini</code> or <code>.user.ini</code>. Note that <code>WP_MEMORY_LIMIT</code> in <code>wp-config.php</code> only raises what WordPress asks for, and cannot exceed the server&rsquo;s own cap.</li>
-    <li><strong>Run it outside the web request.</strong> PHP on the command line usually has no execution-time limit, so WP-CLI or a server cron job avoids web timeouts. Memory still matters.</li>
+    <li><strong>Run it outside the web request.</strong> PHP on the command line usually has no execution-time limit, so WP-CLI or a server cron job avoids web timeouts. Memory still matters. A <a href="automate-wordpress-backups-wp-cli-cron.html">WP-CLI and server cron setup</a> shows how to schedule it with locking and alerts.</li>
     <li><strong>Use a tool that works in small steps.</strong> If limits are fixed and you cannot change them, the design of the backup tool is what decides whether a large site can be backed up at all.</li>
     <li><strong>Move the archive off the server in parts.</strong> Large files should be uploaded to cloud storage in resumable pieces rather than one long request.</li>
   </ol>
@@ -218,7 +218,7 @@
   <p>It is worth being clear about the limits of this approach, whichever plugin you use:</p>
   <ul>
     <li><strong>Disk space still matters.</strong> A backup has to be written somewhere.</li>
-    <li><strong>Something has to drive the steps.</strong> On a low-traffic site, WP-Cron may not run on time unless the server calls <code>wp-cron.php</code> on a schedule. Slice Backup&rsquo;s System tab checks server readiness and warns when a scheduled backup is late.</li>
+    <li><strong>Something has to drive the steps.</strong> On a low-traffic site, WP-Cron may not run on time unless the server calls <code>wp-cron.php</code> on a schedule (here is <a href="automate-wordpress-backups-wp-cli-cron.html">how to replace WP-Cron with system cron</a>). Slice Backup&rsquo;s System tab checks server readiness and warns when a scheduled backup is late.</li>
     <li><strong>Very restrictive hosts</strong> that kill background processes or throttle heavily can still slow a job down, even if they do not stop it.</li>
     <li><strong>Restores need the same care.</strong> Test restoring a large backup on staging before you need it; see <a href="restore-wordpress-from-backup.html">how to restore a WordPress site from a backup</a>.</li>
   </ul>
@@ -265,24 +265,24 @@
     <h2 id="related-title">Keep reading</h2>
     <ul class="post-grid">
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/wordpress-serialized-data-search-replace.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
-        <h3><a class="stretched" href="../blog/wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></h3>
+        <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T10:20:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-serialized-data-search-replace.html">How to fix WordPress serialized data when changing domains, without unserialize()</a></h3>
       </div>
     </article></li>
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-site-to-new-host.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>6 min read</span></p>
-        <h3><a class="stretched" href="../blog/migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span>10 min read</span></p>
+        <h3><a class="stretched" href="../blog/automate-wordpress-backups-wp-cli-cron.html">Automating WordPress backups with WP-CLI and server cron (no browser required)</a></h3>
       </div>
     </article></li>
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/restore-wordpress-from-backup.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/encrypt-wordpress-backups-aes-256-gcm.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">WordPress Restore</span><time datetime="2026-12-20T09:20:00+00:00">December 20, 2026</time><span>6 min read</span></p>
-        <h3><a class="stretched" href="../blog/restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:40:00+00:00">December 20, 2026</time><span>8 min read</span></p>
+        <h3><a class="stretched" href="../blog/encrypt-wordpress-backups-aes-256-gcm.html">How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)</a></h3>
       </div>
     </article></li>
     </ul>

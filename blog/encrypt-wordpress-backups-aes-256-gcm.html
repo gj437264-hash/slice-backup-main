@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>Encrypt WordPress Backups with AES-256-GCM, Recoverably</title>
+  <meta name="description" content="Encrypt WordPress backups before they leave the server: what a backup contains, how AES-256-GCM works, and how to manage the passphrase so you can restore."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/encrypt-wordpress-backups-aes-256-gcm.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T10:40:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T10:40:00+00:00">
+  <meta property="article:section" content="WordPress Backup"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/encrypt-wordpress-backups-aes-256-gcm.svg"><!-- cover image path from the site root; omit to use assets/blog/default.svg -->
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Encrypt WordPress Backups with AES-256-GCM, Recoverably">
+  <meta property="og:description" content="Encrypt WordPress backups before they leave the server: what a backup contains, how AES-256-GCM works, and how to manage the passphrase so you can restore.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/encrypt-wordpress-backups-aes-256-gcm.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Encrypt WordPress Backups with AES-256-GCM, Recoverably">
+  <meta name="twitter:description" content="Encrypt WordPress backups before they leave the server: what a backup contains, how AES-256-GCM works, and how to manage the passphrase so you can restore.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/encrypt-wordpress-backups-aes-256-gcm.html#article",
+        "headline": "How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)",
+        "description": "Encrypt WordPress backups before they leave the server: what a backup contains, how AES-256-GCM works, and how to manage the passphrase so you can restore.",
+        "datePublished": "2026-12-20T10:40:00+00:00",
+        "dateModified": "2026-12-20T10:40:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "WordPress Backup",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/encrypt-wordpress-backups-aes-256-gcm.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/encrypt-wordpress-backups-aes-256-gcm.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my cloud provider’s encryption enough?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It covers the provider’s disks and often a stolen-hardware scenario, but the provider or anyone holding valid credentials can still read the file. Encrypting the backup before upload removes that exposure, at the cost of managing a passphrase yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I forget the passphrase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The backup cannot be decrypted by Slice Backup, its author or anyone else. The key is derived from the passphrase and nothing else is stored that can recover it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does encryption make backups larger or slower?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only slightly. Encryption is applied after the archive is built, so compression is unaffected, and each 1 MB chunk adds about 20 bytes (a length field and a 16-byte tag). The extra CPU work is small next to compressing and uploading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does encrypting backups make me GDPR compliant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Encryption is one technical safeguard among many. Compliance also covers retention and erasure, access control, processor agreements and breach handling, and it is a legal question for your organisation."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Encrypt WordPress backups</span></nav>
+      <p class="post-meta"><span class="pill">WordPress Backup</span></p>
+      <h1>How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)</h1>
+      <p class="lead">A WordPress backup is a copy of everything an attacker would want: customer records, password hashes, API keys and private files, in one archive. Storing it in a cloud bucket does not make it private by itself. This guide covers what is inside a backup, the difference between provider encryption and encrypting the archive yourself, how AES-256-GCM works, how Slice Backup applies it, and the part people skip: making sure you can still open the backup when you need it.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T10:40:00+00:00">December 20, 2026</time><span><!--auto:read-->8 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fencrypt-wordpress-backups-aes-256-gcm.html&amp;text=How%20to%20encrypt%20WordPress%20backups%20with%20AES-256-GCM%20%28and%20actually%20keep%20them%20recoverable%29" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fencrypt-wordpress-backups-aes-256-gcm.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=How%20to%20encrypt%20WordPress%20backups%20with%20AES-256-GCM%20%28and%20actually%20keep%20them%20recoverable%29&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fencrypt-wordpress-backups-aes-256-gcm.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/encrypt-wordpress-backups-aes-256-gcm.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
+    <li><a href="#what-is-inside">What a WordPress backup contains</a></li>
+    <li><a href="#provider-vs-client">Storage-provider encryption versus encrypting the backup itself</a></li>
+    <li><a href="#aes-gcm">What AES-256-GCM does, in plain terms</a></li>
+    <li><a href="#slice-backup-design">How Slice Backup encrypts a bundle</a></li>
+    <li><a href="#recoverable">Keeping encrypted backups recoverable</a></li>
+    <li><a href="#gdpr">Encryption and GDPR</a></li>
+    <li><a href="#checklist">A short checklist</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>A backup usually holds personal data, credentials and private uploads, so treat the archive as sensitive as the live site.</li>
+          <li>Provider-side encryption protects against some risks. Encrypting before upload means the provider only ever holds ciphertext.</li>
+          <li>AES-256-GCM encrypts and authenticates. Slice Backup uses it in authenticated 1 MB chunks. If you lose the passphrase, the backup cannot be recovered by anyone.</li>
+        </ul>
+      </div>
+
+      <div class="docs-content post-body">
+<section id="what-is-inside">
+  <h2>What a WordPress backup contains</h2>
+  <p>People tend to picture a backup as &ldquo;the website&rdquo;. In practice it is the whole data store:</p>
+  <ul>
+    <li><strong>The database.</strong> Users, email addresses, hashed passwords and session data in user meta, comments with IP addresses, form entries, and every plugin&rsquo;s settings.</li>
+    <li><strong>Secrets in settings.</strong> Many plugins save API keys, SMTP passwords and webhook secrets as plain options.</li>
+    <li><strong>Commerce data.</strong> On a WooCommerce store, customer names, addresses, order history and sometimes invoices.</li>
+    <li><strong>Uploads.</strong> Private PDFs, contracts, member-only downloads and images that were never meant to be indexed.</li>
+    <li><strong>Plugin and theme code,</strong> including premium code you are licensed to use but not to redistribute.</li>
+  </ul>
+  <p>Anyone who obtains that archive can work offline, with no rate limiting and no logs on your side. That changes the risk of a leaked bucket, a stolen laptop with a downloaded copy, or a former contractor&rsquo;s access.</p>
+</section>
+
+<section id="provider-vs-client">
+  <h2>Storage-provider encryption versus encrypting the backup itself</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Provider-side encryption compared with client-side backup encryption">
+  <table>
+    <thead><tr><th></th><th>Provider encryption (at rest)</th><th>Application or client-side encryption</th></tr></thead>
+    <tbody>
+      <tr><td>Who holds the key</td><td>The provider, or a key service you configure with them.</td><td>You. The key comes from your passphrase.</td></tr>
+      <tr><td>What the provider sees</td><td>Your plaintext archive, which it decrypts on read.</td><td>Only ciphertext.</td></tr>
+      <tr><td>Protects against</td><td>Stolen or discarded disks at the provider.</td><td>That, plus a leaked access key, a misconfigured bucket, a compromised provider account and curious staff.</td></tr>
+      <tr><td>Main cost</td><td>None, often on by default.</td><td>You are responsible for the passphrase. Lose it and the data is gone.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The two are not rivals. The point is that provider encryption does not mean the archive was encrypted before it left your server. If the object can be downloaded with a valid access key and opened with a ZIP tool, it was not encrypted in the sense that matters for the leaks above. For the storage side of this, see <a href="wordpress-backup-storage-options.html">where to store WordPress backups</a>, and for the wider checklist, <a href="wordpress-backup-best-practices.html">backup best practices</a>.</p>
+</section>
+
+<section id="aes-gcm">
+  <h2>What AES-256-GCM does, in plain terms</h2>
+  <ul>
+    <li><strong>AES-256</strong> is a block cipher with a 256-bit key. It scrambles data so it cannot be read without the key.</li>
+    <li><strong>GCM</strong> (Galois/Counter Mode) is a way to use AES that also computes an authentication tag over the data. Together they form authenticated encryption: confidentiality plus integrity in one operation. The mode is specified in <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final" target="_blank" rel="noopener noreferrer">NIST SP 800-38D<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+    <li><strong>The tag</strong> is 128 bits. When you decrypt, the tag is checked. If even one bit of the ciphertext was changed, truncated or swapped, decryption fails instead of returning plausible garbage.</li>
+    <li><strong>The nonce</strong> (a per-message number) must never repeat with the same key. Reusing one breaks GCM&rsquo;s security badly, so a careful design derives a unique nonce for every encrypted piece.</li>
+    <li><strong>Additional authenticated data</strong> is information that is not encrypted but is covered by the tag. Tampering with it is detected too.</li>
+  </ul>
+  <p>Why integrity matters for backups: a cipher that only encrypts will happily decrypt a damaged file into broken data, and you discover it halfway through a restore. With authenticated encryption, a corrupted or truncated backup is rejected, which is what you want from the one file you will rely on in an emergency.</p>
+</section>
+
+<section id="slice-backup-design">
+  <h2>How Slice Backup encrypts a bundle</h2>
+  <p>These details are taken from the plugin&rsquo;s encryption class and documentation.</p>
+  <ul>
+    <li><strong>Key derivation.</strong> A 256-bit key is derived from your passphrase with PBKDF2-HMAC-SHA256, 310,000 iterations and a random 16-byte salt per bundle. This turns a human-chosen passphrase into a key and makes each guess slow for someone attacking the file offline.</li>
+    <li><strong>Cipher.</strong> AES-256-GCM, through PHP&rsquo;s OpenSSL extension. If OpenSSL does not offer it, encryption is refused with a clear error.</li>
+    <li><strong>Chunks of 1 MB.</strong> The archive is encrypted in pieces of up to 1 MiB. Each piece is stored with its length, ciphertext and 16-byte tag.</li>
+    <li><strong>Unique nonces.</strong> The nonce is a random 8-byte prefix, chosen once per bundle, followed by the chunk number. No two chunks of a bundle share one.</li>
+    <li><strong>Authenticated structure.</strong> Each chunk&rsquo;s authentication covers the file header, the chunk number and a flag that marks the final chunk. Chunks cannot be reordered or dropped, and the file cannot be cut short, without the restore refusing it.</li>
+    <li><strong>Encrypted metadata.</strong> The manifest (source site address, included components) is encrypted inside the header, so it can be read only with the passphrase. It also gives a quick check that a passphrase is right before a long restore starts.</li>
+  </ul>
+  <p><strong>Why chunking matters for large backups.</strong> Encrypting a 15 GB archive in one piece would need to hold it all or run in one long request. In 1 MB pieces, memory use stays small, work can pause and resume across the short background steps the plugin runs in, and the verifier can authenticate the whole file without writing the decrypted data to disk.</p>
+  <div class="callout callout-info"><strong>What is not hidden.</strong> The header (format marker, algorithm names, iteration count, chunk size) is stored in the clear, though it is authenticated. Bundle file names are not encrypted either: they include the site&rsquo;s host name and creation time. Do not put anything sensitive in a file name you rename yourself.</div>
+  <h3>Using a short passphrase is the weak point</h3>
+  <p>An attacker who has the file can try passphrases offline, and the iteration count only slows each attempt. The <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Password Storage Cheat Sheet<span class="sr-only"> (opens in a new tab)</span></a> currently suggests 600,000 iterations for PBKDF2-HMAC-SHA256 when storing passwords; Slice Backup uses 310,000, so the strength of the passphrase matters more, not less. Use a long random passphrase, at least six random words or 24 random characters from a password manager. Slice Backup requires at least 8 characters, which is a floor, not a recommendation.</p>
+  <h3>Turning it on</h3>
+<pre><code># encrypt with the saved passphrase (or the wp-config.php constant)
+wp slice-backup export --encrypt
+
+# restore an encrypted bundle
+wp slice-backup import example-com-full-20261220-020000-abc123def456.slicebk</code></pre>
+
+  <p>The passphrase can come from Settings, from the <code>SLICE_BACKUP_ENCRYPTION_PASSPHRASE</code> constant in <code>wp-config.php</code>, or from <code>--passphrase</code>. Avoid the command-line flag where you can: arguments are visible in the process list and are saved in shell history. The <a href="../docs.html#encryption">encryption documentation</a> describes the options.</p>
+</section>
+
+<section id="recoverable">
+  <h2>Keeping encrypted backups recoverable</h2>
+  <p>Encryption turns a missing passphrase into permanent data loss. Plan for that before you need it.</p>
+  <ul>
+    <li><strong>Do not rely on the saved passphrase.</strong> Slice Backup stores a saved passphrase encrypted with a key derived from your site&rsquo;s WordPress salts. If the site is lost and rebuilt with new salts, that saved copy cannot be opened. Keep the real passphrase outside WordPress.</li>
+    <li><strong>Store it in two independent places:</strong> a password manager and an offline or vault copy that more than one trusted person can reach. Keep both separate from the backups and from the server.</li>
+    <li><strong>Never store it next to the backup.</strong> A passphrase in the same bucket defeats the encryption.</li>
+    <li><strong>Record which passphrase protects which backups.</strong> Changing the passphrase does not re-encrypt old bundles, so every older bundle still needs the passphrase it was made with.</li>
+    <li><strong>Agencies:</strong> put each client&rsquo;s passphrase in a vault the client can also access, so an employee leaving does not strand their backups.</li>
+    <li><strong>Test a restore of an encrypted bundle</strong> on a clean WordPress install, entering the passphrase by hand. Decrypting needs free disk space for the plain archive, so test with a realistic amount of space as well.</li>
+    <li><strong>Leave verification on.</strong> Slice Backup checks the archive after it is built and again once stored, so a corrupt backup is flagged when it is made, not when you need it.</li>
+  </ul>
+</section>
+
+<section id="gdpr">
+  <h2>Encryption and GDPR</h2>
+  <p><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">Article 32 of the GDPR<span class="sr-only"> (opens in a new tab)</span></a> names encryption of personal data as an example of an appropriate technical measure, alongside things like resilience and the ability to restore access to data. Encrypting backups supports that. It does not by itself make a backup &ldquo;GDPR compliant&rdquo;, because compliance also involves how long backups are kept, how erasure requests are handled for data already in a backup, who can access the storage, the agreements with your storage provider and what you do after an incident. Treat encryption as one safeguard inside a wider programme, and ask your data protection adviser about the rest. This article is not legal advice.</p>
+</section>
+
+<section id="checklist">
+  <h2>A short checklist</h2>
+  <ul>
+    <li>Encrypt every backup that leaves the server, using a long random passphrase.</li>
+    <li>Store the passphrase in two separate places, away from the backups and the server.</li>
+    <li>Use a dedicated storage key with the narrowest permissions possible.</li>
+    <li>Restore an encrypted bundle on a clean site at least once a quarter.</li>
+    <li>Automate it: <a href="automate-wordpress-backups-wp-cli-cron.html">WP-CLI and server cron</a> will run encrypted exports without a browser.</li>
+  </ul>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Is my cloud provider&rsquo;s encryption enough?</summary><p class="faq-a">It covers the provider&rsquo;s disks and often a stolen-hardware scenario, but the provider or anyone holding valid credentials can still read the file. Encrypting the backup before upload removes that exposure, at the cost of managing a passphrase yourself.</p></details>
+  <details class="faq"><summary>What happens if I forget the passphrase?</summary><p class="faq-a">The backup cannot be decrypted by Slice Backup, its author or anyone else. The key is derived from the passphrase and nothing else is stored that can recover it.</p></details>
+  <details class="faq"><summary>Does encryption make backups larger or slower?</summary><p class="faq-a">Only slightly. Encryption is applied after the archive is built, so compression is unaffected, and each 1 MB chunk adds about 20 bytes (a length field and a 16-byte tag). The extra CPU work is small next to compressing and uploading.</p></details>
+  <details class="faq"><summary>Does encrypting backups make me GDPR compliant?</summary><p class="faq-a">No. Encryption is one technical safeguard among many. Compliance also covers retention and erasure, access control, processor agreements and breach handling, and it is a legal question for your organisation.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Want encrypted backups you can restore?</h2>
+  <p>Slice Backup encrypts bundles with AES-256-GCM before they leave the server, verifies them, and uploads to storage you control. It is free and open source.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span>10 min read</span></p>
+        <h3><a class="stretched" href="../blog/automate-wordpress-backups-wp-cli-cron.html">Automating WordPress backups with WP-CLI and server cron (no browser required)</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-newer-php-version.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T10:30:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-newer-php-version.html">How to migrate a WordPress site to a newer PHP version without crashing it</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
+  </div>
+</article>
+</main>
+
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

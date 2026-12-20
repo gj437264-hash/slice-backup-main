@@ -124,7 +124,7 @@
         <div class="post-author">
           <span class="avatar" aria-hidden="true">GJ</span>
           <div><strong>Ganesh Jadhav</strong>
-            <p class="post-meta"><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span><!--auto:read-->6 min read<!--/auto:read--></span></p>
+            <p class="post-meta"><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span><!--auto:read-->7 min read<!--/auto:read--></span></p>
           </div>
         </div>
         <!--auto:share-->
@@ -190,6 +190,7 @@
     </tbody>
   </table>
   </div>
+  <p class="post-note">Moving one site out of a WordPress Multisite network is a different job, because its tables, users and uploads are tied to the network. See <a href="migrate-wordpress-multisite-subsite-to-standalone.html">how to migrate a Multisite subsite to a standalone site</a>.</p>
 </section>
 
 <section id="manual">
@@ -211,7 +212,7 @@
   <p>If you swap a domain with a plain text find-and-replace, the stored length no longer matches the new string. PHP then fails to read the value, and widgets, theme settings or page-builder layouts can silently reset. Safer options:</p>
   <ul>
     <li><code>wp search-replace 'https://old.example' 'https://new.example' --all-tables --dry-run</code> from WP-CLI, which understands serialized data. Run the dry run first, then repeat without <code>--dry-run</code>.</li>
-    <li>A migration plugin that handles serialized data for you. Slice Backup replaces URLs across text columns while recalculating serialized string lengths, and does it without calling <code>unserialize()</code> on site data. It also handles JSON-escaped URLs and both <code>http://</code> and <code>https://</code> variants.</li>
+    <li>A migration plugin that handles serialized data for you (our <a href="wordpress-serialized-data-search-replace.html">guide to serialized data and domain changes</a> explains how to tell a safe one from an unsafe one). Slice Backup replaces URLs across text columns while recalculating serialized string lengths, and does it without calling <code>unserialize()</code> on site data. It also handles JSON-escaped URLs and both <code>http://</code> and <code>https://</code> variants.</li>
   </ul>
   <p class="post-note">Whatever tool you use, do the replacement on the copy of the database, never on the live site.</p>
 </section>
@@ -223,7 +224,7 @@
     <li>Home page, a few posts and pages, and the admin login.</li>
     <li>Images and downloads (broken media often means paths or URLs were not updated).</li>
     <li>Forms, search, checkout or login flows, if you have them.</li>
-    <li>Plugin warnings in <strong>Site Health</strong>, especially if the PHP version differs from the old host.</li>
+    <li>Plugin warnings in <strong>Site Health</strong>, especially if the PHP version differs from the old host. See <a href="migrate-wordpress-newer-php-version.html">how to move to a newer PHP version without crashing the site</a>.</li>
   </ul>
   <p>Remove the hosts entry when you have finished, or you will keep seeing the new server after everyone else has moved.</p>
 </section>
@@ -294,24 +295,24 @@
     <h2 id="related-title">Keep reading</h2>
     <ul class="post-grid">
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-newer-php-version.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
-        <h3><a class="stretched" href="../blog/wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T10:30:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-newer-php-version.html">How to migrate a WordPress site to a newer PHP version without crashing it</a></h3>
       </div>
     </article></li>
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/wordpress-backup-fails-large-sites.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-multisite-subsite-to-standalone.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T09:30:00+00:00">December 20, 2026</time><span>6 min read</span></p>
-        <h3><a class="stretched" href="../blog/wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T10:10:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-multisite-subsite-to-standalone.html">How to migrate a WordPress Multisite subsite to a standalone site</a></h3>
       </div>
     </article></li>
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/restore-wordpress-from-backup.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">WordPress Restore</span><time datetime="2026-12-20T09:20:00+00:00">December 20, 2026</time><span>6 min read</span></p>
-        <h3><a class="stretched" href="../blog/restore-wordpress-from-backup.html">How to restore a WordPress site from a backup</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span>10 min read</span></p>
+        <h3><a class="stretched" href="../blog/automate-wordpress-backups-wp-cli-cron.html">Automating WordPress backups with WP-CLI and server cron (no browser required)</a></h3>
       </div>
     </article></li>
     </ul>

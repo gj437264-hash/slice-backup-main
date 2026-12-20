@@ -1,5 +1,65 @@
 [
   {
+    "title": "Automating WordPress backups with WP-CLI and server cron (no browser required)",
+    "slug": "automate-wordpress-backups-wp-cli-cron",
+    "url": "blog/automate-wordpress-backups-wp-cli-cron.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T10:50:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Run WordPress backups headless: why WP-Cron falls short, how to use system cron and WP-CLI, plus a locking, logging and alerting script you can adapt.",
+    "category": "WordPress Backup",
+    "cover": "assets/blog/automate-wordpress-backups-wp-cli-cron.svg",
+    "readingTimeMinutes": 10
+  },
+  {
+    "title": "How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)",
+    "slug": "encrypt-wordpress-backups-aes-256-gcm",
+    "url": "blog/encrypt-wordpress-backups-aes-256-gcm.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T10:40:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Encrypt WordPress backups before they leave the server: what a backup contains, how AES-256-GCM works, and how to manage the passphrase so you can restore.",
+    "category": "WordPress Backup",
+    "cover": "assets/blog/encrypt-wordpress-backups-aes-256-gcm.svg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "title": "How to migrate a WordPress site to a newer PHP version without crashing it",
+    "slug": "migrate-wordpress-newer-php-version",
+    "url": "blog/migrate-wordpress-newer-php-version.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T10:30:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Moving WordPress to PHP 8.2, 8.3 or 8.4? A 12-step plan to find incompatible plugins, read the errors, test on staging and keep a rollback ready.",
+    "category": "WordPress Migration",
+    "cover": "assets/blog/migrate-wordpress-newer-php-version.svg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "title": "How to fix WordPress serialized data when changing domains, without unserialize()",
+    "slug": "wordpress-serialized-data-search-replace",
+    "url": "blog/wordpress-serialized-data-search-replace.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T10:20:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Changed your WordPress domain and widgets or theme options broke? Learn why serialized data corrupts, and how to rewrite URLs safely without unserialize().",
+    "category": "Troubleshooting",
+    "cover": "assets/blog/wordpress-serialized-data-search-replace.svg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "title": "How to migrate a WordPress Multisite subsite to a standalone site",
+    "slug": "migrate-wordpress-multisite-subsite-to-standalone",
+    "url": "blog/migrate-wordpress-multisite-subsite-to-standalone.html",
+    "date": "2026-12-20",
+    "published": "2026-12-20T10:10:00+00:00",
+    "modified": "2026-12-20",
+    "excerpt": "Export a WordPress Multisite subsite to a single site: the tables, users, uploads and URLs to move by hand, and what Slice Backup automates.",
+    "category": "WordPress Migration",
+    "cover": "assets/blog/migrate-wordpress-multisite-subsite-to-standalone.svg",
+    "readingTimeMinutes": 9
+  },
+  {
     "title": "WordPress backup best practices: a practical checklist",
     "slug": "wordpress-backup-best-practices",
     "url": "blog/wordpress-backup-best-practices.html",
@@ -21,7 +81,7 @@
     "excerpt": "Move WordPress to a new host or domain safely: prepare, copy files and database, replace URLs without breaking serialized data, test, then switch DNS.",
     "category": "WordPress Migration",
     "cover": "assets/blog/migrate-wordpress-site-to-new-host.svg",
-    "readingTimeMinutes": 6
+    "readingTimeMinutes": 7
   },
   {
     "title": "Why WordPress backups fail on large sites, and how to fix it",

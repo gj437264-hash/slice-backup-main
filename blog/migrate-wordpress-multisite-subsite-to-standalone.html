@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>Migrate a WordPress Multisite Subsite to a Standalone Site</title>
+  <meta name="description" content="Export a WordPress Multisite subsite to a single site: the tables, users, uploads and URLs to move by hand, and what Slice Backup automates."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-multisite-subsite-to-standalone.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T10:10:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T10:10:00+00:00">
+  <meta property="article:section" content="WordPress Migration"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/migrate-wordpress-multisite-subsite-to-standalone.svg"><!-- cover image path from the site root; omit to use assets/blog/default.svg -->
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Migrate a WordPress Multisite Subsite to a Standalone Site">
+  <meta property="og:description" content="Export a WordPress Multisite subsite to a single site: the tables, users, uploads and URLs to move by hand, and what Slice Backup automates.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-multisite-subsite-to-standalone.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Migrate a WordPress Multisite Subsite to a Standalone Site">
+  <meta name="twitter:description" content="Export a WordPress Multisite subsite to a single site: the tables, users, uploads and URLs to move by hand, and what Slice Backup automates.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-multisite-subsite-to-standalone.html#article",
+        "headline": "How to migrate a WordPress Multisite subsite to a standalone site",
+        "description": "Export a WordPress Multisite subsite to a single site: the tables, users, uploads and URLs to move by hand, and what Slice Backup automates.",
+        "datePublished": "2026-12-20T10:10:00+00:00",
+        "dateModified": "2026-12-20T10:10:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "WordPress Migration",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-multisite-subsite-to-standalone.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "How to migrate a WordPress Multisite subsite to a standalone site", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-multisite-subsite-to-standalone.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I export a Multisite subsite to a single site without a plugin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, but it is a manual job: export that site’s tables, rename them to the standard prefix, filter users and capabilities, copy and flatten the uploads folder, then rewrite URLs with a serialization-aware tool. WordPress’s own Export tool only moves content, not settings, widgets or plugin data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does exporting a subsite remove it from the network?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. An export only reads from the network. The original subsite stays where it is until you archive or delete it yourself, so keep it until the standalone copy is verified."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Multisite support in Slice Backup a paid add-on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Multisite export, subsite export and standalone conversion are part of the same free plugin. There are no paid add-ons or license keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do users arrive without roles in the new site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Roles are stored per site in user meta, with the site number in the key. Slice Backup keeps only the exported subsite’s role entries, so accounts that never belonged to that subsite arrive with no role. Review the Users screen after the restore and remove accounts you do not want."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Multisite subsite to standalone</span></nav>
+      <p class="post-meta"><span class="pill">WordPress Migration</span></p>
+      <h1>How to migrate a WordPress Multisite subsite to a standalone site</h1>
+      <p class="lead">Pulling one site out of a Multisite network sounds like a database dump and a folder copy. It is neither. A subsite&rsquo;s content is spread across numbered tables, shared user tables, network settings and a nested uploads folder, and every one of those has to be translated before a normal WordPress install will accept it. This guide shows what moves, what does not, and where Slice Backup saves you the manual work.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T10:10:00+00:00">December 20, 2026</time><span><!--auto:read-->9 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-multisite-subsite-to-standalone.html&amp;text=How%20to%20migrate%20a%20WordPress%20Multisite%20subsite%20to%20a%20standalone%20site" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-multisite-subsite-to-standalone.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=How%20to%20migrate%20a%20WordPress%20Multisite%20subsite%20to%20a%20standalone%20site&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-multisite-subsite-to-standalone.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/migrate-wordpress-multisite-subsite-to-standalone.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
+    <li><a href="#why-hard">Why a subsite is not just a database and a folder</a></li>
+    <li><a href="#manual">The manual route, step by step</a></li>
+    <li><a href="#pitfalls">Where manual extractions usually go wrong</a></li>
+    <li><a href="#slice-backup">Doing it with Slice Backup</a></li>
+    <li><a href="#after">What still needs a human after the restore</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>A subsite&rsquo;s content lives in <code>wp_N_</code> tables, but its users, roles, network-activated plugins and uploads path are tied to the rest of the network.</li>
+          <li>By hand you rename tables and keys, filter users, flatten <code>uploads/sites/N/</code> and rewrite URLs without breaking serialized data.</li>
+          <li><code>wp slice-backup export --subsite=3 --standalone</code> automates the table, key and uploads work. A few follow-up checks remain, and they are listed below.</li>
+        </ul>
+      </div>
+
+      <div class="docs-content post-body">
+<section id="why-hard">
+  <h2>Why a subsite is not just a database and a folder</h2>
+  <p>On a single-site install, everything sits in one set of tables with one prefix, usually <code>wp_</code>. Multisite splits that in three, and the split is what makes extraction hard.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Where Multisite stores each kind of data">
+  <table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>What it means for an export</th></tr></thead>
+    <tbody>
+      <tr><td>Posts, pages, comments, terms, links, options</td><td>Per-site tables named <code>wp_3_posts</code>, <code>wp_3_options</code> and so on. The main site (ID 1) has no number: <code>wp_posts</code>.</td><td>These are the tables you want, but they must be renamed to the standard prefix in the new install.</td></tr>
+      <tr><td>Users and user meta</td><td>Shared tables <code>wp_users</code> and <code>wp_usermeta</code>, for the whole network.</td><td>A subsite&rsquo;s members are a subset of these rows. Their roles sit in meta keys such as <code>wp_3_capabilities</code>.</td></tr>
+      <tr><td>Network settings</td><td><code>wp_blogs</code>, <code>wp_site</code>, <code>wp_sitemeta</code>, <code>wp_blogmeta</code>, <code>wp_signups</code>, <code>wp_registration_log</code>, <code>wp_blog_versions</code>.</td><td>These describe the network, not your site. They must not come along.</td></tr>
+      <tr><td>Media files</td><td><code>wp-content/uploads/sites/3/</code> for site 3, and plain <code>wp-content/uploads/</code> for site 1.</td><td>The folder has to be flattened, and URLs inside content still contain the old path.</td></tr>
+      <tr><td>Network-activated plugins</td><td>A list in <code>wp_sitemeta</code> (<code>active_sitewide_plugins</code>), not in the site&rsquo;s own options.</td><td>The plugin files may travel, but the &ldquo;active&rdquo; flag does not.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The site&rsquo;s own options table also contains values that carry the site number: the role definitions are stored as <code>wp_3_user_roles</code>, which a standalone install will look for as <code>wp_user_roles</code>. Miss that one rename and every administrator loses their capabilities.</p>
+  <p>That is why a plain file copy plus <code>mysqldump</code> of the whole database does not work. You would import a network&rsquo;s tables into a site that is not a network.</p>
+</section>
+
+<section id="manual">
+  <h2>The manual route, step by step</h2>
+  <p>This is the outline most administrators follow. Do all of it against a copy: a scratch database and a fresh WordPress install, never the live network.</p>
+  <ol>
+    <li><strong>Identify the site and its tables.</strong> Find the ID, then list that site&rsquo;s tables. The <code>--all-tables-with-prefix</code> flag matters, because plugin tables such as <code>wp_3_wc_orders</code> are not registered with WordPress core and are skipped otherwise.
+<pre><code>wp site list --fields=blog_id,url
+wp db tables --all-tables-with-prefix --url=https://network.example/site3 --format=csv</code></pre>
+
+    For site 1 this trick breaks down, because every other site&rsquo;s tables also start with <code>wp_</code>. You must exclude tables whose name begins with a real site ID.</li>
+    <li><strong>Export those tables</strong> with <code>wp db export --tables=...</code> or <code>mysqldump</code>.</li>
+    <li><strong>Export the right users.</strong> Take only the <code>wp_users</code> rows for people who have a role on this site, and only their <code>wp_usermeta</code> rows, with the per-site keys renamed.</li>
+    <li><strong>Rename in a scratch database.</strong> Strip the site number from table names, from the <code>user_roles</code> option and from the capability keys in user meta.
+<pre><code>-- scratch database only: shown for site 3
+RENAME TABLE wp_3_posts TO wp_posts, wp_3_postmeta TO wp_postmeta, wp_3_options TO wp_options;
+-- ...and every other wp_3_ table
+UPDATE wp_options  SET option_name = &#x27;wp_user_roles&#x27; WHERE option_name = &#x27;wp_3_user_roles&#x27;;
+UPDATE wp_usermeta SET meta_key = REPLACE(meta_key, &#x27;wp_3_&#x27;, &#x27;wp_&#x27;) WHERE meta_key LIKE &#x27;wp\_3\_%&#x27;;</code></pre>
+</li>
+    <li><strong>Copy the uploads</strong> from <code>wp-content/uploads/sites/3/</code> into the new site&rsquo;s <code>wp-content/uploads/</code>.</li>
+    <li><strong>Rewrite the URLs</strong> in the imported database, including the media path, with a tool that understands serialized data. Our guide to <a href="wordpress-serialized-data-search-replace.html">fixing serialized data when you change domains</a> explains why this step cannot be a plain SQL <code>REPLACE</code>.</li>
+    <li><strong>Copy the plugins and themes</strong> the site actually uses, then activate them. Check Appearance &rarr; Themes too, because Multisite lets a network admin enable themes per site.</li>
+    <li><strong>Test</strong> before you point any DNS at it.</li>
+  </ol>
+  <p>The core Export tool (Tools &rarr; Export) is a lighter alternative. It moves posts, pages, comments, terms and media references, but not widgets, theme options, plugin settings or user roles, so it suits a content-only move.</p>
+</section>
+
+<section id="pitfalls">
+  <h2>Where manual extractions usually go wrong</h2>
+  <ul>
+    <li><strong>Roles and capabilities.</strong> Forgetting the <code>wp_3_user_roles</code> option or the capability keys leaves a working site that nobody can administer.</li>
+    <li><strong>Leftover network tables.</strong> Importing <code>wp_blogs</code> or <code>wp_sitemeta</code> into a single site gives it a half-network identity that confuses some plugins.</li>
+    <li><strong>The uploads path inside content.</strong> Posts store full image URLs containing <code>/uploads/sites/3/</code>. If you flatten the folder but only change the domain, every image in the content breaks while the Media Library still looks fine.</li>
+    <li><strong>Serialized and JSON values.</strong> Widgets, theme mods and builder layouts embed the old address with length counters. A blind find-and-replace corrupts them silently.</li>
+    <li><strong>Network-activated plugins.</strong> They are active on the network, so nobody ever activated them on the subsite. After the move they are present but off.</li>
+    <li><strong>Server configuration.</strong> A fresh install should not carry the <code>MULTISITE</code>, <code>SUBDOMAIN_INSTALL</code> or <code>DOMAIN_CURRENT_SITE</code> constants. The network&rsquo;s <code>.htaccess</code> rewrite rules for <code>wp-admin</code> and uploads do not apply either. Use the default single-site rules and re-save Settings &rarr; Permalinks.</li>
+    <li><strong>The main site is a special case.</strong> It has no number in its table names and its media sits in the uploads root, so the usual &ldquo;find <code>wp_1_</code>&rdquo; logic fails.</li>
+  </ul>
+</section>
+
+<section id="slice-backup">
+  <h2>Doing it with Slice Backup</h2>
+  <p>If you are looking for a WordPress Multisite backup plugin that can also split a network, this is the job Slice Backup&rsquo;s Multisite mode was built for. A Multisite export can be one of three shapes:</p>
+  <ul>
+    <li><strong>Entire network</strong>, the default: every site, restored as-is.</li>
+    <li><strong>A single subsite</strong> with its original tables, using <code>--subsite=&lt;id&gt;</code>.</li>
+    <li><strong>A standalone single-site bundle</strong>, using <code>--subsite=&lt;id&gt; --standalone</code>.</li>
+  </ul>
+  <p>From the network&rsquo;s WordPress folder:</p>
+<pre><code>wp site list --fields=blog_id,url
+wp slice-backup export --subsite=3 --standalone</code></pre>
+
+  <p>Pass both flags together. The CLI only reads <code>--standalone</code> when <code>--subsite</code> is present, so <code>--standalone</code> on its own exports the whole network. In wp-admin, the same choices are on the Network Admin &rarr; Slice Backup screen, which only Super Administrators can open.</p>
+  <h3>What the standalone export does for you</h3>
+  <p>These steps are taken from the plugin&rsquo;s export code, not from marketing copy:</p>
+  <ul>
+    <li><strong>Picks the right tables.</strong> It matches table names against real site IDs, so a plugin table such as <code>wp_2fa_codes</code> is not mistaken for site 2. Plugin tables that belong to the site, like <code>wp_3_wc_orders</code>, are included.</li>
+    <li><strong>Renames them</strong> to the base prefix on the way out, for example <code>wp_3_posts</code> becomes <code>wp_posts</code>.</li>
+    <li><strong>Leaves out the network tables:</strong> sites, site metadata, signups, registration log and the rest.</li>
+    <li><strong>Fixes the keys that carry the site number.</strong> <code>wp_3_user_roles</code> becomes <code>wp_user_roles</code>, and the per-site user meta, such as the capabilities, is renamed to match. Meta keys for other sites are dropped.</li>
+    <li><strong>Packs the right uploads.</strong> It asks WordPress for the subsite&rsquo;s own upload directory instead of assuming <code>uploads/sites/3</code>, so legacy <code>blogs.dir</code> layouts and custom upload paths resolve correctly, and stores the files at the bundle&rsquo;s uploads root.</li>
+    <li><strong>Marks the bundle as not Multisite</strong> in its manifest and records the subsite&rsquo;s own address as the source URL, so the restore knows what to replace.</li>
+  </ul>
+  <p>The main site (ID 1) is supported too: its export skips the other sites&rsquo; tables and the <code>uploads/sites</code> folder.</p>
+  <h3>Restoring it on a normal WordPress install</h3>
+  <p>On the destination, install a fresh single-site WordPress, add Slice Backup, then restore with the plugins and themes included, since the default restore covers only the database and uploads:</p>
+<pre><code>wp slice-backup import network-example-site3-full-20261220-101500-abc123def456.zip \
+  --restore=db,uploads,plugins,themes \
+  --new-url=&quot;https://standalone.example&quot;</code></pre>
+
+  <p>The restore builds the new tables in staging first and swaps them in at the end, rewrites the old address to the new one across the text columns (serialization-safe, with JSON-escaped and <code>http</code>/<code>https</code> variants), and keeps a safety copy you can undo with <code>wp slice-backup rollback undo</code>. The <a href="../docs.html#multisite">Multisite documentation</a> and the <a href="../docs.html#wp-cli">WP-CLI reference</a> list every option.</p>
+</section>
+
+<section id="after">
+  <h2>What still needs a human after the restore</h2>
+  <p>Slice Backup does the structural work. These items are outside what it changes, so check them.</p>
+  <div class="callout callout-warn"><strong>The uploads path inside post content is not rewritten.</strong> The files move to the uploads root, and the site address is replaced, but the plugin does not rewrite <code>/uploads/sites/3/</code> inside post content. Run a dry run first, then the replacement:</div>
+<pre><code>wp search-replace &#x27;/wp-content/uploads/sites/3/&#x27; &#x27;/wp-content/uploads/&#x27; --all-tables --skip-columns=guid --dry-run
+wp search-replace &#x27;/wp-content/uploads/sites/3/&#x27; &#x27;/wp-content/uploads/&#x27; --all-tables --skip-columns=guid</code></pre>
+
+  <ul>
+    <li><strong>Users.</strong> The whole network <code>users</code> table is copied, but only this subsite&rsquo;s role entries are kept. Accounts that never belonged to the subsite arrive with no role. Review Users and delete the ones you do not want, and make sure at least one administrator can log in. Super Administrator status does not carry over.</li>
+    <li><strong>Network-activated plugins.</strong> The network settings table is not exported, so these plugins arrive inactive. Activate the ones the site needs.</li>
+    <li><strong>Configuration.</strong> A restore never overwrites the destination&rsquo;s <code>wp-config.php</code>. Starting from a fresh single-site install avoids Multisite constants entirely. Do not restore the network&rsquo;s <code>.htaccess</code> files; use the default rules and re-save permalinks.</li>
+    <li><strong>Leftovers.</strong> <code>wp db query "SHOW TABLES LIKE 'wp\_3\_%'"</code> should return nothing, <code>wp option get siteurl</code> should show the new address, and <code>wp search-replace 'network.example/site3' 'standalone.example' --dry-run</code> should find nothing left to change.</li>
+    <li><strong>Walkthrough.</strong> Log in, open the Media Library and a post with images, check widgets and the Customizer, submit a form, and test email. Then follow the usual <a href="migrate-wordpress-site-to-new-host.html">new-host migration checklist</a> for DNS and SSL.</li>
+  </ul>
+  <p>Keep the original subsite on the network until all of that passes. If the destination runs a newer PHP version than the network, read <a href="migrate-wordpress-newer-php-version.html">how to migrate to a newer PHP version without crashing the site</a> before you switch traffic.</p>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Can I export a Multisite subsite to a single site without a plugin?</summary><p class="faq-a">Yes, but it is a manual job: export that site&rsquo;s tables, rename them to the standard prefix, filter users and capabilities, copy and flatten the uploads folder, then rewrite URLs with a serialization-aware tool. WordPress&rsquo;s own Export tool only moves content, not settings, widgets or plugin data.</p></details>
+  <details class="faq"><summary>Does exporting a subsite remove it from the network?</summary><p class="faq-a">No. An export only reads from the network. The original subsite stays where it is until you archive or delete it yourself, so keep it until the standalone copy is verified.</p></details>
+  <details class="faq"><summary>Is Multisite support in Slice Backup a paid add-on?</summary><p class="faq-a">No. Multisite export, subsite export and standalone conversion are part of the same free plugin. There are no paid add-ons or license keys.</p></details>
+  <details class="faq"><summary>Why do users arrive without roles in the new site?</summary><p class="faq-a">Roles are stored per site in user meta, with the site number in the key. Slice Backup keeps only the exported subsite&rsquo;s role entries, so accounts that never belonged to that subsite arrive with no role. Review the Users screen after the restore and remove accounts you do not want.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Need to split a network?</h2>
+  <p>Slice Backup can export one Multisite subsite as a standalone bundle, with its table prefix, roles and uploads converted for you, and restore it with a safety copy you can undo.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-newer-php-version.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T10:30:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-newer-php-version.html">How to migrate a WordPress site to a newer PHP version without crashing it</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-site-to-new-host.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span>10 min read</span></p>
+        <h3><a class="stretched" href="../blog/automate-wordpress-backups-wp-cli-cron.html">Automating WordPress backups with WP-CLI and server cron (no browser required)</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
+  </div>
+</article>
+</main>
+
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>Automate WordPress Backups with WP-CLI and Server Cron</title>
+  <meta name="description" content="Run WordPress backups headless: why WP-Cron falls short, how to use system cron and WP-CLI, plus a locking, logging and alerting script you can adapt."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/automate-wordpress-backups-wp-cli-cron.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T10:50:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T10:50:00+00:00">
+  <meta property="article:section" content="WordPress Backup"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/automate-wordpress-backups-wp-cli-cron.svg"><!-- cover image path from the site root; omit to use assets/blog/default.svg -->
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Automate WordPress Backups with WP-CLI and Server Cron">
+  <meta property="og:description" content="Run WordPress backups headless: why WP-Cron falls short, how to use system cron and WP-CLI, plus a locking, logging and alerting script you can adapt.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/automate-wordpress-backups-wp-cli-cron.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automate WordPress Backups with WP-CLI and Server Cron">
+  <meta name="twitter:description" content="Run WordPress backups headless: why WP-Cron falls short, how to use system cron and WP-CLI, plus a locking, logging and alerting script you can adapt.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/automate-wordpress-backups-wp-cli-cron.html#article",
+        "headline": "Automating WordPress backups with WP-CLI and server cron (no browser required)",
+        "description": "Run WordPress backups headless: why WP-Cron falls short, how to use system cron and WP-CLI, plus a locking, logging and alerting script you can adapt.",
+        "datePublished": "2026-12-20T10:50:00+00:00",
+        "dateModified": "2026-12-20T10:50:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "WordPress Backup",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/automate-wordpress-backups-wp-cli-cron.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "Automating WordPress backups with WP-CLI and server cron (no browser required)", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/automate-wordpress-backups-wp-cli-cron.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I use WP-Cron or system cron for backups?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use system cron for anything you depend on. WP-Cron is triggered by page loads, so on low-traffic sites it runs late, and on cached sites it may not run at all. You can keep Slice Backup’s built-in schedule and still trigger it from system cron."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to disable WP-Cron?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only after you have a system cron job in place. Setting DISABLE_WP_CRON without a replacement stops every scheduled task silently. Once a job calls wp-cron.php or wp cron event run --due-now every few minutes, disabling the page-load trigger saves needless requests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if two backups overlap?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Slice Backup allows one backup or restore at a time, so the second command fails with an error and a non-zero exit code. A flock in your wrapper avoids the noise and makes the intent explicit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a backup job is killed halfway?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run wp slice-backup resume. It continues from the last saved position, or with --cancel stops the job safely. Because each step records its position, a killed PHP process does not mean starting over."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">WP-CLI and cron backups</span></nav>
+      <p class="post-meta"><span class="pill">WordPress Backup</span></p>
+      <h1>Automating WordPress backups with WP-CLI and server cron (no browser required)</h1>
+      <p class="lead">A backup that needs a browser tab, or a visitor to wake it up, is a backup that will eventually not run. For servers, agencies and anything with more than a couple of sites, the answer is to take the web request out of the loop. This guide covers why WP-Cron is a poor scheduler for heavy jobs, how to use the server&rsquo;s own cron instead, the Slice Backup WP-CLI commands you can script, a production-style wrapper with locking and alerts, and the two developer hooks that fit into it.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span><!--auto:read-->10 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fautomate-wordpress-backups-wp-cli-cron.html&amp;text=Automating%20WordPress%20backups%20with%20WP-CLI%20and%20server%20cron%20%28no%20browser%20required%29" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fautomate-wordpress-backups-wp-cli-cron.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=Automating%20WordPress%20backups%20with%20WP-CLI%20and%20server%20cron%20%28no%20browser%20required%29&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fautomate-wordpress-backups-wp-cli-cron.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
+    <li><a href="#why-headless">Why browser-driven backups stop being practical</a></li>
+    <li><a href="#wp-cron">WP-Cron and why it is unreliable for this</a></li>
+    <li><a href="#system-cron">System cron: two patterns</a></li>
+    <li><a href="#commands">The Slice Backup commands you can script</a></li>
+    <li><a href="#wrapper">A production-style wrapper script</a></li>
+    <li><a href="#retention">Retention and clean-up</a></li>
+    <li><a href="#hooks">Developer hooks that fit automation</a></li>
+    <li><a href="#test">Test it before you trust it</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>WP-Cron only runs when someone visits, so scheduled backups drift late on quiet or heavily cached sites. System cron runs on time.</li>
+          <li>Two patterns work: keep Slice Backup&rsquo;s own schedule and drive WP-Cron from system cron, or call <code>wp slice-backup export</code> directly from cron with your own wrapper.</li>
+          <li>CLI exports do not send Slice Backup&rsquo;s email or webhook notifications, and retention differs from the built-in schedule, so plan alerting and clean-up yourself.</li>
+        </ul>
+      </div>
+
+      <div class="docs-content post-body">
+<section id="why-headless">
+  <h2>Why browser-driven backups stop being practical</h2>
+  <p>A button in wp-admin is fine for a one-off. It becomes a liability when:</p>
+  <ul>
+    <li>the site is <strong>large</strong> and a web request hits PHP or proxy time limits;</li>
+    <li>the site is <strong>busy</strong>, and a backup competes with visitors for the same PHP workers;</li>
+    <li>you manage <strong>many sites</strong> and clicking through each one is not a process;</li>
+    <li>the server is <strong>remote or headless</strong>, with SSH and no one watching a screen;</li>
+    <li>the job must run at a <strong>fixed time</strong>, such as a maintenance window.</li>
+  </ul>
+  <p>WP-CLI runs PHP on the command line, where the web server&rsquo;s time limits do not apply. That is why the <a href="../docs.html#wp-cli">Slice Backup WP-CLI reference</a> recommends it for large sites, and why our guide to <a href="wordpress-backup-fails-large-sites.html">backups failing on large sites</a> points the same way.</p>
+</section>
+
+<section id="wp-cron">
+  <h2>WP-Cron and why it is unreliable for this</h2>
+  <p>WP-Cron is not a real scheduler. WordPress checks the list of due events on page loads and, if something is due, starts a background request. Nothing runs between visits. In practice:</p>
+  <ul>
+    <li><strong>Low traffic.</strong> With one visit an hour, a 02:00 backup may start at 07:40.</li>
+    <li><strong>Traffic spikes.</strong> Many near-simultaneous requests all try to spawn cron, and the heavy job lands in the busiest minute.</li>
+    <li><strong>Caching.</strong> If a page cache or CDN serves visitors without touching PHP, WordPress never gets the chance to notice a due task.</li>
+    <li><strong>Blocked loopbacks.</strong> Basic authentication, maintenance mode, a firewall or a host that blocks requests to itself can stop the background request.</li>
+    <li><strong>Web resources.</strong> The job runs inside a web worker with web limits, not on the command line.</li>
+  </ul>
+  <p>Slice Backup&rsquo;s scheduler uses WP-Cron by default, and its System tab warns when a scheduled backup is more than an hour late. The WordPress documentation on <a href="https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/" target="_blank" rel="noopener noreferrer">hooking WP-Cron into the system task scheduler<span class="sr-only"> (opens in a new tab)</span></a> recommends the same fix: let the server call WordPress on a timer, and turn off the page-load trigger.</p>
+</section>
+
+<section id="system-cron">
+  <h2>System cron: two patterns</h2>
+  <h3>Pattern A: keep the built-in schedule, drive WP-Cron from system cron</h3>
+  <p>Set the schedule in Slice Backup as usual (frequency, encryption, upload, email and webhook notifications). Then stop depending on visitors:</p>
+<pre><code>// wp-config.php
+define( &#x27;DISABLE_WP_CRON&#x27;, true );</code></pre>
+
+  <p>and run due events every five minutes as the site&rsquo;s user, using <a href="https://developer.wordpress.org/cli/commands/cron/event/run/" target="_blank" rel="noopener noreferrer">wp cron event run<span class="sr-only"> (opens in a new tab)</span></a>:</p>
+<pre><code># crontab -e   (as the user that owns the site&#x27;s files)
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+*/5 * * * * cd /var/www/example.com/public &amp;&amp; wp cron event run --due-now --quiet &gt;&gt; /var/log/wp-cron/example.com.log 2&gt;&amp;1</code></pre>
+
+  <p>Calling <code>wp-cron.php</code> over HTTP with <code>curl</code> also works, but it brings the web request limits back. This pattern keeps Slice Backup&rsquo;s own email and webhook alerts, and its grandfather-father-son retention for scheduled backups, locally and in cloud storage.</p>
+  <h3>Pattern B: call the backup from cron directly</h3>
+  <p>For full control over timing, logging and alerting, schedule the export itself:</p>
+<pre><code># crontab -e
+15 2 * * * /usr/local/bin/slice-backup-nightly.sh</code></pre>
+
+  <p>This is the better fit when you manage a fleet from one place, when you want one set of alerting for everything, or when the web stack should never run backups at all.</p>
+  <div class="callout callout-info"><strong>Pick one pattern per site.</strong> Running a built-in schedule and a cron-driven export for the same site just makes backups compete for the single job slot.</div>
+</section>
+
+<section id="commands">
+  <h2>The Slice Backup commands you can script</h2>
+  <p>Commands below were checked against the plugin&rsquo;s WP-CLI class (version 1.1.4). Run them from the WordPress folder or pass <code>--path</code>.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Slice Backup WP-CLI commands">
+  <table>
+    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>wp slice-backup export</code></td><td>Creates a bundle. Presets: <code>full</code> (default), <code>turnkey_full</code>, <code>db_only</code>, <code>media_only</code>; or <code>--components=db,uploads,...</code>. Options include <code>--exclude-spam</code>, <code>--exclude-revisions</code>, <code>--exclude-transients</code>, <code>--encrypt</code>, <code>--passphrase</code>, <code>--upload</code>, and <code>--subsite</code>/<code>--standalone</code> on Multisite.</td></tr>
+      <tr><td><code>wp slice-backup import &lt;file&gt;</code></td><td>Restores a bundle. <code>--restore=db,uploads,plugins,themes</code>, <code>--old-url</code>, <code>--new-url</code>, <code>--isolate</code>, <code>--passphrase</code>, <code>--yes</code> to skip the confirmation.</td></tr>
+      <tr><td><code>wp slice-backup fetch-link &lt;url&gt;</code></td><td>Pulls a bundle from a public share link (Google Drive, OneDrive, SharePoint, Dropbox or a direct URL) into the backup folder.</td></tr>
+      <tr><td><code>wp slice-backup pull &lt;key&gt;</code></td><td>Fetches a bundle from another site using a transfer key.</td></tr>
+      <tr><td><code>wp slice-backup list</code></td><td>Lists stored bundles. <code>--format=table|json|csv</code>.</td></tr>
+      <tr><td><code>wp slice-backup delete &lt;file&gt;</code></td><td>Deletes a stored bundle. <code>--yes</code> skips the prompt.</td></tr>
+      <tr><td><code>wp slice-backup rollback [status|undo|discard]</code></td><td>Shows, undoes or discards the safety copy from the last restore. There is no separate <code>undo</code> command: use <code>rollback undo</code>.</td></tr>
+      <tr><td><code>wp slice-backup resume</code></td><td>Continues, or with <code>--cancel</code> cancels, a job that stopped.</td></tr>
+      <tr><td><code>wp slice-backup cloud-test</code></td><td>Tests the saved cloud storage settings.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Realistic one-liners:</p>
+<pre><code># nightly database-only backup, encrypted, sent to cloud storage
+wp slice-backup export --preset=db_only --exclude-transients --encrypt --upload
+
+# weekly full backup, without spam and revisions
+wp slice-backup export --preset=full --exclude-spam --exclude-revisions --exclude-transients --encrypt --upload
+
+# machine-readable list of what is on disk
+wp slice-backup list --format=json
+
+# stage a bundle from a share link, then restore it non-interactively
+wp slice-backup fetch-link &quot;https://drive.google.com/file/d/XXXX/view?usp=sharing&quot;
+wp slice-backup import example-com-full-20261220-020000-abc123def456.slicebk \
+  --restore=db,uploads,plugins,themes --yes
+
+# check, then undo, the last restore
+wp slice-backup rollback
+wp slice-backup rollback undo --yes</code></pre>
+
+  <p>With <code>--encrypt</code> and no <code>--passphrase</code>, the saved passphrase is used (or the <code>SLICE_BACKUP_ENCRYPTION_PASSPHRASE</code> constant). Prefer that to putting a secret on the command line. See <a href="encrypt-wordpress-backups-aes-256-gcm.html">encrypting WordPress backups with AES-256-GCM</a> for what to do about recovery.</p>
+</section>
+
+<section id="wrapper">
+  <h2>A production-style wrapper script</h2>
+  <p>A bare cron line gives you no log, no alert and no protection against overlap. This wrapper adds those, using <code>flock</code> for locking and a ping URL for monitoring (any health-check service or webhook receiver will do).</p>
+<pre><code>#!/usr/bin/env bash
+# /usr/local/bin/slice-backup-nightly.sh   (run as the site&#x27;s user)
+set -Eeuo pipefail
+
+WP_PATH=/var/www/example.com/public
+WP=&quot;/usr/local/bin/wp --path=${WP_PATH}&quot;
+LOG=/var/log/slice-backup/example.com.log
+LOCK=/var/lock/slice-backup-example.com.lock
+PING_URL=&quot;https://hc.example.net/ping/REPLACE-ME&quot;   # your monitor
+
+exec 9&gt;&quot;${LOCK}&quot;
+if ! flock -n 9; then
+  echo &quot;$(date -Is) previous run still active, skipping&quot; &gt;&gt; &quot;${LOG}&quot;
+  exit 0
+fi
+
+fail() {
+  echo &quot;$(date -Is) FAILED (exit $1)&quot; &gt;&gt; &quot;${LOG}&quot;
+  curl -fsS -m 10 --retry 3 &quot;${PING_URL}/fail&quot; &gt; /dev/null || true
+  exit &quot;$1&quot;
+}
+trap &#x27;fail $?&#x27; ERR
+
+curl -fsS -m 10 &quot;${PING_URL}/start&quot; &gt; /dev/null || true
+echo &quot;$(date -Is) start&quot; &gt;&gt; &quot;${LOG}&quot;
+
+${WP} slice-backup export --preset=full \
+  --exclude-spam --exclude-transients --encrypt --upload &gt;&gt; &quot;${LOG}&quot; 2&gt;&amp;1
+
+echo &quot;$(date -Is) done&quot; &gt;&gt; &quot;${LOG}&quot;
+curl -fsS -m 10 &quot;${PING_URL}&quot; &gt; /dev/null || true</code></pre>
+
+  <p>Why each piece is there:</p>
+  <ul>
+    <li><strong>Exit codes.</strong> WP-CLI exits non-zero when a command ends in an error, including an export that fails or one that cannot start because another job is running. <code>set -e</code> and the <code>ERR</code> trap turn that into a logged failure and an alert.</li>
+    <li><strong>Locking.</strong> Slice Backup itself refuses to run two jobs at once. The <code>flock</code> keeps a slow run from piling up errors behind it, and the &ldquo;skipping&rdquo; line shows in the log when runs are too long for their interval.</li>
+    <li><strong>The right user.</strong> Run it as the account that owns the site&rsquo;s files, for example with a crontab for that user or <code>sudo -u www-data -H</code>. Do not use <code>--allow-root</code>, and do not run WP-CLI as root in a web directory: files created by the backup would be owned by root and the web server could not manage them.</li>
+    <li><strong>Environment.</strong> Cron has a minimal <code>PATH</code>. Use absolute paths, and check <code>wp --info</code> to confirm the CLI&rsquo;s PHP version and <code>php.ini</code> match what you expect. The CLI often uses a different PHP than the web server.</li>
+    <li><strong>Notifications.</strong> Slice Backup&rsquo;s email and webhook alerts are sent for backups started by its own schedule, not for CLI exports. The ping to a monitor, or cron&rsquo;s <code>MAILTO</code>, is how you hear about CLI failures. Alert on a missing success as well as on a failure: a job that never starts sends no error.</li>
+    <li><strong>Many sites.</strong> Loop over a list of site paths with one lock and one log per site, and stagger the start times so they do not all hit the disk at 02:00.</li>
+  </ul>
+</section>
+
+<section id="retention">
+  <h2>Retention and clean-up</h2>
+  <p>This is where the two patterns differ, and the difference is easy to miss.</p>
+  <ul>
+    <li><strong>Built-in schedule (Pattern A):</strong> grandfather-father-son retention, configured as how many daily, weekly and monthly copies to keep, applied to local files and cloud storage. It can also delete the local copy after a successful upload.</li>
+    <li><strong>CLI export (Pattern B):</strong> after each export, Slice Backup deletes older manual and CLI bundles for this site beyond the &ldquo;keep&rdquo; count in settings (default 5, never removing the newest verified backup). It does not delete the local copy after <code>--upload</code>, and it does not prune the cloud. Use a lifecycle rule on your bucket, or SFTP/Dropbox clean-up, for remote retention.</li>
+  </ul>
+  <p>Disk space is the common silent failure. Include <code>df -h</code> in your monitoring and size the local keep-count to what the volume can hold, because a bundle needs room to be built and, if encrypted, a second copy while it is written.</p>
+  <p>If a job is killed (an out-of-memory kill, a deployment, a reboot), run <code>wp slice-backup resume</code>. It continues from the last saved position. Add it to an on-call runbook rather than to the nightly script, so that you do not silently continue a restore.</p>
+</section>
+
+<section id="hooks">
+  <h2>Developer hooks that fit automation</h2>
+  <p>Both hooks below were checked in the plugin source. They are ordinary WordPress hooks, so register them in a plugin or a must-use plugin that WP-CLI loads.</p>
+  <h3><code>slice_backup_chunk_size</code> (filter)</h3>
+  <p>Signature: <code>apply_filters( 'slice_backup_chunk_size', int $rows ): int</code>. It controls how many database rows are read per query during export. The default comes from the plugin&rsquo;s settings (2,500, allowed range 500 to 10,000), the filtered value is never lower than 100, and the plugin&rsquo;s memory budget may still reduce a batch. It does not control the 1 MB encryption chunks, which are fixed.</p>
+<pre><code>// mu-plugins/slice-backup-tuning.php
+add_filter( &#x27;slice_backup_chunk_size&#x27;, function ( int $rows ): int {
+    // Smaller batches on a memory-constrained shared host.
+    return 1000;
+} );</code></pre>
+
+  <h3><code>slice_backup_after_restore</code> (action)</h3>
+  <p>Signature: <code>do_action( 'slice_backup_after_restore', array $result )</code>, one argument. The array includes <code>success</code>, <code>filename</code>, <code>finishedAt</code>, <code>summary</code>, <code>compatibilityReport</code>, <code>reloginRequired</code>, <code>canRollback</code>, <code>logFile</code> and <code>actions</code>. It fires when a restore job finishes. The restore replaces the plugin folders on disk, but the process that finishes the job loaded its code before that, so a callback in a must-use plugin you control is the dependable place for it.</p>
+<pre><code>add_action( &#x27;slice_backup_after_restore&#x27;, function ( array $result ): void {
+    wp_cache_flush();
+    wp_remote_post( &#x27;https://hooks.example.net/restore-finished&#x27;, array(
+        &#x27;blocking&#x27; =&gt; false,
+        &#x27;headers&#x27;  =&gt; array( &#x27;Content-Type&#x27; =&gt; &#x27;application/json&#x27; ),
+        &#x27;body&#x27;     =&gt; wp_json_encode( array(
+            &#x27;site&#x27;     =&gt; home_url(),
+            &#x27;file&#x27;     =&gt; $result[&#x27;filename&#x27;],
+            &#x27;finished&#x27; =&gt; $result[&#x27;finishedAt&#x27;],
+        ) ),
+    ) );
+} );</code></pre>
+
+  <p>The plugin also provides <code>slice_backup_before_export</code>, <code>slice_backup_after_export</code> and <code>slice_backup_before_restore</code> actions and the <code>slice_backup_export_exclude_paths</code> filter, listed in the <a href="../docs.html#hooks">hooks reference</a>. <code>slice_backup_after_export</code> receives the export result array, which is a handy place to push a metric, since CLI exports send no notification of their own.</p>
+</section>
+
+<section id="test">
+  <h2>Test it before you trust it</h2>
+  <ol>
+    <li>Run the wrapper by hand as the cron user and read the log. Check <code>echo $?</code> after a deliberate failure, such as a wrong path.</li>
+    <li>Run it twice at once and confirm the second run skips cleanly.</li>
+    <li>Confirm the bundle appears with <code>wp slice-backup list</code> and in cloud storage, and that the monitor shows success.</li>
+    <li>Restore it on a staging site with <code>wp slice-backup import ... --yes</code>. The restore guide explains <a href="restore-wordpress-from-backup.html">what to check afterwards</a>.</li>
+    <li>Turn off your monitor&rsquo;s ping for one night, to make sure it really alerts when nothing arrives.</li>
+  </ol>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Should I use WP-Cron or system cron for backups?</summary><p class="faq-a">Use system cron for anything you depend on. WP-Cron is triggered by page loads, so on low-traffic sites it runs late, and on cached sites it may not run at all. You can keep Slice Backup&rsquo;s built-in schedule and still trigger it from system cron.</p></details>
+  <details class="faq"><summary>Do I need to disable WP-Cron?</summary><p class="faq-a">Only after you have a system cron job in place. Setting <code>DISABLE_WP_CRON</code> without a replacement stops every scheduled task silently. Once a job calls <code>wp-cron.php</code> or <code>wp cron event run --due-now</code> every few minutes, disabling the page-load trigger saves needless requests.</p></details>
+  <details class="faq"><summary>What happens if two backups overlap?</summary><p class="faq-a">Slice Backup allows one backup or restore at a time, so the second command fails with an error and a non-zero exit code. A <code>flock</code> in your wrapper avoids the noise and makes the intent explicit.</p></details>
+  <details class="faq"><summary>What if a backup job is killed halfway?</summary><p class="faq-a">Run <code>wp slice-backup resume</code>. It continues from the last saved position, or with <code>--cancel</code> stops the job safely. Because each step records its position, a killed PHP process does not mean starting over.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Automating backups across sites?</h2>
+  <p>Slice Backup is built for headless use: resumable steps, WP-CLI commands for export, import, listing and rollback, and encrypted uploads to storage you control.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/encrypt-wordpress-backups-aes-256-gcm.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:40:00+00:00">December 20, 2026</time><span>8 min read</span></p>
+        <h3><a class="stretched" href="../blog/encrypt-wordpress-backups-aes-256-gcm.html">How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-newer-php-version.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T10:30:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-newer-php-version.html">How to migrate a WordPress site to a newer PHP version without crashing it</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
+  </div>
+</article>
+</main>
+
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

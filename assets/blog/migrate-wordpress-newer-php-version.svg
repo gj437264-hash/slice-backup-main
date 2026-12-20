@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+<pattern id="d" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#fff" opacity=".2"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<rect width="1200" height="630" fill="url(#d)"/>
+<circle cx="1060" cy="70" r="270" fill="#fff" opacity=".08"/>
+<circle cx="120" cy="590" r="230" fill="#fff" opacity=".07"/>
+<rect x="180" y="430" width="170" height="100" rx="16" fill="#fff" opacity="0.55"/><rect x="370" y="360" width="170" height="170" rx="16" fill="#fff" opacity="0.70"/><rect x="560" y="290" width="170" height="240" rx="16" fill="#fff" opacity="0.85"/><rect x="750" y="220" width="170" height="310" rx="16" fill="#fff" opacity="1.00"/><circle cx="930" cy="190" r="70" fill="#fff"/><path d="M898 190 l24 26 44 -52" stroke="#0f766e" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="205" y="505" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="40" font-weight="700" fill="#0f766e">8.1</text><text x="395" y="435" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="40" font-weight="700" fill="#0f766e">8.2</text><text x="585" y="365" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="40" font-weight="700" fill="#0f766e">8.3</text><text x="775" y="295" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="40" font-weight="700" fill="#0f766e">8.4</text>
+</svg>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>WordPress Serialized Data Search-Replace Without unserialize()</title>
+  <meta name="description" content="Changed your WordPress domain and widgets or theme options broke? Learn why serialized data corrupts, and how to rewrite URLs safely without unserialize()."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-serialized-data-search-replace.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T10:20:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T10:20:00+00:00">
+  <meta property="article:section" content="Troubleshooting"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/wordpress-serialized-data-search-replace.svg"><!-- cover image path from the site root; omit to use assets/blog/default.svg -->
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="WordPress Serialized Data Search-Replace Without unserialize()">
+  <meta property="og:description" content="Changed your WordPress domain and widgets or theme options broke? Learn why serialized data corrupts, and how to rewrite URLs safely without unserialize().">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-serialized-data-search-replace.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WordPress Serialized Data Search-Replace Without unserialize()">
+  <meta name="twitter:description" content="Changed your WordPress domain and widgets or theme options broke? Learn why serialized data corrupts, and how to rewrite URLs safely without unserialize().">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-serialized-data-search-replace.html#article",
+        "headline": "How to fix WordPress serialized data when changing domains, without unserialize()",
+        "description": "Changed your WordPress domain and widgets or theme options broke? Learn why serialized data corrupts, and how to rewrite URLs safely without unserialize().",
+        "datePublished": "2026-12-20T10:20:00+00:00",
+        "dateModified": "2026-12-20T10:20:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "Troubleshooting",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-serialized-data-search-replace.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "How to fix WordPress serialized data when changing domains, without unserialize()", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/wordpress-serialized-data-search-replace.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does wp search-replace report replacements but my widgets are still wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually the old address was stored in a form the search string did not match: the JSON-escaped form with \\/, a URL-encoded form, a protocol-relative //old.example form, or an address built from a different host or path. Search for each form separately, with a dry run first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I replace the guid column?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. WordPress treats a post’s guid as a permanent identifier, and feed readers may rely on it. Skip it with --skip-columns=guid unless you have a specific reason."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is unserialize() always unsafe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is safe for data your own code produced and whose integrity nothing else can influence. The PHP manual warns against passing untrusted input to it even with allowed_classes. A database restored from a backup, another host or a possibly compromised site is not data you can vouch for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can corrupted serialized data be repaired?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often yes, if the only fault is wrong length counters: a parser can recount them. If characters are missing or the value was truncated, the original is gone and you restore the value from a backup or re-save the plugin’s settings."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Serialized data search-replace</span></nav>
+      <p class="post-meta"><span class="pill">Troubleshooting</span></p>
+      <h1>How to fix WordPress serialized data when changing domains, without unserialize()</h1>
+      <p class="lead">You changed the domain, ran a find-and-replace on the database, and now widgets are empty, theme options have reset and a page builder layout is blank. The cause is almost always PHP serialization: values that store their own string lengths, which a plain text replace silently invalidates. This guide explains the format, why blind replacements corrupt it, why a migration tool should not simply call <code>unserialize()</code> on database content, and what the safe options look like.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T10:20:00+00:00">December 20, 2026</time><span><!--auto:read-->9 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-serialized-data-search-replace.html&amp;text=How%20to%20fix%20WordPress%20serialized%20data%20when%20changing%20domains%2C%20without%20unserialize%28%29" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-serialized-data-search-replace.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=How%20to%20fix%20WordPress%20serialized%20data%20when%20changing%20domains%2C%20without%20unserialize%28%29&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fwordpress-serialized-data-search-replace.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/wordpress-serialized-data-search-replace.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
+    <li><a href="#symptoms">What broken serialized data looks like</a></li>
+    <li><a href="#what-is-serialization">What PHP serialization is, and why WordPress uses it</a></li>
+    <li><a href="#how-it-breaks">Why a naive replace corrupts the data</a></li>
+    <li><a href="#json-and-forms">JSON, escaped slashes and other forms of the same URL</a></li>
+    <li><a href="#unserialize-risk">Why not just unserialize, replace and serialize again?</a></li>
+    <li><a href="#approaches">Safe approaches compared</a></li>
+    <li><a href="#examples">Unsafe approach, why it fails, safer approach</a></li>
+    <li><a href="#slice-backup">How Slice Backup rewrites URLs</a></li>
+    <li><a href="#verify">Verify the result</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>Serialized values record each string&rsquo;s length. Change the text without changing the length and PHP can no longer read the value.</li>
+          <li>Calling <code>unserialize()</code> on database content is a deserialization risk (CWE-502) whenever that content is not fully trusted, and a restored backup is a trust boundary.</li>
+          <li>Use a tool that rewrites lengths itself or a dry-run-first <code>wp search-replace</code>. Slice Backup rewrites serialized strings with a parser that never calls <code>unserialize()</code>.</li>
+        </ul>
+      </div>
+
+      <div class="docs-content post-body">
+<section id="symptoms">
+  <h2>What broken serialized data looks like</h2>
+  <p>After a domain change, one or more of these usually appear:</p>
+  <ul>
+    <li>Widgets or sidebars are empty, or have reverted to defaults.</li>
+    <li>Theme options and Customizer settings are gone.</li>
+    <li>A page builder shows a blank layout, or a plugin settings screen is reset.</li>
+    <li>Images or links still point at the old domain even though a replacement &ldquo;ran&rdquo;.</li>
+  </ul>
+  <p>The pattern is that the content in plain post text works, while anything stored as a structured setting does not. That points at serialization.</p>
+</section>
+
+<section id="what-is-serialization">
+  <h2>What PHP serialization is, and why WordPress uses it</h2>
+  <p>WordPress options, post meta, user meta and widget data are stored in text columns, but their values are often arrays or objects. Before writing them, WordPress calls <code>maybe_serialize()</code>, which turns the structure into a string PHP can read back later. Each string is written with its length in bytes:</p>
+<pre><code>s:19:&quot;https://old.example&quot;;
+a:2:{s:7:&quot;siteurl&quot;;s:28:&quot;https://old.example/logo.png&quot;;s:5:&quot;title&quot;;s:4:&quot;Acme&quot;;}</code></pre>
+
+  <p>In <code>s:19:"https://old.example";</code>, <code>s</code> means string, <code>19</code> is its length, and the text follows in quotes. An array is <code>a:&lt;count&gt;:{...}</code> with alternating keys and values, and objects use <code>O:</code> with a class name. The length counts <strong>bytes</strong>, not characters, so <code>Caf&eacute;</code> is <code>s:5</code>.</p>
+  <p>Serialized values can nest, with a serialized string stored inside another serialized string, and they sit next to JSON values in the same tables. Page builders in particular tend to store layouts as JSON, sometimes with escaped slashes (<code>https:\/\/old.example</code>) and sometimes wrapped in a serialized value.</p>
+</section>
+
+<section id="how-it-breaks">
+  <h2>Why a naive replace corrupts the data</h2>
+  <p>Suppose you run the obvious query:</p>
+<pre><code>UPDATE wp_options
+SET option_value = REPLACE(option_value, &#x27;https://old.example&#x27;, &#x27;https://new-site.example&#x27;);</code></pre>
+
+  <p>The stored array above becomes:</p>
+<pre><code>a:2:{s:7:&quot;siteurl&quot;;s:28:&quot;https://new-site.example/logo.png&quot;;s:5:&quot;title&quot;;s:4:&quot;Acme&quot;;}</code></pre>
+
+  <p>The text is now 33 bytes long, but the counter still says 28. When PHP reads the value it consumes 28 bytes, finds no closing quote where it expects one, and gives up. <code>unserialize()</code> reports an error (a notice on older PHP, a warning from PHP 8.3) and returns <code>false</code>. The plugin sees &ldquo;no settings&rdquo;, falls back to defaults, and the next time anyone saves, the defaults overwrite the broken original. That is when a recoverable problem becomes data loss.</p>
+  <p>Nesting makes it worse. A serialized string inside another has two counters to fix, the inner and the outer:</p>
+<pre><code>a:1:{s:6:&quot;config&quot;;s:45:&quot;a:1:{s:3:&quot;url&quot;;s:21:&quot;https://old.example/x&quot;;}&quot;;}</code></pre>
+
+  <p>A text replace gets both wrong. The same trap applies to editing a SQL dump with <code>sed</code> before importing it, which is how many migrations go wrong without anyone running a query on the live site.</p>
+</section>
+
+<section id="json-and-forms">
+  <h2>JSON, escaped slashes and other forms of the same URL</h2>
+  <p>Fixing the lengths is only half the job. The same address is stored in several shapes:</p>
+  <ul>
+    <li><code>https://old.example</code> and <code>http://old.example</code>, both scheme variants.</li>
+    <li>JSON-escaped: <code>https:\/\/old.example</code>, common in page builder data stored as JSON.</li>
+    <li>URL-encoded: <code>https%3A%2F%2Fold.example</code>, usually inside redirect or embed parameters.</li>
+    <li>Protocol-relative: <code>//old.example/path</code>.</li>
+    <li>Inside serialized values, inside JSON, or JSON inside serialized values.</li>
+  </ul>
+  <p>A good tool covers the common forms automatically. Whatever tool you use, verify the rarer ones yourself (search for the bare hostname afterwards), because no replacement tool can know every way a plugin chose to store an address. Values that were encoded or encrypted by a plugin, for example base64, cannot be searched at all.</p>
+</section>
+
+<section id="unserialize-risk">
+  <h2>Why not just unserialize, replace and serialize again?</h2>
+  <p>That is the intuitive approach, and many tools take it: decode the value into a PHP structure, walk it, replace strings, encode it again. The catch is the <code>unserialize()</code> call itself. The <a href="https://www.php.net/manual/en/function.unserialize.php" target="_blank" rel="noopener noreferrer">PHP manual: unserialize()<span class="sr-only"> (opens in a new tab)</span></a> carries a direct warning not to pass untrusted input to it, regardless of the <code>allowed_classes</code> option.</p>
+  <p>The reason is object instantiation. A serialized <code>O:</code> value names a class, and PHP creates that object, then calls magic methods such as <code>__unserialize()</code> or <code>__wakeup()</code>, and later <code>__destruct()</code>. If an attacker can supply the string and the application has classes whose magic methods do something dangerous, they can chain those behaviours together. This weakness is catalogued as <a href="https://cwe.mitre.org/data/definitions/502.html" target="_blank" rel="noopener noreferrer">CWE-502<span class="sr-only"> (opens in a new tab)</span></a>, &ldquo;Deserialization of Untrusted Data&rdquo;, and PHP applications call it PHP Object Injection.</p>
+  <p>Two points of accuracy keep this proportionate:</p>
+  <ul>
+    <li><strong>It is not automatic code execution.</strong> Exploitation needs a usable class in the running process. Plenty of <code>unserialize()</code> calls on your own data are never attacked.</li>
+    <li><strong>&ldquo;Untrusted&rdquo; includes more than form input.</strong> A database dump from another host, a backup of a site that was compromised, or a table that a vulnerable plugin let someone write into are all data you cannot vouch for. A migration tool that unserializes every row extends trust to every row of the file you give it.</li>
+  </ul>
+  <p>Restricting the allowed classes narrows what can be created, and some tools do this. It is a mitigation, not a guarantee, and the PHP manual still says not to feed untrusted data to the function. There is a second, practical cost: objects whose classes are not loaded at that moment, for example from a deactivated plugin, cannot be reconstructed faithfully, so a round trip can lose or mangle them.</p>
+  <p>The alternative that avoids both problems is to treat the serialized string as text with a grammar. Read the tokens, copy what you do not change, replace inside strings, and recompute each length as you write it back. No object is ever created.</p>
+</section>
+
+<section id="approaches">
+  <h2>Safe approaches compared</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of ways to replace URLs in WordPress serialized data">
+  <table>
+    <thead><tr><th>Approach</th><th>Serialized data</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>SQL <code>REPLACE()</code> or <code>sed</code> on a dump</td><td>Corrupts it</td><td>Fine for plain post text only. Never use it on options or meta.</td></tr>
+      <tr><td><code>wp search-replace</code></td><td>Handled</td><td>Documented to handle serialized data intelligently, and to skip tables without a primary key. It does so by deserializing values in PHP, replacing, then re-serializing. Use <code>--dry-run</code> first; <code>--precise</code> forces PHP for every column. See the <a href="https://developer.wordpress.org/cli/commands/search-replace/" target="_blank" rel="noopener noreferrer">wp search-replace reference<span class="sr-only"> (opens in a new tab)</span></a>.</td></tr>
+      <tr><td>A migration plugin that does the same in PHP</td><td>Depends</td><td>Check how it parses serialized values and what it does with objects.</td></tr>
+      <tr><td>Slice Backup restore</td><td>Handled without <code>unserialize()</code></td><td>Token-level rewrite that recounts lengths. Limits are listed below.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>For any option, run the replacement on a copy of the database, never on the live site first.</p>
+</section>
+
+<section id="examples">
+  <h2>Unsafe approach, why it fails, safer approach</h2>
+  <h3>1. SQL REPLACE on options</h3>
+  <p><strong>Unsafe:</strong> the <code>UPDATE ... REPLACE()</code> shown earlier. <strong>Why it fails:</strong> string lengths no longer match. <strong>Safer:</strong> a dry run first, then the real run, skipping the guid column:</p>
+<pre><code>wp search-replace &#x27;https://old.example&#x27; &#x27;https://new-site.example&#x27; --all-tables --skip-columns=guid --dry-run
+wp search-replace &#x27;https://old.example&#x27; &#x27;https://new-site.example&#x27; --all-tables --skip-columns=guid</code></pre>
+
+  <h3>2. Editing the SQL dump</h3>
+  <p><strong>Unsafe:</strong> <code>sed -i 's#old.example#new-site.example#g' dump.sql</code>. <strong>Why it fails:</strong> every serialized value containing the host is now wrong, and you only find out after import. <strong>Safer:</strong> import the dump unchanged into a staging database, then rewrite with a serialization-aware tool.</p>
+  <h3>3. Replacing only the plain form</h3>
+  <p><strong>Unsafe:</strong> replacing <code>https://old.example</code> and stopping. <strong>Why it fails:</strong> the JSON-escaped copies in builder data still point at the old site, so some images and links keep loading from it, until the old host is turned off. <strong>Safer:</strong> run the escaped form too, then search for the bare hostname:</p>
+<pre><code>wp search-replace &#x27;https:\/\/old.example&#x27; &#x27;https:\/\/new-site.example&#x27; --all-tables --skip-columns=guid
+wp search-replace &#x27;old.example&#x27; &#x27;new-site.example&#x27; --all-tables --skip-columns=guid --dry-run</code></pre>
+
+  <p>That last command should report nothing left to change, or only values you chose to leave alone.</p>
+</section>
+
+<section id="slice-backup">
+  <h2>How Slice Backup rewrites URLs</h2>
+  <p>During a restore, Slice Backup builds the new tables in staging, rewrites addresses there, and only then swaps them in. The replacement is done by a small parser written for the task, not by <code>unserialize()</code>:</p>
+  <ul>
+    <li><strong>Token by token.</strong> It reads serialized values (strings, arrays, objects, numbers, booleans, null), copies structure it does not change, and rewrites each string with a freshly counted byte length. Nesting is followed to a depth limit of 512.</li>
+    <li><strong>Nested values.</strong> If the content of a string is itself serialized, it is rewritten recursively, so both counters come out right.</li>
+    <li><strong>Several address forms.</strong> For each pair it also handles the other <code>http</code>/<code>https</code> scheme and the JSON-escaped form with <code>\/</code>. JSON values that are not serialized are handled as plain text, so their escaped slashes are covered too.</li>
+    <li><strong>Fail safe.</strong> A value that is not valid serialized data is left untouched and counted, rather than guessed at. The restore log reports how many were skipped and tells you to re-save that plugin&rsquo;s settings if something looks wrong.</li>
+    <li><strong>Large values.</strong> Very large rows are handled in pieces to stay inside memory limits.</li>
+  </ul>
+  <p>Run it from WP-CLI like this:</p>
+<pre><code>wp slice-backup import backup.zip \
+  --old-url=&quot;https://old.example&quot; \
+  --new-url=&quot;https://new-site.example&quot;</code></pre>
+
+  <p>The log ends with a line such as how many rows changed, in how many tables, and how many malformed values were left unchanged.</p>
+  <div class="callout callout-info"><strong>Known limits.</strong> Only text-type columns (varchar, text, json) are processed, and tables without a single-column primary key are skipped and reported. Custom-serialized objects (<code>C:</code> values) and enum cases are copied unchanged, so an address inside one is not rewritten. Protocol-relative and URL-encoded forms, and values a plugin has base64-encoded or encrypted, are not covered. Check for them afterwards with a search for the bare hostname. Slice Backup does not claim that this prevents every deserialization problem in your site; it only avoids creating one in the migration step itself.</div>
+</section>
+
+<section id="verify">
+  <h2>Verify the result</h2>
+  <ul>
+    <li><strong>Search for leftovers.</strong> A dry-run search for the old hostname should show nothing you did not decide to keep.</li>
+    <li><strong>Open the screens that fail first:</strong> Appearance &rarr; Widgets and the Customizer, each plugin settings page you rely on, and two or three page-builder pages.</li>
+    <li><strong>Check the address options</strong> with <code>wp option get siteurl</code> and <code>wp option get home</code>.</li>
+    <li><strong>Re-save permalinks</strong> and clear caches, including any CDN.</li>
+    <li><strong>Keep the backup</strong> until the new site has run for a few days. The <a href="migrate-wordpress-site-to-new-host.html">full migration guide</a> covers testing and DNS, and a restore can be undone from its safety copy as described in the <a href="restore-wordpress-from-backup.html">restore guide</a>.</li>
+  </ul>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Why does wp search-replace report replacements but my widgets are still wrong?</summary><p class="faq-a">Usually the old address was stored in a form the search string did not match: the JSON-escaped form with <code>\/</code>, a URL-encoded form, a protocol-relative <code>//old.example</code> form, or an address built from a different host or path. Search for each form separately, with a dry run first.</p></details>
+  <details class="faq"><summary>Should I replace the guid column?</summary><p class="faq-a">No. WordPress treats a post&rsquo;s guid as a permanent identifier, and feed readers may rely on it. Skip it with <code>--skip-columns=guid</code> unless you have a specific reason.</p></details>
+  <details class="faq"><summary>Is unserialize() always unsafe?</summary><p class="faq-a">It is safe for data your own code produced and whose integrity nothing else can influence. The PHP manual warns against passing untrusted input to it even with <code>allowed_classes</code>. A database restored from a backup, another host or a possibly compromised site is not data you can vouch for.</p></details>
+  <details class="faq"><summary>Can corrupted serialized data be repaired?</summary><p class="faq-a">Often yes, if the only fault is wrong length counters: a parser can recount them. If characters are missing or the value was truncated, the original is gone and you restore the value from a backup or re-save the plugin&rsquo;s settings.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Changing domains soon?</h2>
+  <p>Slice Backup rewrites addresses during a restore with a parser that recounts serialized string lengths and never calls unserialize(), then reports what it changed.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/wordpress-backup-fails-large-sites.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T09:30:00+00:00">December 20, 2026</time><span>6 min read</span></p>
+        <h3><a class="stretched" href="../blog/wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span>10 min read</span></p>
+        <h3><a class="stretched" href="../blog/automate-wordpress-backups-wp-cli-cron.html">Automating WordPress backups with WP-CLI and server cron (no browser required)</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/encrypt-wordpress-backups-aes-256-gcm.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:40:00+00:00">December 20, 2026</time><span>8 min read</span></p>
+        <h3><a class="stretched" href="../blog/encrypt-wordpress-backups-aes-256-gcm.html">How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
+  </div>
+</article>
+</main>
+
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

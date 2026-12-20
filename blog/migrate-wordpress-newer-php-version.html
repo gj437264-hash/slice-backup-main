@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (second container) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
+  <!-- End Google Tag Manager (second container) -->
+  <!--
+    NEW POST CHECKLIST (see blog/README.md)
+    1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
+    2. Replace each placeholder written in capitals between double percent signs. Keep the <meta> tags marked REQUIRED: the blog index is built from them.
+    3. Commit and push. The deploy workflow rebuilds blog.html, blog-posts.json and sitemap.xml.
+  -->
+  <title>Migrate WordPress to PHP 8.2, 8.3 or 8.4 Without Crashing It</title>
+  <meta name="description" content="Moving WordPress to PHP 8.2, 8.3 or 8.4? A 12-step plan to find incompatible plugins, read the errors, test on staging and keep a rollback ready."><!-- REQUIRED: also used as the card excerpt on the blog index -->
+  <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-newer-php-version.html"><!-- REQUIRED: must match the file name -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Ganesh Jadhav">
+  <meta property="article:published_time" content="2026-12-20T10:30:00+00:00"><!-- REQUIRED: YYYY-MM-DD, or a full timestamp such as 2026-12-20T09:00:00+00:00 to order posts published the same day -->
+  <meta property="article:modified_time" content="2026-12-20T10:30:00+00:00">
+  <meta property="article:section" content="WordPress Migration"><!-- REQUIRED: category label shown on the card -->
+  <meta property="article:author" content="https://profiles.wordpress.org/gj437264/">
+  <meta name="slice:cover" content="assets/blog/migrate-wordpress-newer-php-version.svg"><!-- cover image path from the site root; omit to use assets/blog/default.svg -->
+  <meta property="og:site_name" content="Slice Backup">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Migrate WordPress to PHP 8.2, 8.3 or 8.4 Without Crashing It">
+  <meta property="og:description" content="Moving WordPress to PHP 8.2, 8.3 or 8.4? A 12-step plan to find incompatible plugins, read the errors, test on staging and keep a rollback ready.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-newer-php-version.html">
+  <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Migrate WordPress to PHP 8.2, 8.3 or 8.4 Without Crashing It">
+  <meta name="twitter:description" content="Moving WordPress to PHP 8.2, 8.3 or 8.4? A 12-step plan to find incompatible plugins, read the errors, test on staging and keep a rollback ready.">
+  <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-256.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <script>document.documentElement.className+=' js'</script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-newer-php-version.html#article",
+        "headline": "How to migrate a WordPress site to a newer PHP version without crashing it",
+        "description": "Moving WordPress to PHP 8.2, 8.3 or 8.4? A 12-step plan to find incompatible plugins, read the errors, test on staging and keep a rollback ready.",
+        "datePublished": "2026-12-20T10:30:00+00:00",
+        "dateModified": "2026-12-20T10:30:00+00:00",
+        "inLanguage": "en",
+        "articleSection": "WordPress Migration",
+        "image": "https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-newer-php-version.html"},
+        "isPartOf": {"@type": "Blog", "name": "Slice Backup Blog", "url": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+        "author": {"@type": "Person", "name": "Ganesh Jadhav", "url": "https://profiles.wordpress.org/gj437264/"},
+        "publisher": {"@type": "Organization", "name": "Slice Backup", "url": "https://gj437264-hash.github.io/slice-backup-main/", "logo": {"@type": "ImageObject", "url": "https://gj437264-hash.github.io/slice-backup-main/assets/icon-256.png"}}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Slice Backup", "item": "https://gj437264-hash.github.io/slice-backup-main/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gj437264-hash.github.io/slice-backup-main/blog.html"},
+          {"@type": "ListItem", "position": 3, "name": "How to migrate a WordPress site to a newer PHP version without crashing it", "item": "https://gj437264-hash.github.io/slice-backup-main/blog/migrate-wordpress-newer-php-version.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which PHP version should I move to?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Current WordPress releases support PHP 8.2 through 8.5, and the WordPress project recommends 8.3 or newer. Pick the newest version your host offers that your plugins and theme pass on staging, and check the PHP project’s supported-versions page, because older branches stop receiving security fixes on a published schedule."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I jump straight from PHP 7.4 to 8.3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, but treat it as one big change. Everything removed in PHP 8.0 and deprecated in 8.1 to 8.3 applies at once, so staging, the error log and a compatibility scan matter more, not less."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a clean compatibility scan mean the site is safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Static scans find removed functions, syntax changes and many deprecations, but not type errors that only occur with real data at runtime. Exercise the pages that matter on staging."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my site show a white screen instead of an error?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because errors are not displayed by default on production. Turn on WP_DEBUG_LOG, reproduce the problem and read wp-content/debug.log, or read the PHP-FPM or web server error log."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="../index.html">Slice Backup</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-gh" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Migrate to a newer PHP version</span></nav>
+      <p class="post-meta"><span class="pill">WordPress Migration</span></p>
+      <h1>How to migrate a WordPress site to a newer PHP version without crashing it</h1>
+      <p class="lead">Most &ldquo;fatal error after PHP upgrade&rdquo; stories have the same shape. The site worked for years on PHP 7.4 or 8.0, the host moved it to 8.2 or newer, and one old plugin that nobody had updated stopped the whole site from loading. WordPress core is rarely the culprit. This guide is a plan for finding those plugins before the switch, reading the errors when something does break, and having a way back.</p>
+      <div class="post-byline">
+        <div class="post-author">
+          <span class="avatar" aria-hidden="true">GJ</span>
+          <div><strong>Ganesh Jadhav</strong>
+            <p class="post-meta"><time datetime="2026-12-20T10:30:00+00:00">December 20, 2026</time><span><!--auto:read-->9 min read<!--/auto:read--></span></p>
+          </div>
+        </div>
+        <!--auto:share-->
+      <div class="share"><span>Share</span><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-newer-php-version.html&amp;text=How%20to%20migrate%20a%20WordPress%20site%20to%20a%20newer%20PHP%20version%20without%20crashing%20it" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-newer-php-version.html" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:?subject=How%20to%20migrate%20a%20WordPress%20site%20to%20a%20newer%20PHP%20version%20without%20crashing%20it&amp;body=https%3A%2F%2Fgj437264-hash.github.io%2Fslice-backup-main%2Fblog%2Fmigrate-wordpress-newer-php-version.html">Email</a></div>
+      <!--/auto:share-->
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover"><img class="post-cover-img" src="../assets/blog/migrate-wordpress-newer-php-version.svg" width="1200" height="630" fetchpriority="high" alt=""></figure>
+  </div>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside" aria-label="Table of contents"><!--auto:toc-->
+    <nav class="post-toc" aria-label="In this article"><strong>In this article</strong>
+  <ol>
+    <li><a href="#why-crash">Why a PHP upgrade breaks sites that look fine</a></li>
+    <li><a href="#workflow">A 12-step upgrade plan</a></li>
+    <li><a href="#fatal-errors">Reading fatal errors after the upgrade</a></li>
+    <li><a href="#slice-backup">When the PHP version changes during a migration</a></li>
+    <li><a href="#after">After the switch</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol></nav>
+    <!--/auto:toc--></aside>
+    <div class="post-main">
+      <div class="post-key">
+        <h2>At a glance</h2>
+        <ul>
+          <li>Core WordPress supports PHP 8.2 to 8.5 on current releases. Plugins and themes are where upgrades fail.</li>
+          <li>Work through a staged checklist: backup, staging, core, plugin and theme audit, error log, test, switch, verify, rollback plan.</li>
+          <li>Slice Backup&rsquo;s restore report flags a few known fatal patterns, and <code>--isolate</code> can deactivate plugins that cannot load. It is a safety net, not a replacement for testing.</li>
+        </ul>
+      </div>
+
+      <div class="docs-content post-body">
+<section id="why-crash">
+  <h2>Why a PHP upgrade breaks sites that look fine</h2>
+  <p>PHP&rsquo;s 8.x line removed old features, turned many warnings into exceptions and added deprecations that point at code that will fail later. WordPress core follows these changes quickly. Old plugins and themes may not. As of the WordPress project&rsquo;s May 2026 announcement, <a href="https://make.wordpress.org/core/2026/05/22/php-support-clarification-2026/" target="_blank" rel="noopener noreferrer">PHP support announcement<span class="sr-only"> (opens in a new tab)</span></a> documents full core support for PHP 8.2 on WordPress 6.6 and later, 8.3 on 6.4 and later, 8.4 on 6.8 and later, and 8.5 on 6.9 and 7.0, with 8.3 as the recommended minimum. The <a href="https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/" target="_blank" rel="noopener noreferrer">WordPress PHP compatibility table<span class="sr-only"> (opens in a new tab)</span></a> has the full grid. That is about core only.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="PHP changes that commonly affect WordPress sites">
+  <table>
+    <thead><tr><th>PHP version</th><th>Changes that commonly hit WordPress sites</th><th>Typical symptom</th></tr></thead>
+    <tbody>
+      <tr><td>8.0 (<a href="https://www.php.net/manual/en/migration80.incompatible.php" target="_blank" rel="noopener noreferrer">incompatible changes<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Removed <code>each()</code> and <code>create_function()</code>. Curly-brace string offsets such as <code>$str{0}</code> are no longer valid syntax. Stricter type checks make bad arguments throw <code>TypeError</code> or <code>ValueError</code>. Arithmetic on arrays or non-numeric strings throws.</td><td>Parse error or <code>Uncaught Error</code> in an old plugin; &ldquo;Unsupported operand types&rdquo;.</td></tr>
+      <tr><td>8.1 (<a href="https://www.php.net/manual/en/migration81.deprecated.php" target="_blank" rel="noopener noreferrer">8.1<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Passing <code>null</code> to non-nullable internal function parameters is deprecated. <code>strftime()</code> and the <code>FILTER_SANITIZE_STRING</code> filter are deprecated. Classes implementing built-in interfaces need matching return types.</td><td>Deprecation notices; &ldquo;Return type of ... should either be compatible&rdquo;.</td></tr>
+      <tr><td>8.2 (<a href="https://www.php.net/manual/en/migration82.deprecated.php" target="_blank" rel="noopener noreferrer">8.2<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Dynamic properties are deprecated. <code>${var}</code> string interpolation is deprecated. <code>utf8_encode()</code> and <code>utf8_decode()</code> are deprecated.</td><td>&ldquo;Creation of dynamic property&rdquo; notices, often in huge numbers.</td></tr>
+      <tr><td>8.3 (<a href="https://www.php.net/manual/en/migration83.deprecated.php" target="_blank" rel="noopener noreferrer">8.3<span class="sr-only"> (opens in a new tab)</span></a>)</td><td><code>get_class()</code> without arguments is deprecated. Failed <code>unserialize()</code> calls now raise a warning instead of a notice.</td><td>New warnings in the log.</td></tr>
+      <tr><td>8.4 (<a href="https://www.php.net/manual/en/migration84.deprecated.php" target="_blank" rel="noopener noreferrer">8.4<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Implicitly nullable parameter types are deprecated (<code>function f(Foo $x = null)</code>). The <code>E_STRICT</code> constant is deprecated. Some extensions, such as IMAP, moved out of core to PECL.</td><td>Deprecation notices on almost every old plugin; missing extension errors.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Deprecations are not fatal by themselves. They become a problem when error display is on, because output before headers breaks logins and AJAX responses, or when a custom error handler turns notices into exceptions. They are also an accurate preview of what the next PHP version will remove.</p>
+</section>
+
+<section id="workflow">
+  <h2>A 12-step upgrade plan</h2>
+  <ol>
+    <li><strong>Take a full backup, and prove it restores.</strong> Include the database, uploads, plugins and themes. A backup you have never restored is a hope. Keep a copy off the server.</li>
+    <li><strong>Build a staging copy</strong> on the same server stack you are moving to, with the target PHP version. Staging on the old PHP version proves nothing.</li>
+    <li><strong>Update WordPress core</strong> to a release that supports your target PHP version. Check the grid above first.</li>
+    <li><strong>Audit plugins.</strong> List what is installed, what is active and what has updates. For each active plugin, check the last update date, the &ldquo;Requires PHP&rdquo; and &ldquo;Tested up to&rdquo; details in the plugin directory, and recent support threads.
+<pre><code>wp plugin list --status=active --fields=name,version,update
+wp theme list --fields=name,status,version,update</code></pre>
+</li>
+    <li><strong>Audit the theme and child theme.</strong> Custom code in <code>functions.php</code> and template files is the most common place for old syntax. A commercial theme bundles its own copies of plugins.</li>
+    <li><strong>Run a PHP compatibility scan.</strong> <a href="https://github.com/PHPCompatibility/PHPCompatibilityWP" target="_blank" rel="noopener noreferrer">PHPCompatibilityWP<span class="sr-only"> (opens in a new tab)</span></a> is a PHP_CodeSniffer ruleset made for WordPress code:
+<pre><code>phpcs -p wp-content/plugins wp-content/themes \
+  --standard=PHPCompatibilityWP \
+  --runtime-set testVersion 8.3- \
+  --extensions=php --ignore=*/vendor/*</code></pre>
+
+    Read errors first and deprecations second. Static analysis does not see data-dependent failures.</li>
+    <li><strong>Review the error log</strong> on staging with debugging on, and click through the site while you watch it.
+<pre><code>// wp-config.php on staging only
+define( &#x27;WP_DEBUG&#x27;, true );
+define( &#x27;WP_DEBUG_LOG&#x27;, true );
+define( &#x27;WP_DEBUG_DISPLAY&#x27;, false );</code></pre>
+</li>
+    <li><strong>Deal with abandoned plugins.</strong> If a plugin has not been updated for years and fails, replace it. Disabling it is a decision about the feature it provides, so list what it did before you remove it.</li>
+    <li><strong>Test the critical paths</strong> on staging: login, checkout or payments, contact and booking forms, search, cron jobs, REST and AJAX endpoints, scheduled posts, email delivery, and the admin screens your team uses daily.</li>
+    <li><strong>Switch PHP</strong> in the host&rsquo;s control panel, at a quiet hour, after announcing the window. Confirm the PHP extensions you rely on are enabled on the new version, such as <code>mbstring</code>, <code>intl</code>, <code>zip</code>, <code>curl</code>, <code>gd</code> or <code>imagick</code>, and OPcache.</li>
+    <li><strong>Verify the live site.</strong> Check Tools &rarr; Site Health, the PHP error log, and the pages from step 9. Watch the logs for 24 hours.</li>
+    <li><strong>Keep a rollback plan.</strong> Know where to switch the PHP version back, how to restore the backup, and who decides. A PHP switch is usually reversible in minutes, but only until content changes in a way the old version cannot handle.</li>
+  </ol>
+</section>
+
+<section id="fatal-errors">
+  <h2>Reading fatal errors after the upgrade</h2>
+  <p>When the site breaks, the log names the file and line. The message usually points to one of a few causes:</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Common PHP upgrade errors and what they mean">
+  <table>
+    <thead><tr><th>Message</th><th>Likely cause</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>Call to undefined function create_function()</code> or <code>each()</code></td><td>Code written for PHP 7 or earlier.</td><td>Update the plugin or theme, or replace it.</td></tr>
+      <tr><td><code>Parse error: syntax error, unexpected '{'</code></td><td>Curly-brace string offset or another removed syntax.</td><td>Same: needs a newer release of that code.</td></tr>
+      <tr><td><code>Uncaught TypeError</code>, <code>Unsupported operand types</code>, <code>must be of type array, null given</code></td><td>Stricter types meeting a value that used to be silently coerced.</td><td>Often data-dependent. Update the plugin, then report it with the stack trace.</td></tr>
+      <tr><td><code>Class "X" not found</code>, <code>Call to undefined function mb_...</code></td><td>A PHP extension that the old version had is not enabled on the new one.</td><td>Compare <code>php -m</code> on both servers.</td></tr>
+      <tr><td><code>Deprecated: Creation of dynamic property</code> / <code>Implicitly marking parameter ... as nullable</code></td><td>Deprecations on 8.2 and 8.4. Not fatal.</td><td>Log them, plan updates, and keep them out of visible output.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>To identify the plugin when the admin is unreachable, WordPress&rsquo;s <a href="https://make.wordpress.org/core/2019/04/16/fatal-error-recovery-mode-in-5-2/" target="_blank" rel="noopener noreferrer">fatal error recovery mode<span class="sr-only"> (opens in a new tab)</span></a> emails the site administrator a link when it pauses a plugin or theme. Over SSH, WP-CLI can skip loading them while you work:</p>
+<pre><code>wp plugin deactivate suspect-plugin --skip-plugins --skip-themes
+# or, with no WP-CLI: rename wp-content/plugins/suspect-plugin so WordPress skips it</code></pre>
+
+</section>
+
+<section id="slice-backup">
+  <h2>When the PHP version changes during a migration</h2>
+  <p>A PHP upgrade often happens together with a host move. If you migrate with Slice Backup, the restore checks the destination before it makes the site live. The facts below come from the plugin&rsquo;s code.</p>
+  <h3>The pre-restore compatibility report</h3>
+  <p>The backup records the source site&rsquo;s PHP version in its manifest. At restore time, Slice Backup audits the plugins and themes in the bundle against the PHP version of the server it is restoring to, and lists the results in the restore report. For each plugin and theme it checks:</p>
+  <ul>
+    <li>the <strong>Requires PHP</strong> header against the destination version. A plugin that needs a newer PHP than the destination is flagged as a conflict;</li>
+    <li>on PHP 8 or newer, its PHP files for the curly-brace string offset syntax that PHP 8 refuses to compile, which is flagged as a conflict because it would crash the site;</li>
+    <li>calls to <code>each()</code> and <code>create_function()</code>, flagged as a warning because only the code path that calls them fails;</li>
+    <li>the <strong>Requires at least</strong> WordPress version, as a warning.</li>
+  </ul>
+  <p>It also notes when the move is a major shift from PHP 7 to PHP 8, and must-use plugins that would stop the site loading are not copied into place, with a warning in the report.</p>
+  <div class="callout callout-warn"><strong>This is not a full compatibility scanner.</strong> It does not look for dynamic properties, nullable-parameter deprecations, type errors or most of the table above. The scan has limits (a cap on files per package, a size cap per file and a time budget, with a flag when it times out). A clean report means &ldquo;no known fatal syntax found&rdquo;, not &ldquo;compatible&rdquo;. Use it alongside the steps above.</div>
+  <p>The check only audits what you restore. If you restore only the database and uploads, plugins and themes are not inspected, so include them:</p>
+<pre><code>wp slice-backup import backup.zip --restore=db,uploads,plugins,themes</code></pre>
+
+  <h3>Optional isolation with <code>--isolate</code></h3>
+  <p>By default nothing is changed: incompatible items are only listed, and WordPress&rsquo;s own recovery mode may pause a plugin that fatals. If you ask for it, Slice Backup acts on the conflicts:</p>
+<pre><code>wp slice-backup import backup.zip \
+  --restore=db,uploads,plugins,themes \
+  --isolate</code></pre>
+
+  <ul>
+    <li>Restored plugins with a conflict are deactivated with WordPress&rsquo;s <code>deactivate_plugins()</code>. Their files and settings are kept.</li>
+    <li>If the active theme has a conflict, the site switches to a theme that is already installed. Nothing is downloaded. If no other theme is installed, nothing is switched and the report says so.</li>
+    <li>Warnings, such as a plugin that only calls <code>each()</code> in one feature, are left active.</li>
+    <li>Every action is written to the restore report, with a recommendation.</li>
+  </ul>
+  <p>The restore runs as staged steps (<code>extract</code>, <code>inspect</code>, <code>import</code>, <code>replace</code>, <code>files</code>, <code>swap</code>, <code>shield</code>, <code>finalize</code>). The deactivation happens right after the swap and before the job finishes, so the first normal page load after the restore does not try to run the incompatible plugin.</p>
+  <p>Treat this as a recovery tool. A deactivated plugin is a missing feature, which for a checkout or membership plugin can matter more than a white screen. It does not replace testing on staging.</p>
+  <h3>Rollback</h3>
+  <p>A restore keeps the database tables, plugins and themes it replaced as a safety copy. If the result is wrong, <code>wp slice-backup rollback undo</code> puts them back, as described in the <a href="restore-wordpress-from-backup.html">restore guide</a>. The safety copy is deleted automatically after seven days, so decide inside that window.</p>
+</section>
+
+<section id="after">
+  <h2>After the switch</h2>
+  <ul>
+    <li>Keep debug logging on, with display off, for a few days, and read the log each morning.</li>
+    <li>Re-run the critical-path tests from step 9 on the live site, including a real checkout or form submission.</li>
+    <li>Make sure scheduled tasks still run. A plugin that died quietly on the new version often stops its cron job first.</li>
+    <li>Fix deprecations while they are cheap. The next PHP release will turn some into errors.</li>
+    <li>If you also changed domain during the move, replace addresses in a serialization-safe way, as described in our <a href="wordpress-serialized-data-search-replace.html">serialized data guide</a>. Check the PHP project&rsquo;s <a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">PHP supported versions page<span class="sr-only"> (opens in a new tab)</span></a> when planning the next upgrade.</li>
+  </ul>
+</section>
+
+<section id="faq" class="post-faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Which PHP version should I move to?</summary><p class="faq-a">Current WordPress releases support PHP 8.2 through 8.5, and the WordPress project recommends 8.3 or newer. Pick the newest version your host offers that your plugins and theme pass on staging, and check the PHP project&rsquo;s supported-versions page, because older branches stop receiving security fixes on a published schedule.</p></details>
+  <details class="faq"><summary>Can I jump straight from PHP 7.4 to 8.3?</summary><p class="faq-a">Yes, but treat it as one big change. Everything removed in PHP 8.0 and deprecated in 8.1 to 8.3 applies at once, so staging, the error log and a compatibility scan matter more, not less.</p></details>
+  <details class="faq"><summary>Does a clean compatibility scan mean the site is safe?</summary><p class="faq-a">No. Static scans find removed functions, syntax changes and many deprecations, but not type errors that only occur with real data at runtime. Exercise the pages that matter on staging.</p></details>
+  <details class="faq"><summary>Why does my site show a white screen instead of an error?</summary><p class="faq-a">Because errors are not displayed by default on production. Turn on <code>WP_DEBUG_LOG</code>, reproduce the problem and read <code>wp-content/debug.log</code>, or read the PHP-FPM or web server error log.</p></details>
+</section>
+
+<aside class="post-cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Moving to a newer PHP host?</h2>
+  <p>Slice Backup reports plugins and themes that cannot run on the destination&rsquo;s PHP version before the site goes live, and keeps a safety copy so a restore can be undone.</p>
+  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">GJ</span>
+        <div><strong>Written by Ganesh Jadhav</strong>
+          <p>Author of the Slice Backup plugin. <a href="https://profiles.wordpress.org/gj437264/" target="_blank" rel="noopener noreferrer">WordPress.org profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+
+      <!--auto:related-->
+  <aside class="post-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul class="post-grid">
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-multisite-subsite-to-standalone.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T10:10:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-multisite-subsite-to-standalone.html">How to migrate a WordPress Multisite subsite to a standalone site</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-site-to-new-host.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>7 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></h3>
+      </div>
+    </article></li>
+    <li><article class="post-card">
+      <img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <div class="post-card-body">
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span>10 min read</span></p>
+        <h3><a class="stretched" href="../blog/automate-wordpress-backups-wp-cli-cron.html">Automating WordPress backups with WP-CLI and server cron (no browser required)</a></h3>
+      </div>
+    </article></li>
+    </ul>
+    <p><a href="../blog.html">All Slice Backup blog posts</a></p>
+  </aside>
+  <!--/auto:related-->
+    </div>
+  </div>
+</article>
+</main>
+
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <p>Slice Backup is open source, released under GPL v2 or later.</p>
+    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</body>
+</html>

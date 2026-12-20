@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b21a8"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
+<pattern id="d" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#fff" opacity=".2"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<rect width="1200" height="630" fill="url(#d)"/>
+<circle cx="1060" cy="70" r="270" fill="#fff" opacity=".08"/>
+<circle cx="120" cy="590" r="230" fill="#fff" opacity=".07"/>
+<rect x="150" y="440" width="115" height="70" rx="14" fill="#fff" opacity=".9"/><rect x="150" y="440" width="115" height="16" rx="8" fill="#a21caf"/><rect x="285" y="440" width="115" height="70" rx="14" fill="#fff" opacity=".9"/><rect x="285" y="440" width="115" height="16" rx="8" fill="#a21caf"/><rect x="420" y="440" width="115" height="70" rx="14" fill="#fff" opacity=".9"/><rect x="420" y="440" width="115" height="16" rx="8" fill="#a21caf"/><rect x="555" y="440" width="115" height="70" rx="14" fill="#fff" opacity=".9"/><rect x="555" y="440" width="115" height="16" rx="8" fill="#a21caf"/><rect x="690" y="440" width="115" height="70" rx="14" fill="#fff" opacity=".9"/><rect x="690" y="440" width="115" height="16" rx="8" fill="#a21caf"/><rect x="825" y="440" width="115" height="70" rx="14" fill="#fff" opacity=".9"/><rect x="825" y="440" width="115" height="16" rx="8" fill="#a21caf"/><rect x="960" y="440" width="115" height="70" rx="14" fill="#fff" opacity=".9"/><rect x="960" y="440" width="115" height="16" rx="8" fill="#a21caf"/><rect x="520" y="170" width="160" height="130" rx="22" fill="#fff"/><path d="M550 170 v-40 a50 50 0 0 1 100 0 v40" fill="none" stroke="#fff" stroke-width="22"/><circle cx="600" cy="225" r="20" fill="#a21caf"/><rect x="592" y="235" width="16" height="36" rx="6" fill="#a21caf"/><path d="M600 310 V400 M600 400 l-20 -20 M600 400 l20 -20" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="1 14"/>
+</svg>

@@ -201,7 +201,7 @@
   <ol>
     <li><strong>Create a dedicated access key</strong> for backups, not your main account credentials.</li>
     <li><strong>Give it the least access it needs.</strong> For object storage that usually means one bucket (and, if you like, one folder prefix) with permission to write, list and delete only there.</li>
-    <li><strong>Encrypt the backup itself</strong> before it leaves the server, so the storage provider only ever holds ciphertext. Keep the passphrase separately.</li>
+    <li><strong>Encrypt the backup itself</strong> before it leaves the server, so the storage provider only ever holds ciphertext. Keep the passphrase separately, and read why <a href="encrypt-wordpress-backups-aes-256-gcm.html">provider encryption alone is not the same thing</a>.</li>
     <li><strong>Turn on multi-factor authentication</strong> for the storage account.</li>
     <li><strong>Know where the secrets live.</strong> Credentials stored in a WordPress database should be encrypted there.</li>
   </ol>
@@ -264,24 +264,24 @@
     <h2 id="related-title">Keep reading</h2>
     <ul class="post-grid">
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/wordpress-backup-best-practices.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/automate-wordpress-backups-wp-cli-cron.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T09:50:00+00:00">December 20, 2026</time><span>7 min read</span></p>
-        <h3><a class="stretched" href="../blog/wordpress-backup-best-practices.html">WordPress backup best practices: a practical checklist</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:50:00+00:00">December 20, 2026</time><span>10 min read</span></p>
+        <h3><a class="stretched" href="../blog/automate-wordpress-backups-wp-cli-cron.html">Automating WordPress backups with WP-CLI and server cron (no browser required)</a></h3>
       </div>
     </article></li>
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-site-to-new-host.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/encrypt-wordpress-backups-aes-256-gcm.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T09:40:00+00:00">December 20, 2026</time><span>6 min read</span></p>
-        <h3><a class="stretched" href="../blog/migrate-wordpress-site-to-new-host.html">How to migrate a WordPress site to a new host, step by step</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Backup</span><time datetime="2026-12-20T10:40:00+00:00">December 20, 2026</time><span>8 min read</span></p>
+        <h3><a class="stretched" href="../blog/encrypt-wordpress-backups-aes-256-gcm.html">How to encrypt WordPress backups with AES-256-GCM (and actually keep them recoverable)</a></h3>
       </div>
     </article></li>
     <li><article class="post-card">
-      <img class="post-cover-img" src="../assets/blog/wordpress-backup-fails-large-sites.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+      <img class="post-cover-img" src="../assets/blog/migrate-wordpress-newer-php-version.svg" width="1200" height="630" loading="lazy" decoding="async" alt="">
       <div class="post-card-body">
-        <p class="post-meta"><span class="pill">Troubleshooting</span><time datetime="2026-12-20T09:30:00+00:00">December 20, 2026</time><span>6 min read</span></p>
-        <h3><a class="stretched" href="../blog/wordpress-backup-fails-large-sites.html">Why WordPress backups fail on large sites, and how to fix it</a></h3>
+        <p class="post-meta"><span class="pill">WordPress Migration</span><time datetime="2026-12-20T10:30:00+00:00">December 20, 2026</time><span>9 min read</span></p>
+        <h3><a class="stretched" href="../blog/migrate-wordpress-newer-php-version.html">How to migrate a WordPress site to a newer PHP version without crashing it</a></h3>
       </div>
     </article></li>
     </ul>
