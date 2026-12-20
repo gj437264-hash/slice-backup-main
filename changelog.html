@@ -10,13 +10,13 @@
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
   <!-- End Google Tag Manager (second container) -->
   <title>Slice Backup Changelog – Version History</title>
-  <meta name="description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 1.1.4.">
+  <meta name="description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.2.0.">
   <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/changelog.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:site_name" content="Slice Backup">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Slice Backup Changelog – Version History">
-  <meta property="og:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 1.1.4.">
+  <meta property="og:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.2.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/changelog.html">
   <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Slice Backup Changelog – Version History">
-  <meta name="twitter:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 1.1.4.">
+  <meta name="twitter:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.2.0.">
   <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
   <meta name="theme-color" content="#2f5bea">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -94,7 +94,57 @@
 <div class="wrap section" style="max-width:820px;">
 
   <div class="changelog-entry">
-    <h3>1.1.4 <span class="ver-date">Current release &middot; on WordPress.org</span></h3>
+    <h3>2.2.0 <span class="ver-date">Current release &middot; on WordPress.org</span></h3>
+    <p>Restores on hosts that manage WordPress for you.</p>
+    <ul>
+      <li>Before a restore starts, Slice Backup checks which folders it is allowed to write (media library, plugins, themes, must-use plugins, translations, the WordPress folder and WordPress core). A part whose folder the host locks is left out up front, with the reason, instead of failing file by file halfway through. If nothing is left to restore, the restore does not start and says why. The check only reads and can only take parts out of a restore.</li>
+      <li>The Restore screen greys out a locked part with the reason. The server applies the same check, so a request from WP-CLI, REST or another site has the part left out and noted in the report.</li>
+      <li>The restore report names each server config file or must-use plugin file that could not be written and what to do about it. A part left out is listed under "Not restored" with steps to upload it by hand.</li>
+      <li>A damaged backup can no longer break the site. If a backup failed verification, no longer matches its checksum, or its database cannot be imported completely, the restore stops before anything on the live site is changed and says why. To restore it anyway, tick "Restore even if the backup looks damaged" under Advanced options (<code>--allow-damaged</code> in WP-CLI); a restore started by another site never does.</li>
+      <li>S3-compatible storage (Amazon S3, R2, B2, Wasabi, MinIO and others): fixed a bug that stopped uploads and downloads on current WordPress versions. A download from S3-compatible storage or Dropbox also stops, with a clear message, if the storage returns something other than the part that was asked for.</li>
+      <li>Rotation of old scheduled backups in cloud storage only touches bundles this site created, and a date written into a file name can no longer outrank the storage's own modified time.</li>
+      <li>Background progress requests no longer send the job's secret token; they carry a short-lived signature. The job's state file is readable by the server's user only.</li>
+      <li>Restore log lines can no longer be split by a name that came from a bundle, and a folder the host does not let the site list no longer causes a PHP warning.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>2.1.0</h3>
+    <p>Follow-up security release.</p>
+    <ul>
+      <li>Site-to-site transfer: the receiving site signs every answer (HMAC-SHA256) and the sending site checks it before using a chunk, size, file name or job state. Over plain http (allowed only with the <code>slice_backup_peer_allow_insecure</code> filter) both sites need 2.1.</li>
+      <li>Backups and restores no longer move Slice Backup's own options. Your settings, sealed cloud secrets, transfer key, redirect rules and job state stay out of a bundle, and a restore keeps this site's own copy, so a bundle from another site cannot change your cloud destination, schedule, webhook or transfer key.</li>
+      <li>Database backup: tables without a primary key, or with a composite one, are read in a fixed order, so rows can no longer be read twice or skipped across requests.</li>
+      <li>"Undo this restore" checks the safety-copy record before using it.</li>
+      <li>SFTP: no password or key is sent to a server until its host key has been confirmed. Click "Test connection", check the fingerprint and save. An existing destination that never saved a fingerprint must be tested once and saved again.</li>
+      <li>"Import from a link" follows a Google Drive confirmation form only when it goes to a Google host over https.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>2.0.0</h3>
+    <p>Security release. Includes everything in 1.2.0 and fixes the findings of a full security audit.</p>
+    <ul>
+      <li>Restore, database: every statement of a bundle's database file is checked as a whole before it runs. A statement that touches more than its own staging table, or changes anything beyond the dump's own session settings, is skipped and reported.</li>
+      <li>Restore, files: restoring media or translations no longer copies PHP files, <code>.user.ini</code> or <code>php.ini</code> from a bundle. A <code>.htaccess</code> or <code>web.config</code> is copied only when it protects a folder. Each file left out is listed in the restore report.</li>
+      <li>Disk and size limits: a bundle is refused before anything is written when its declared sizes do not fit the free disk space or it holds more than 2 million entries. Optional hard limits through the <code>slice_backup_max_unpacked_bytes</code> and <code>slice_backup_max_bundle_bytes</code> filters.</li>
+      <li>Site-to-site transfer: a transfer key defaults to 1 hour and stops working once the other site has started the restore. Keys for sites without https are refused, and so are addresses that point at this server, a private network or an unusual port.</li>
+      <li>REST API: <code>/settings</code> no longer returns encrypted secret values.</li>
+      <li>Cloud storage: a saved password, key or secret is no longer sent to a different SFTP server, endpoint or provider; enter it again if you change the destination.</li>
+      <li>A backup no longer follows a symbolic link to a single file, and an encrypted bundle that asks for an absurd key-derivation count is refused.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>1.2.0</h3>
+    <ul>
+      <li>New Basic and Advanced views on the Back up and Restore tabs. Basic offers three backup types and a simple restore; encryption, cloud storage, site-to-site transfer and choosing exact parts are under "Advanced options". Both views run the same engine with the same settings.</li>
+      <li>Every backup is verified after it is created, and a health summary shows the last backup, the last verified backup, the next scheduled run and whether the host's storage is safe. Retention can keep the newest verified backups.</li>
+      <li>Optional recovery points before plugin, theme and core updates (Settings &rarr; Before updates, off by default), including bulk and automatic updates.</li>
+      <li>Each backup carries a list of the site's public addresses. After a restore, an "Address check" reports which addresses are unchanged, moved or missing, with CSV downloads.</li>
+      <li>Optional redirects after moving a site (off until you turn them on): old-domain and old-folder rules and a moved-address map, always to this site's own address, with alias-domain guidance, a tester and copy-and-paste rules for the old server.</li>
+      <li>Interface: clearer wording, a Getting started panel, better keyboard and screen-reader support, and a contextual Help tab.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>1.1.4</h3>
     <ul>
       <li>A WordPress core restore writes only the <code>wp-admin</code> and <code>wp-includes</code> folders and WordPress's own PHP files in the site root. A <code>wp-config.php</code> in a bundle is never written.</li>
       <li>A restore requested by another site never restores WordPress core or server config files.</li>

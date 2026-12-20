@@ -4,131 +4,109 @@ Tags: backup, migration, restore, cloud backup, encryption
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Back up, move and restore WordPress sites in resumable steps, encrypted, scheduled, to your own cloud storage or another server.
+Back up, restore and migrate WordPress in small resumable steps: encrypted, scheduled, and sent to your own cloud storage or server.
 
 == Description ==
 
-**Slice Backup** packs your WordPress site into a single backup bundle that you can keep locally, send to your own cloud storage, or restore on another server.
+**Slice Backup** packs your WordPress site into a single backup file (a "bundle") that you can keep on the server, download, send to your own cloud storage, or restore on another server.
 
-All features are built in and available for free. There are:
+Every feature is included for free. There are no paid add-ons, license keys or Slice Backup account, and you use your own storage.
 
-* No paid add-ons
-* No license keys
-* No proprietary storage
-* No storage resale
-* No dependency on a Slice Backup cloud account
+= Features =
 
-You bring your own storage account.
+* **Resumable backups and restores** – work runs in short steps and continues from the last saved position.
+* **Choose what to back up** – full site, full site + WordPress core, database only, media only, or a custom selection, with a size estimate before you start.
+* **AES-256 encryption** – protect a bundle with your own passphrase.
+* **Your own cloud storage** – S3-compatible storage, SFTP or Dropbox.
+* **Site-to-site transfer** – move a site directly between two servers.
+* **Scheduled backups** – with automatic rotation, email and webhook notifications.
+* **Undo a restore** – the replaced database, plugins and themes are kept as a safety copy for 7 days.
+* **Safe address changes** – links are rewritten without breaking serialized data.
+* **System check** – see whether your server is ready before you need a backup.
+* **Multisite, WP-CLI and REST API** support.
 
-= Resumable backups & restores =
+= Resumable backups and restores =
 
-Backups and restores run as background jobs made up of short processing steps, with 20 seconds per step by default. Each step saves its current position, allowing the next step to continue from where the previous one stopped.
+Backups and restores run as background jobs, with 20 seconds per step by default. They are driven by the open admin page, WordPress loopback requests and WP-Cron, so host and proxy time limits are less likely to interrupt them, and closing the browser does not cancel a running job.
 
-Jobs can be driven by:
+= Restore and undo =
 
-* The open WordPress admin page
-* WordPress loopback requests
-* WP-Cron
+Restore from an uploaded file of any size (sent in resumable pieces), a saved backup, cloud storage, a public Google Drive, OneDrive/SharePoint or Dropbox share link, or another site.
 
-This means host and proxy execution limits are less likely to interrupt large operations, closing the browser does not cancel a running job, interrupted steps resume instead of restarting from the beginning, and large WordPress sites can be processed without one long-running PHP request.
+The new database tables and the plugin and theme folders are prepared next to the live ones, then switched over in one step. You can undo that part for 7 days. Uploads, WordPress core, translations and loose root files are copied in place and cannot be undone, so back up the site first if you may need them. On a host that manages WordPress for you, Slice Backup checks first which folders it may write and leaves out the parts it cannot, telling you which, rather than failing halfway.
 
-= AES-256 encryption =
+Before restoring, Slice Backup checks whether the plugins and themes can run on this server's PHP version, and lists the result in a downloadable report. Nothing is deactivated or switched unless you tick that option on the restore screen (or pass `--isolate` in WP-CLI).
 
-* Bundles can be encrypted using AES-256-GCM.
-* The encryption key is derived from your passphrase using PBKDF2-SHA256 with 310,000 iterations.
-* Every 1 MB chunk is authenticated, allowing modifications, reordering, or truncation of the backup to be detected before restoration.
-* Bundle metadata, including source-site and content information, is encrypted as well, and can only be viewed after entering the correct passphrase.
-* Saved passphrases and cloud secret keys are encrypted using your site's WordPress security keys and are never stored in plain text.
-* The encryption passphrase can alternatively be defined using `SLICE_BACKUP_ENCRYPTION_PASSPHRASE` in `wp-config.php`.
+= Migration =
 
-Important: if an encrypted backup's passphrase is lost, the backup cannot be decrypted.
+Links to the old address are replaced across the database, including JSON-escaped, `http://` and `https://` forms, while serialized data stays valid. `unserialize()` is never called. Different database table prefixes are converted automatically.
+
+On Multisite, you can restore the entire network, or turn one site into a standalone WordPress installation.
+
+= Encryption =
+
+* Bundles are encrypted with AES-256-GCM, using a key derived from your passphrase with PBKDF2-SHA256 (310,000 iterations).
+* Every 1 MB chunk is authenticated, so changes, reordering or truncation are detected before a restore.
+* Details about the source site and contents are encrypted too.
+* Saved passphrases and storage keys are encrypted with your site's security keys, never stored in plain text.
+* The passphrase can also be set with `SLICE_BACKUP_ENCRYPTION_PASSPHRASE` in `wp-config.php`.
+
+Important: if the passphrase of an encrypted backup is lost, the backup cannot be opened.
 
 = Your own cloud storage =
 
-S3-compatible storage: Amazon S3, Cloudflare R2, Google Cloud Storage (HMAC keys), Wasabi, Backblaze B2, DigitalOcean Spaces, MinIO, and other S3-compatible servers.
+* **S3-compatible:** Amazon S3, Cloudflare R2, Google Cloud Storage (HMAC keys), Wasabi, Backblaze B2, DigitalOcean Spaces, MinIO and other S3-compatible servers.
+* **SFTP / SSH:** password or private key. Confirm the server's host key with "Test connection" and save: no login is tried before that, and the connection is refused if the key changes.
+* **Dropbox:** through a Dropbox app in your own account, limited to its App folder. No app secret is needed.
 
-Other storage options:
-
-* SFTP / SSH servers — password authentication, private-key authentication, OpenSSH keys, PEM keys, passphrase-protected keys.
-* Dropbox — your own Dropbox application, with files stored in the application's App folder.
-
-The settings screen links to each provider's documentation, sign-up, pricing and key-creation pages.
-
-"Test Connection" writes, lists and deletes a test file, and reports the provider's error. Large bundles are uploaded in resumable parts, and can be downloaded back to the server and restored.
-
-SFTP connections pin the server's host-key fingerprint during the first connection; if the fingerprint changes later, Slice Backup refuses the connection. Dropbox authentication uses OAuth 2 PKCE with the App Key of a Dropbox application created in your own account — no app secret is required, and only an encrypted refresh token is stored.
+"Test connection" writes, lists and deletes a test file and shows the provider's own error. Large bundles are uploaded in resumable parts.
 
 = Site-to-site transfer =
 
-Move a WordPress site directly from one server to another without first downloading the backup to your computer.
+* **Push:** on the receiving site, create a transfer key under Settings > Site-to-site transfer (valid for 1 hour by default, up to 7 days; it stops working once the other site has started the restore, and it is only accepted for sites on https). On the source site, tick "Send directly to another site" and paste the key.
+* **Pull:** on the destination site, open Restore > From another site and paste the source site's key.
 
-Push: on the receiving site, create a transfer key under Settings > Site-to-site Transfer, choose a validity period between 1 hour and 7 days; on the source site, enable "Send directly to another site", enter the transfer key, and optionally restore the backup automatically on the destination site.
-
-Pull: on the destination site, go to Restore > From another site, enter the source site's transfer key, and start the transfer.
-
-Every site-to-site request is authenticated using HMAC-SHA256 over the HTTP method, request route, request body, timestamp and a single-use nonce. Old, replayed, modified, or unsigned requests are rejected, and transfer keys can be revoked at any time. The one exception is following the progress of a backup or restore that the other site started: that request carries the job's random 40-character token, which only the site that started the job receives, because a restore replaces the database and with it the transfer key.
+Requests are signed with HMAC-SHA256 and a single-use nonce, so old, replayed, changed or unsigned requests are rejected. The one exception is following the progress of a job the other site started, which uses that job's random 40-character token. Keys can be revoked at any time.
 
 = Scheduled backups =
 
-Automate backups on a recurring schedule: every 12 hours, daily, weekly, or monthly, at a chosen time according to the site's configured timezone.
+Back up every 12 hours, daily, weekly or monthly, at a time in your site's time zone. Keep the newest backup of each of the last N days, weeks and months, on the server and in the cloud. Manual backups are never removed by this rule.
 
-Additional options include optional encryption, automatic cloud upload, optional removal of the server-side copy after upload, email notifications after every backup or only when a backup fails, optional JSON webhook notifications, and "Run scheduled backup now" for testing.
-
-Grandfather-Father-Son retention: keep the newest backup for each of the last N days, N weeks, and N months, applied to both local and cloud backups. Manual backups are never removed by the scheduled-retention rule.
-
-Webhooks can be used with services such as Slack, Discord, Zapier, or any other service capable of receiving JSON POST requests.
-
-= Migration & restore =
-
-Choose from full site, full site + WordPress core, database only, media only, or custom combinations of site components. A live size estimate is provided before starting the operation.
-
-Backup bundles of any size can be uploaded through the browser in smaller, chunked, resumable pieces designed to survive interrupted requests.
-
-During migration, Slice Backup performs URL replacement across text columns while preserving serialized data structures: it does not call `unserialize()`, handles JSON-escaped URLs, handles both `http://` and `https://` variants, and processes text columns across the database. Differences in WordPress database table prefixes are automatically converted during restoration.
-
-Slice Backup checks the destination site's PHP compatibility before restoring active plugins and themes. Incompatible plugins and themes are listed in the restore report with the PHP version they need, and nothing is changed by default; if one causes a fatal error, WordPress's own recovery mode pauses it. If you tick the option "Deactivate incompatible restored plugins and switch away from an incompatible restored theme" on the restore screen (or pass `--isolate` to WP-CLI), the restore deactivates those plugins (their files are kept) and replaces an incompatible active theme with another theme that is already installed. Nothing is downloaded.
-
-WordPress Multisite installations can be restored as an entire network, or as a single site converted into a standalone WordPress installation.
-
-= WP-CLI =
-
-`wp slice-backup export [--encrypt] [--upload] [--push=<key> --push-restore]`
-`wp slice-backup import <file>`
-`wp slice-backup pull <key>`
-`wp slice-backup list`
-`wp slice-backup delete`
-`wp slice-backup cloud-test`
-
-= REST API =
-
-Slice Backup provides a REST API under `/wp-json/slice-backup/v1/`, usable for automation with WordPress Application Passwords.
+Get an email after every scheduled backup or only when one fails, or send a JSON summary to a webhook.
 
 = Security =
 
-Only administrators can use Slice Backup (on Multisite, only Super Administrators). Every admin request checks the required capability and a nonce; background processing steps are authorized by a random per-job token, and site-to-site requests as described above.
+* Only administrators can use Slice Backup (on Multisite, only Super Admins). Admin requests check the capability and a nonce.
+* Bundles get long random names in a folder with a random name. Direct web access is blocked on Apache and IIS. On servers such as Nginx, the System tab tests access and shows the rule to add.
+* The bundle holds only a short summary of wp-config.php with non-secret settings. Security keys, salts and the database user name and password are never copied, and a restore never applies wp-config.php.
+* Archives are checked for path traversal (Zip Slip) before extraction.
 
-Backup bundles get long, random file names. The backup folder blocks direct web access on Apache and IIS, and the System tab tests whether bundles can be downloaded from the web and shows the rule to add on servers such as Nginx.
+= WP-CLI =
 
-Archives are checked for path traversal (Zip Slip) before extraction. The wp-config.php copy in a bundle is a short summary, not the file itself: it lists only a fixed set of non-secret settings (such as DB_NAME, DB_HOST, WP_DEBUG and the table prefix) whose value is a plain literal. Authentication keys and salts, the cookie hash and the database user name and password are never copied, however wp-config.php declares them. A restore never applies wp-config.php: a WordPress core restore writes only the `wp-admin` and `wp-includes` folders and WordPress's own PHP files in the site root, and WordPress core and server config files are never restored at another site's request. The site's keys and salts are only used through `wp_salt()`, to derive the local key that encrypts saved passphrases and cloud secrets; that key never leaves the site.
+* `wp slice-backup export` – create a backup (`--preset`, `--encrypt`, `--upload`, `--push=<key>`)
+* `wp slice-backup import <file>` – restore a backup
+* `wp slice-backup pull <key>` – fetch a backup from another site
+* `wp slice-backup fetch-link <url>` – import from a public share link
+* `wp slice-backup rollback [status|undo|discard]` – manage the last restore's safety copy
+* `wp slice-backup resume` – continue an interrupted job
+* `wp slice-backup list`, `delete <file>` and `cloud-test`
 
-Slice Backup never activates or deactivates plugins or themes by itself, does not change automatic updates, and writes no code of its own into the must-use plugins folder (a restore only puts the site's own must-use plugins there, when you restore that part). A restore prepares the new database tables and plugin and theme folders next to the live ones, then switches over in one step. Restored plugins or themes that cannot run on this server are listed in the restore report, and are deactivated or replaced only if you tick the opt-in option on the restore screen. If you deactivate Slice Backup while a restore runs, the restore stops and the plugin stays deactivated.
+= REST API =
 
-Apart from the site files a restore puts back, Slice Backup writes only to the database and to `slice-backup-temp/` inside `wp_upload_dir()`, under a folder with a random 32-character name that denies direct web access. Uploaded, downloaded and pulled bundles, and partial uploads, get unguessable names too. The one exception is a restore's two hidden folders inside `wp-content/plugins` and `wp-content/themes` (the staging folder and the safety copy), which must sit there so they can be swapped in with a single rename. Both have random names and deny-all rules. The staging folder is removed at the switch-over, and the safety copy when you delete it, after 7 days, or when the plugin is deleted.
-
-Webhook requests are sent with `wp_safe_remote_post()`, which refuses internal addresses.
+Available under `/wp-json/slice-backup/v1/`, for automation with WordPress Application Passwords.
 
 == Installation ==
 
-1. Download or clone the plugin, then upload the `slice-backup` folder to `/wp-content/plugins/`, or install the ZIP file through Plugins > Add New > Upload Plugin.
-2. Activate the plugin (on Multisite, network-activate the plugin).
-3. Open Tools > Slice Backup (on Multisite: Network Admin > Slice Backup).
-4. Optionally open Settings to connect cloud storage, configure an encryption passphrase, set up scheduled backups, and configure notifications.
+1. In your dashboard, go to Plugins > Add New, search for "Slice Backup", then install and activate it. On Multisite, network-activate it.
+2. Open Tools > Slice Backup (on Multisite: Network Admin > Slice Backup).
+3. Check the System tab for anything your server needs.
+4. Create your first backup on the Back up tab. Cloud storage, encryption and schedules are optional and found under Settings.
 
-To migrate a site: create a backup on the existing site, install WordPress on the destination server, install and activate Slice Backup on the destination, upload the backup bundle or select it from configured cloud storage, then restore the backup.
+To migrate a site: create a full site backup on the old site, install WordPress and Slice Backup on the new server, then upload the bundle on the Restore tab.
 
 == Frequently Asked Questions ==
 
@@ -143,6 +121,34 @@ An encrypted backup cannot be opened without its passphrase. Keep your encryptio
 = Do scheduled backups run if nobody visits the site? =
 
 Scheduled backups use WP-Cron, which is normally triggered by site activity. For low-traffic websites, configure a server cron job to call `wp-cron.php`, for example every 5 minutes. The System tab warns when a scheduled backup is late.
+
+= How do I know my site is protected? =
+
+The System tab starts with a protection summary: when the last backup succeeded and when one was last verified, when the next scheduled run is due, where the backups are stored, whether the newest backup is encrypted, the retention rules and any recent failures. It reads only what is stored on this site, so it never contacts your cloud storage when the page opens. It shows "at risk" when there is no recent verified backup, the schedule is late, or the latest attempt failed, and "needs attention" for things like having no cloud copy.
+
+= Does a backup list my site's web addresses? =
+
+Yes. Every backup that includes the database also carries a list of the site's public addresses (home page, published posts and pages of public post types, and archives of public categories and tags that have content). Drafts, private and password-protected posts and media files are not listed. The list lets a site you restore the backup onto check which old addresses still exist, and it stays inside the backup file, which is encrypted when you encrypt the backup. The list stops at 250,000 addresses on very large sites.
+
+= Can Slice Backup redirect visitors from an old address after I move a site? =
+
+Yes, in limited cases, under Restore > Redirects after moving a site. A rule names an old domain (and optionally an old folder); visitors to it get a permanent (301) redirect to the same page on this site. The destination is always this site's own address: a rule never stores or accepts a destination. Rules start switched off so you can check them first. An old domain is redirected only if it is also pointed at this server, and an old folder only where this site has no page. Pages whose address changed (from the Address check) can be redirected the same way, only where this site would otherwise show "not found". Redirects never apply to the admin area, login, cron, AJAX, REST or XML-RPC, or to anything except GET and HEAD requests, and you can switch the feature off for everything by adding `define( 'SLICE_BACKUP_DISABLE_REDIRECTS', true );` to wp-config.php. The most reliable setup is to add the old domain as an alias (parked) domain of this site in your hosting control panel and point its DNS records (A, AAAA or CNAME) to the same place as the new domain, with an HTTPS certificate for it; the card explains these steps. If you are discontinuing the old domain, none of that is needed. If the old domain has to stay on the old server, the card shows copy-and-paste redirect rules for Apache, Nginx and IIS to use there: this plugin never edits server files and cannot redirect traffic that does not reach this site. "Test these redirects" sends a few requests to this site only (the old domain is sent as a Host header) and reports where each goes; it cannot check DNS. A CSV with the old and new addresses can be downloaded for a spreadsheet.
+
+= What are the Basic and Advanced views? =
+
+The Back up and Restore tabs open in a simple Basic view: three backup types (everything, content and settings only, files only), upload or saved-backup restore, and a clear progress indicator. Encryption, cloud storage, sending to another site, choosing exactly which parts to include, restoring from cloud storage, a link or another site, and editing the site addresses are under "Advanced options" on each tab. Both views use the same backup and restore engine and send the same settings, so a backup made in Basic is as complete and restorable as one made in Advanced. Options saved under Settings (such as encrypting by default or copying to cloud storage) still apply in Basic, and Basic lists them before you start. Your choice of view is remembered in your browser only.
+
+= What is the "Address check" after a restore? =
+
+When a restored backup carries its list of web addresses, Slice Backup compares that list with the restored site and reports, on the Restore tab, which addresses are unchanged, which now have a different address (the same content, found by its ID), which may match something else (an item with the same type and slug but a different ID, shown for you to review) and which were not found. It also notes if the site's protocol, domain, www prefix or folder changed. The report can be downloaded as a CSV file. It only reports: it changes nothing and creates no redirects. Backups made before the list existed show no address check. `wp slice-backup url-check <file>` runs the same comparison for a stored backup.
+
+= Can Slice Backup save a backup before an update? =
+
+Yes, under Settings > Before updates (off by default). When WordPress is about to update a plugin, a theme or core, including automatic updates, Slice Backup first saves a small recovery point: the database plus only the plugin or theme folder that is about to be replaced (core updates save the database only). To roll one item back, restore that recovery point from the Restore tab and select the database and the plugin or theme. A recovery point is made inside the update request, so it is skipped for a folder over 100 MB, the database is left out above 150 MB (the files are still saved), and it takes at most about 25 seconds. It never stops an update, and it does not replace full or scheduled backups. The newest recovery points are kept (10 by default); other backups are never deleted by this.
+
+= What does "Verified" mean? =
+
+After a backup is created, Slice Backup reads it back and checks that the archive is complete: its structure, every file against its stored checksum, the end of the database file, the encrypted data (decrypted in memory only), and the size of the copy in cloud storage. A backup is marked **Verified**, **Verified (partial)** when something could not be checked (for example very large files, or a cloud copy that could not be confirmed), or **Verification failed**. A failed backup is kept, not deleted, and the newest verified backup is never removed by rotation. Verification shows that the file is intact; it does not test a restore on this server. You can turn it off under Settings > General.
 
 = Where are backups stored? =
 
@@ -160,6 +166,16 @@ Settings, scheduled tasks, and temporary files are removed. Backup bundles are r
 
 Only to destinations that you explicitly configure or use: your own cloud storage account, your SFTP server, your Dropbox account, a share link you paste in, another WordPress site for which you have created a transfer key, the email address you configure for notifications, or the webhook URL you configure. Slice Backup does not send your backup data to the plugin authors. See "External services" below for details on each one.
 
+== Screenshots ==
+
+1. Back up: choose what to include and follow the progress. The job runs in the background.
+2. Saved backups: download, restore or delete, with encrypted backups marked.
+3. Restore: choose a backup, check its details and set the new address.
+4. After a restore: a report of what was restored, and the option to undo it.
+5. Cloud storage: connect your own S3-compatible, SFTP or Dropbox account.
+6. Scheduled backups: frequency, rotation and notifications.
+7. System check: see whether the server is ready.
+
 == External services ==
 
 Each external service below is contacted only after you configure or explicitly use it, with your own account, credentials, or a link you paste in. Slice Backup does not phone home and sends nothing to its own authors. No external service is contacted on a normal page load, on activation, or by a backup that is kept on the server.
@@ -176,14 +192,14 @@ Each external service below is contacted only after you configure or explicitly 
 
 **Dropbox** (storage destination, and importing a shared link). Contacted only when you connect a Dropbox account as a destination, run a backup, restore or "Test Connection" against it, or paste a Dropbox share link to import. Hosts contacted: `www.dropbox.com` (the OAuth 2 PKCE authorisation page you open yourself), `api.dropboxapi.com` and `content.dropboxapi.com`. What is sent: the bundle's bytes, the file name and folder path inside the app folder, and an OAuth 2 access token for the Dropbox app you created in your own account. Storage operations are confined to that app's App folder. [Dropbox Terms](https://www.dropbox.com/terms), [Dropbox Privacy Policy](https://www.dropbox.com/privacy).
 
-**Google Drive and OneDrive/SharePoint** (importing a shared link). Used only by the "Import from a link" feature. Contacted only when you paste a public "share" link and start the import: Slice Backup sends an HTTP GET request (with a Range header, and no credentials) to the provider's file-content URL for that specific link, and receives the bundle's bytes. Hosts contacted: `drive.google.com`, `docs.google.com` and `drive.usercontent.google.com` for a Google Drive link; `1drv.ms`, `onedrive.live.com`, `api.onedrive.com` and your `*.sharepoint.com` host for a OneDrive or SharePoint link. Nothing else in your Google or Microsoft account is signed in to, browsed or accessed.
+**Google Drive and OneDrive/SharePoint** (importing a shared link). Used only by the "Import from a link" feature. Contacted only when you paste a public "share" link and start the import: Slice Backup sends an HTTP GET request (with a Range header, and no credentials) to the provider's file-content URL for that specific link, and receives the bundle's bytes. Hosts contacted: `drive.google.com`, `docs.google.com` and `drive.usercontent.google.com` for a Google Drive link; `1drv.ms`, `onedrive.live.com`, `api.onedrive.com` and your `*.sharepoint.com` host for a OneDrive or SharePoint link. Nothing else in your Google or Microsoft account is signed in to, browsed or accessed. "Import from a link" also accepts any other public web address that serves a bundle (and follows the redirects that address sends, up to five, always through WordPress's safe-request rules that refuse private and local addresses); those hosts are whichever server you paste a link for, for example `dl.dropboxusercontent.com` after a Dropbox link.
 
 * Google Drive — [Terms](https://policies.google.com/terms), [Privacy Policy](https://policies.google.com/privacy)
 * OneDrive / SharePoint — [Microsoft Services Agreement](https://www.microsoft.com/en-us/servicesagreement), [Microsoft Privacy Statement](https://www.microsoft.com/en-us/privacy/privacystatement)
 
 **SFTP.** Contacted only when you configure an SFTP destination and run a backup, restore or "Test Connection". Slice Backup connects to the host and port you enter and sends the user name and the password or private key you provide, then transfers the bundle's bytes. This is typically your own server or one operated by your own host; review its operator's terms and privacy policy.
 
-**Site-to-site transfer.** Contacted only when you create or enter a valid transfer key. Slice Backup then sends (or receives) the backup bundle directly between the two WordPress sites you control, over the REST API of the other site, with each request signed using HMAC-SHA256. The host contacted is the address of the other site, which you supply.
+**Site-to-site transfer.** Contacted only when you create or enter a valid transfer key. Slice Backup then sends (or receives) the backup bundle directly between the two WordPress sites you control, over the REST API of the other site, with each request, and each answer, signed using HMAC-SHA256. The host contacted is the address of the other site, which you supply; it must be a public https address (a private-network or http address is refused unless a developer allows it with the `slice_backup_peer_allow_insecure` filter).
 
 **Webhooks.** Contacted only when you configure a webhook URL. After each scheduled backup, Slice Backup sends a JSON summary to that URL via an HTTP POST: whether the backup succeeded or failed, your site's URL, the time, the bundle's file name and size, whether it was encrypted and uploaded to cloud storage, the job's identifier, and any error or warning text. No backup content, download link or other site data is sent. Since the URL is one you supply, review that destination's own terms and privacy policy.
 
@@ -206,6 +222,46 @@ Actions: `slice_backup_before_export`, `slice_backup_after_export`, `slice_backu
 
 == Changelog ==
 
+= 2.2.0 =
+Restores on hosts that manage WordPress for you.
+* Before a restore starts, Slice Backup checks which folders it is allowed to write: the media library, plugins, themes, must-use plugins, translations, the WordPress folder (server config files) and WordPress core. A part whose folder the host does not let the site change is left out of the restore up front, with the reason, instead of failing file by file halfway through. The rest of the restore carries on. If nothing is left to restore, it does not start and says why. The check only reads: it creates and changes nothing, and it can only take parts out of a restore, never add one.
+* The Restore screen shows the same result: a part the host locks is greyed out with the reason (for example "Your host does not let this site change wp-content/themes."). The server applies the check as well, so a request that still asks for the part (WP-CLI, REST, another site) has it left out and noted in the report.
+* The restore report names each server config file or must-use plugin file that could not be written, with what to do about it. A part that was left out is listed under "Not restored" with the steps to upload it by hand from the backup.
+* Restore log lines can no longer be split into several lines by a name that came from a bundle.
+* A folder the host does not let this site list no longer produces a PHP warning when a restore tidies up its helper folders.
+* A damaged backup can no longer break the site. If a backup failed its verification check, no longer matches its checksum, or its database cannot be imported completely (a table WordPress needs could not be built or filled, or the database file is cut off), the restore now stops before anything on the live site is changed and says why. Before, it carried on and swapped the half-imported database in, which could leave the site unable to start. To restore such a backup anyway, tick "Restore even if the backup looks damaged" under Advanced options (WP-CLI: `--allow-damaged`); a restore started by another site never does.
+* S3-compatible storage (Amazon S3, R2, B2, Wasabi, MinIO and others): fixed a bug that stopped uploads and downloads on current WordPress versions. The storage's ETag and file size were read wrongly, so an upload could not confirm a part and a download of a bundle saw a size of 0. A download from S3-compatible storage or Dropbox now also stops, with a clear message, if the storage returns something other than the part that was asked for.
+* Rotation of old scheduled backups in cloud storage only touches bundles this site created (a folder shared with another site is never cleaned by this site), and a date written into a file name can no longer outrank the storage's own modified time.
+* Background progress requests no longer send the job's secret token. They carry a short-lived signature made from it, so a wrong or spoofed address can never learn the token. The job's state file is now readable by the server's user only.
+
+= 2.1.0 =
+Follow-up security release.
+* Site-to-site transfer: the receiving site now signs every answer (HMAC-SHA256 over the body, the HTTP status, the route and the request's own nonce), and the sending site checks it before using a bundle chunk, a size, a file name or a job state. A wrong signature is always refused; a missing one is accepted only from an older Slice Backup over https. Over plain http (allowed only with the `slice_backup_peer_allow_insecure` filter) both sites need 2.1.
+* Backups and restores no longer move Slice Backup's own options: this site's settings (with the sealed cloud secrets), transfer key, redirect rules and job state are left out of a bundle, and a restore keeps this site's own copy instead of the bundle's (also for bundles made by earlier versions). A bundle from another site can no longer change your cloud destination, schedule, webhook or transfer key.
+* Database backup: a table without a primary key is now read in a fixed order (by every column), and a table with a composite primary key in key order, so rows can no longer be read twice or skipped when the table is dumped over several requests.
+* "Undo this restore": the safety-copy record is checked before an undo or a discard uses it; it may only name folders directly inside the plugins or themes folder (and their hidden "old" copy) and tables of this site or this plugin's own safety-copy tables.
+* SFTP: no password or key is sent to a server until its host key has been confirmed. Click "Test connection", check the fingerprint and save the settings. Backups and restores no longer trust a new server on their own (an existing destination that never saved a fingerprint must be tested once and saved again).
+* "Import from a link": the confirmation form of a Google Drive page is followed only when it goes to a Google host over https.
+
+= 2.0.0 =
+Security release. It includes everything in 1.2.0 (Basic and Advanced views, verification and a health summary, recovery points before updates, the address check and optional redirects) and fixes the findings of a full security audit.
+* Restore, database: every statement of a bundle's database file is now checked as a whole before it runs. A statement that lists more than one table (`DROP TABLE a, b`), joins a second table (`UPDATE a JOIN b`), selects from a table, or sets anything other than the dump's own session settings is skipped and reported, so a bundle can no longer drop or change a table outside its own staging copy. Only the first words of a skipped statement are logged.
+* Restore, files: restoring media or translations no longer copies PHP files, `.user.ini` or `php.ini` from a bundle's `uploads` or `languages` folder (WordPress's own `*.l10n.php` translation files and empty "Silence is golden" `index.php` files are kept). A `.htaccess` or `web.config` is copied when it only protects a folder, and left out when it hands files to a script handler or changes PHP settings. Each file left out is listed in the restore report. Plugins, themes and core are still restored only when you choose them.
+* Disk and size limits: a bundle is refused before anything is written when the sizes it declares do not fit in the free disk space (with a 64 MB margin) or when it holds more than 2 million entries, and the restore stops if an entry turns out larger than the archive says. Uploads, "Import from a link" and site-to-site pulls check the size they announce against the free space and stop at the announced size. Optional hard limits: the `slice_backup_max_unpacked_bytes` and `slice_backup_max_bundle_bytes` filters.
+* Site-to-site transfer: a transfer key now defaults to 1 hour and stops working as soon as the other site has started the restore (progress is followed with the job's own token). Keys for sites without https are refused, so are addresses that point at this server, a private network or an unusual port, and the other site is contacted with WordPress's "safe" HTTP rules. A transfer between two local or intranet sites needs `add_filter( 'slice_backup_peer_allow_insecure', '__return_true' );`. Creating a key on a site without https now shows a warning. A site can no longer send more data than the bundle holds.
+* REST API: `/settings` no longer returns the encrypted secret values; it returns the same data as the admin screen.
+* Cloud storage: a saved password, key or secret is no longer sent to a different SFTP server, endpoint or provider: if you change the destination, enter the secret again. The connection test follows the same rule.
+* A backup no longer follows a symbolic link to a single file (a link to `wp-config.php`, for example, could pull it into a bundle). An encrypted bundle whose header asks for an absurd key-derivation count is refused. On servers that ignore letter case, a bundle folder named like this plugin ("Slice-Backup") is no longer copied over the running plugin.
+* readme: documented the transfer-key rules, the limits and filters, and the outbound requests ("Import from a link" accepts any public address; an S3-compatible endpoint may be your own server).
+
+= 1.2.0 =
+* New Basic and Advanced views on the Back up and Restore tabs. Basic offers three backup types and a simple restore; encryption, cloud storage, site-to-site transfer, choosing exact parts and more are under "Advanced options". Both views run the same engine with the same settings.
+* Every backup is now verified after it is created, and a health summary at the top of the screen shows the last backup, the last verified backup, the next scheduled run and whether the host's storage is safe. Retention can keep the newest verified backups.
+* Optional recovery points before plugin, theme and core updates (Settings > Before updates, off by default), including bulk and automatic updates.
+* Each backup carries a list of the site's public addresses. After a restore, an "Address check" reports which addresses are unchanged, moved or missing, with CSV downloads.
+* Optional redirects after moving a site (off until you turn them on): old-domain and old-folder rules and a moved-address map, always to this site's own address; alias-domain guidance, a tester and copy-and-paste rules for the old server.
+* Interface: clearer wording, a Getting started panel, better keyboard and screen-reader support, and a contextual Help tab.
+
 = 1.1.4 =
 * A WordPress core restore now writes only the `wp-admin` and `wp-includes` folders and WordPress's own PHP files in the site root. A wp-config.php, or anything else, in a bundle's core folder is never written, and a wp-config.php among the server config files is recognised whatever its letter case.
 * A restore that another site requests never restores WordPress core or server config files, whatever the request asks for.
@@ -214,53 +270,21 @@ Actions: `slice_backup_before_export`, `slice_backup_after_export`, `slice_backu
 * Webhook notifications send only a summary (status, file name and size, errors and warnings), with no download link.
 * readme: corrected what is said about the must-use plugins folder, site-to-site authentication and the webhook data.
 
-= 1.1.3 =
-* Restores no longer deactivate plugins or switch themes on their own. Doing so is an option on the restore screen (and `--isolate` in WP-CLI) that is off by default; when it is off, incompatible plugins and themes are only listed in the restore report. When it is on, plugins are deactivated with `deactivate_plugins()` and only a theme that is already installed is switched to. Slice Backup no longer downloads a theme from WordPress.org.
-* A restore's safety copy (the replaced plugin and theme folders and database tables) is now deleted automatically after 7 days, and leftover staging folders and the safety copy are removed on uninstall.
-* The wp-config.php copy in a bundle is now an allow-list summary: only a fixed set of non-secret settings with plain literal values are copied. Keys, salts, the cookie hash and the database password can no longer reach a bundle, even when wp-config.php assigns them to variables first.
-* Removed the temporary must-use restore guard. Slice Backup no longer writes its own code into the must-use plugins folder, no longer disables automatic updates during a restore, and never re-activates itself: a deactivation during a restore is respected.
-* Backups, partial uploads, job files and the active-job pointer now live in a folder with a random name inside wp-content/uploads/slice-backup-temp/; partial uploads, cloud downloads and the restore staging folder get unguessable names. Existing bundles are moved into the new folder automatically.
-* Paths to must-use plugins and language files use WPMU_PLUGIN_DIR and WP_LANG_DIR directly.
-
-= 1.1.2 =
-* The folder a restore stages plugin and theme files in, inside wp-content/plugins and wp-content/themes, now carries the same deny-all rules as the safety copy, and is removed as soon as the files are switched in. Restored code waiting to be checked is no longer executable at a path that can be requested.
-* Removed a `var_export()` call used to write a file path into the restore guard; the path is escaped directly instead.
-
-= 1.1.1 =
-* The wp-config.php copy kept in a bundle now has its authentication keys, salts, cookie hash and database password left out however they are declared — `define()` or `const`, and with any kind of value, including `getenv()` and other expressions.
-* The redacted copy is written as a work file with a random name and a .txt extension, instead of a loose .php file.
-* The restore guard no longer keeps its settings in the must-use plugins folder; they live with the restore job's other working files under wp-content/uploads. Only the must-use plugin itself, which can work nowhere else, is still written there.
-* The restore guard stops choosing which plugins load at `plugins_loaded`, so activating or deactivating a plugin while a restore runs always reads and writes the site's real list. A restore can no longer switch other plugins off by saving a masked list back.
-* The folder holding a restore's safety copy now gets a random name and deny-all rules, so replaced plugin and theme code is not left at a path that can be requested.
-* The safety-copy record moved from a JSON file in the backup folder into the database.
-* Bundles taken in from a browser upload, a share link, another site or WP-CLI are stored under an unguessable file name, like the ones this plugin creates itself.
-* "Import from a link" now refuses a link that is not a public address and fetches with `wp_safe_remote_get()`, so neither a pasted link nor a redirect can make the site request a private or loopback address.
-* Removed the placeholder translation template; translations are supplied by WordPress.org.
-* readme: corrected the Wasabi and Microsoft policy links, documented every external service's hosts, the data sent, and the one case in which WordPress.org is contacted, and listed the bundled libraries and their licenses.
-
-= 1.1.0 =
-* Imports can now be fetched directly from a public Google Drive, OneDrive/SharePoint or Dropbox share link, without downloading the bundle locally first.
-* Restores now stage the database and plugin/theme files and switch them in atomically, keeping a safety copy: a restore can be undone, or its safety copy discarded, from the Restore tab or `wp slice-backup rollback`.
-* Conflicting plugins are deactivated and a conflicting theme falls back to an installed default theme (or downloads one) automatically, so a restore keeps going instead of leaving a broken site.
-* A crashed step (out of memory, a host time limit) is now detected and retried in smaller pieces instead of repeating indefinitely; database export and search-replace batches are sized by memory rather than row count.
-* Every restore now produces a detailed, downloadable report of what happened and any follow-up action needed.
-
-= 1.0.0-beta =
-First public beta release. Includes resumable backups and restores, AES-256-GCM encryption, S3-compatible cloud storage, SFTP support, Dropbox support, site-to-site push and pull, scheduled backups, Grandfather-Father-Son retention, serialization-safe URL replacement, PHP compatibility checks, WP-CLI integration, REST API, Multisite migration support, and security-focused backup and transfer workflows.
+Older versions are listed in changelog.txt, included with the plugin.
 
 == Upgrade Notice ==
 
+= 2.2.0 =
+Restores on managed hosting: parts of a restore whose folder the host does not let the site write are left out up front, with the reason, instead of failing halfway. A restore of a damaged backup now stops before anything is changed (an option on the restore screen lets you restore it anyway).
+
+= 2.1.0 =
+Site-to-site answers are now signed, your Slice Backup settings are no longer put in bundles or replaced by a restore, and SFTP servers must be confirmed with "Test connection" before a login is tried (re-test and save an existing SFTP destination once).
+
+= 2.0.0 =
+Security release: a restore can no longer run statements on tables outside the bundle's own copy or copy PHP files from media folders, bundles that do not fit the disk are refused, and site-to-site keys are short-lived, https-only and stop after the restore starts. Includes everything in 1.2.0.
+
+= 1.2.0 =
+New Basic and Advanced views, backup verification and a health summary, optional recovery points before updates, an address check after restores and optional redirects for moved sites. Your saved settings are unchanged.
+
 = 1.1.4 =
 Security hardening: WordPress core restores write only WordPress's own files, site-to-site restores never touch core or server config files, and admin input is sanitized where it is read.
-
-= 1.1.3 =
-Security and file-location hardening: a safer wp-config.php summary in bundles, no must-use plugin written during restores, and backups stored in a randomly named folder.
-
-= 1.1.2 =
-A restore's staging folder inside wp-content/plugins and wp-content/themes is now closed to direct web access and cleared as soon as the restore switches the files in.
-
-= 1.1.1 =
-Security and file-location hardening: stronger wp-config.php redaction, unguessable private locations for a restore's safety copy and for imported bundles, and a restore guard that can no longer affect which plugins are active.
-
-= 1.1.0 =
-Restores now keep a safety copy and can be rolled back; see the Restore tab after upgrading.
