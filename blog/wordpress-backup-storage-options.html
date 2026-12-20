@@ -212,7 +212,7 @@
   <p><a href="../index.html#modules">Slice Backup</a> does not run its own storage service. There is no Slice Backup cloud and nothing is resold; you connect your own account, and it is billed by that provider. Supported destinations are:</p>
   <ul>
     <li><strong>S3-compatible storage:</strong> Amazon S3, Cloudflare R2, Google Cloud Storage (with HMAC keys), Wasabi, Backblaze B2, DigitalOcean Spaces, MinIO and other S3-compatible servers.</li>
-    <li><strong>SFTP / SSH:</strong> password or private-key authentication. The server&rsquo;s host-key fingerprint is pinned on the first connection, and a later change makes the plugin refuse to connect.</li>
+    <li><strong>SFTP / SSH:</strong> password or private-key authentication. The server&rsquo;s host-key fingerprint is pinned when you test and save the connection, and a later change makes the plugin refuse to connect.</li>
     <li><strong>Dropbox:</strong> through a Dropbox app you create in your own account, with files kept in that app&rsquo;s App folder. It uses OAuth 2 PKCE, so no app secret is stored.</li>
   </ul>
   <p>Useful details:</p>
@@ -220,7 +220,7 @@
     <li><strong>Test Connection</strong> writes, lists and deletes a test file, and reports the provider&rsquo;s error if it fails, so you find permission problems before you rely on the setup.</li>
     <li>Large bundles are uploaded in resumable parts, and can be downloaded back to the server and restored.</li>
     <li>Scheduled backups can encrypt, upload automatically and optionally delete the server copy after upload.</li>
-    <li>Retention rules apply to both local and cloud backups.</li>
+    <li>Retention rules for scheduled backups apply to both local and cloud copies.</li>
     <li>Saved passphrases and cloud secret keys are encrypted using your site&rsquo;s WordPress security keys and not stored in plain text.</li>
   </ul>
   <p>Step-by-step setup for each provider is in the <a href="../docs.html#cloud-storage">cloud storage documentation</a>.</p>

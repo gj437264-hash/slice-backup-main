@@ -220,12 +220,12 @@
 
 <section id="slice-backup">
   <h2>Restoring with Slice Backup</h2>
-  <p>Restores in <a href="../index.html">Slice Backup</a> run under <strong>Tools &rarr; Slice Backup &rarr; Restore</strong>. You can upload a bundle (chunked and resumable, so browser and PHP upload limits do not cap its size), choose one from connected cloud storage, pull it from another site with a transfer key, or paste a Google Drive, OneDrive or Dropbox share link. An encrypted bundle needs its passphrase. Then you pick which components to restore and, if the address changed, enter the new one.</p>
+  <p>Restores in <a href="../index.html">Slice Backup</a> run under <strong>Tools &rarr; Slice Backup &rarr; Restore</strong>. You can upload a bundle (chunked and resumable, so <code>upload_max_filesize</code> and <code>post_max_size</code> do not cap its size, though free disk space still does), choose one from connected cloud storage, pull it from another site with a transfer key, or paste a Google Drive, OneDrive or Dropbox share link. An encrypted bundle needs its passphrase. Then you pick which components to restore and, if the address changed, enter the new one.</p>
   <p>A few behaviours are worth knowing:</p>
   <ul>
     <li><strong>PHP check.</strong> Before restoring, it compares the bundle&rsquo;s plugins and theme with the destination&rsquo;s PHP version and lists problems in a downloadable report. Nothing is deactivated unless you tick the option for that.</li>
     <li><strong>Staged, then switched.</strong> The new database tables and plugin and theme files are prepared next to the live ones and switched in together.</li>
-    <li><strong>A safety copy is kept.</strong> The replaced database, plugins and themes are kept for 7 days. Uploads, WordPress core and translations are copied in place and cannot be undone this way.</li>
+    <li><strong>A safety copy is kept.</strong> The replaced database, plugins and themes are kept for 7 days. Uploads, WordPress core, translations and root files are copied in place and cannot be undone this way.</li>
     <li><strong>Undo.</strong> From the Restore tab, or with <code>wp slice-backup rollback undo</code>. You can also discard the safety copy once you are happy.</li>
     <li><strong>Crash recovery.</strong> If a step crashes, it is retried in smaller pieces instead of repeating forever.</li>
   </ul>
@@ -255,7 +255,7 @@
 
 <aside class="post-cta" aria-labelledby="cta-title">
   <h2 id="cta-title">Make restores less stressful</h2>
-  <p>Slice Backup stages each restore, reports what happened, and keeps a safety copy for 7 days so you can undo it.</p>
+  <p>Slice Backup stages each restore, reports what happened, and keeps a safety copy of the database, plugins and themes for 7 days so you can undo that part.</p>
   <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
   <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
 </aside>

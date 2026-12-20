@@ -259,7 +259,7 @@
     <li>Bring the bundle over: upload it (uploads are chunked and resumable), pick it from your cloud storage, paste a share link, or pull it from the old site with a transfer key.</li>
     <li>Enter the new site address and restore. The old URL is replaced in the database, and differing table prefixes are converted.</li>
   </ol>
-  <p>Before restoring, it checks the plugins and theme in the bundle against the destination&rsquo;s PHP version and lists anything incompatible in the restore report. It changes nothing unless you tick the option to deactivate incompatible plugins. A restore also keeps a safety copy of what was replaced, so you can undo it from the Restore tab. The <a href="../docs.html#restoring">restore and migration docs</a> describe each step, and the <a href="../docs.html#transfer">site-to-site transfer</a> section covers push and pull.</p>
+  <p>Before restoring, it checks the plugins and theme in the bundle against the destination&rsquo;s PHP version and lists anything incompatible in the restore report. It changes nothing unless you tick the option to deactivate incompatible plugins. A restore also keeps a 7-day safety copy of the replaced database, plugins and themes, so you can undo that part from the Restore tab. The <a href="../docs.html#restoring">restore and migration docs</a> describe each step, and the <a href="../docs.html#transfer">site-to-site transfer</a> section covers push and pull.</p>
   <p>The same job can be run from a terminal:</p>
   <pre><code>wp slice-backup import backup.zip \
   --old-url="https://old.example" \
@@ -277,7 +277,7 @@
 
 <aside class="post-cta" aria-labelledby="cta-title">
   <h2 id="cta-title">Moving a site soon?</h2>
-  <p>Slice Backup packs a WordPress site into one bundle, rewrites URLs safely and keeps a safety copy so you can undo a restore.</p>
+  <p>Slice Backup packs a WordPress site into one bundle, rewrites URLs safely and keeps a safety copy of the database, plugins and themes so you can undo that part of a restore.</p>
   <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
   <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
 </aside>

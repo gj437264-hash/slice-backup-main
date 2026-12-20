@@ -144,7 +144,7 @@
   <ol>
     <li><a href="#what-to-back-up">What a complete WordPress backup contains</a></li>
     <li><a href="#how-often">Decide how often to back up</a></li>
-    <li><a href="#321">Keep more than one copy, and not all in one place</a></li>
+    <li><a href="#three-two-one">Keep more than one copy, and not all in one place</a></li>
     <li><a href="#retention">Keep backups long enough to notice a problem</a></li>
     <li><a href="#encryption">Encrypt backups that leave the server</a></li>
     <li><a href="#automate">Automate it, and make failures visible</a></li>
@@ -172,7 +172,7 @@
     <li><strong>The database.</strong> Posts, pages, comments, users, settings, plugin options, and in a shop, the orders and customers.</li>
     <li><strong>The files.</strong> Uploaded media in <code>wp-content/uploads</code>, your themes and plugins, and any custom code or must-use plugins. WordPress core can be downloaded again, but keeping it in the backup means you can bring back the exact version you were running.</li>
   </ul>
-  <p>Being able to choose the scope is useful, because a nightly copy of a 40&nbsp;GB media library is overkill when only the database changes daily. Slice Backup, for example, lets you pick a full site, a full site plus WordPress core, database only, media only, or a custom set of components, and shows a size estimate before the job starts. Whatever tool you use, check what it leaves out by default.</p>
+  <p>Being able to choose the scope is useful, because a nightly copy of a 40&nbsp;GB media library is overkill when only the database changes daily. Slice Backup, for example, lets you pick a full site, a full site plus WordPress core, database only, media only, or a custom set of components, and shows an estimated size (before compression) before the job starts. Whatever tool you use, check what it leaves out by default.</p>
 </section>
 
 <section id="how-often">
@@ -192,7 +192,7 @@
   <p>Also take a backup right before anything risky: a major plugin or theme update, a PHP version change, a migration. A scheduled backup from the night before is not the same as one taken five minutes earlier.</p>
 </section>
 
-<section id="321">
+<section id="three-two-one">
   <h2>Keep more than one copy, and not all in one place</h2>
   <p>The classic guideline is the <strong>3-2-1 rule</strong>: three copies of your data, on two different types of storage, with one copy off-site. The live site counts as the first copy. In practice for WordPress that can look like this:</p>
   <ol>

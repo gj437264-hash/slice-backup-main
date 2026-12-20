@@ -90,7 +90,7 @@
             "name": "Do I need to disable WP-Cron?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only after you have a system cron job in place. Setting DISABLE_WP_CRON without a replacement stops every scheduled task silently. Once a job calls wp-cron.php or wp cron event run --due-now every few minutes, disabling the page-load trigger saves needless requests."
+              "text": "Only after you have a system cron job in place. Setting DISABLE_WP_CRON without a replacement stops every scheduled task silently. Once a system cron job calls wp-cron.php over HTTP every few minutes, disabling the page-load trigger saves needless requests."
             }
           },
           {
@@ -226,13 +226,13 @@
 <pre><code>// wp-config.php
 define( &#x27;DISABLE_WP_CRON&#x27;, true );</code></pre>
 
-  <p>and run due events every five minutes as the site&rsquo;s user, using <a href="https://developer.wordpress.org/cli/commands/cron/event/run/" target="_blank" rel="noopener noreferrer">wp cron event run<span class="sr-only"> (opens in a new tab)</span></a>:</p>
+  <p>and call <code>wp-cron.php</code> over HTTP every five minutes. Slice Backup runs a long backup as a series of short steps, and each step queues the next through a loopback request or a WP-Cron event, which only a web request can trigger (a WP-CLI process does not queue it):</p>
 <pre><code># crontab -e   (as the user that owns the site&#x27;s files)
 SHELL=/bin/bash
 PATH=/usr/local/bin:/usr/bin:/bin
-*/5 * * * * cd /var/www/example.com/public &amp;&amp; wp cron event run --due-now --quiet &gt;&gt; /var/log/wp-cron/example.com.log 2&gt;&amp;1</code></pre>
+*/5 * * * * curl -fsS -m 60 https://example.com/wp-cron.php &gt;/dev/null 2&gt;&amp;1</code></pre>
 
-  <p>Calling <code>wp-cron.php</code> over HTTP with <code>curl</code> also works, but it brings the web request limits back. This pattern keeps Slice Backup&rsquo;s own email and webhook alerts, and its grandfather-father-son retention for scheduled backups, locally and in cloud storage.</p>
+  <p>Each step is short (20 seconds by default), so web request limits are not the problem here; the site does need working loopback requests. <code>wp cron event run --due-now</code> is not a substitute: from the command line only the first step of a Slice Backup job runs, and the job then waits until you run <code>wp slice-backup resume</code> or open the admin page. For a large site, use Pattern B instead. This pattern keeps Slice Backup&rsquo;s own email and webhook alerts, and its grandfather-father-son retention for scheduled backups, locally and in cloud storage.</p>
   <h3>Pattern B: call the backup from cron directly</h3>
   <p>For full control over timing, logging and alerting, schedule the export itself:</p>
 <pre><code># crontab -e
@@ -383,7 +383,7 @@ add_filter( &#x27;slice_backup_chunk_size&#x27;, function ( int $rows ): int {
 <section id="faq" class="post-faq">
   <h2>Frequently asked questions</h2>
   <details class="faq"><summary>Should I use WP-Cron or system cron for backups?</summary><p class="faq-a">Use system cron for anything you depend on. WP-Cron is triggered by page loads, so on low-traffic sites it runs late, and on cached sites it may not run at all. You can keep Slice Backup&rsquo;s built-in schedule and still trigger it from system cron.</p></details>
-  <details class="faq"><summary>Do I need to disable WP-Cron?</summary><p class="faq-a">Only after you have a system cron job in place. Setting <code>DISABLE_WP_CRON</code> without a replacement stops every scheduled task silently. Once a job calls <code>wp-cron.php</code> or <code>wp cron event run --due-now</code> every few minutes, disabling the page-load trigger saves needless requests.</p></details>
+  <details class="faq"><summary>Do I need to disable WP-Cron?</summary><p class="faq-a">Only after you have a system cron job in place. Setting <code>DISABLE_WP_CRON</code> without a replacement stops every scheduled task silently. Once a system cron job calls <code>wp-cron.php</code> over HTTP every few minutes, disabling the page-load trigger saves needless requests.</p></details>
   <details class="faq"><summary>What happens if two backups overlap?</summary><p class="faq-a">Slice Backup allows one backup or restore at a time, so the second command fails with an error and a non-zero exit code. A <code>flock</code> in your wrapper avoids the noise and makes the intent explicit.</p></details>
   <details class="faq"><summary>What if a backup job is killed halfway?</summary><p class="faq-a">Run <code>wp slice-backup resume</code>. It continues from the last saved position, or with <code>--cancel</code> stops the job safely. Because each step records its position, a killed PHP process does not mean starting over.</p></details>
 </section>

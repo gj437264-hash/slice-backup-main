@@ -192,7 +192,7 @@
       <div class="docs-content post-body">
 <section id="why-hard">
   <h2>Why a subsite is not just a database and a folder</h2>
-  <p>On a single-site install, everything sits in one set of tables with one prefix, usually <code>wp_</code>. Multisite splits that in three, and the split is what makes extraction hard.</p>
+  <p>On a single-site install, everything sits in one set of tables with one prefix, usually <code>wp_</code>. Multisite splits that across several places, and the split is what makes extraction hard.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Where Multisite stores each kind of data">
   <table>
     <thead><tr><th>Data</th><th>Where it lives</th><th>What it means for an export</th></tr></thead>
@@ -260,7 +260,7 @@ UPDATE wp_usermeta SET meta_key = REPLACE(meta_key, &#x27;wp_3_&#x27;, &#x27;wp_
 <pre><code>wp site list --fields=blog_id,url
 wp slice-backup export --subsite=3 --standalone</code></pre>
 
-  <p>Pass both flags together. The CLI only reads <code>--standalone</code> when <code>--subsite</code> is present, so <code>--standalone</code> on its own exports the whole network. In wp-admin, the same choices are on the Network Admin &rarr; Slice Backup screen, which only Super Administrators can open.</p>
+  <p>Pass both flags together. The CLI only reads <code>--standalone</code> when <code>--subsite</code> is present, so <code>--standalone</code> on its own exports the whole network. In wp-admin, the same choices are on the Network Admin &rarr; Slice Backup screen, which by default only Super Administrators can open.</p>
   <h3>What the standalone export does for you</h3>
   <p>These steps are taken from the plugin&rsquo;s export code, not from marketing copy:</p>
   <ul>
@@ -274,7 +274,7 @@ wp slice-backup export --subsite=3 --standalone</code></pre>
   <p>The main site (ID 1) is supported too: its export skips the other sites&rsquo; tables and the <code>uploads/sites</code> folder.</p>
   <h3>Restoring it on a normal WordPress install</h3>
   <p>On the destination, install a fresh single-site WordPress, add Slice Backup, then restore with the plugins and themes included, since the default restore covers only the database and uploads:</p>
-<pre><code>wp slice-backup import network-example-site3-full-20261220-101500-abc123def456.zip \
+<pre><code>wp slice-backup import network-example-full-20261220-101500-abc123def456.zip \
   --restore=db,uploads,plugins,themes \
   --new-url=&quot;https://standalone.example&quot;</code></pre>
 
@@ -285,8 +285,10 @@ wp slice-backup export --subsite=3 --standalone</code></pre>
   <h2>What still needs a human after the restore</h2>
   <p>Slice Backup does the structural work. These items are outside what it changes, so check them.</p>
   <div class="callout callout-warn"><strong>The uploads path inside post content is not rewritten.</strong> The files move to the uploads root, and the site address is replaced, but the plugin does not rewrite <code>/uploads/sites/3/</code> inside post content. Run a dry run first, then the replacement:</div>
-<pre><code>wp search-replace &#x27;/wp-content/uploads/sites/3/&#x27; &#x27;/wp-content/uploads/&#x27; --all-tables --skip-columns=guid --dry-run
-wp search-replace &#x27;/wp-content/uploads/sites/3/&#x27; &#x27;/wp-content/uploads/&#x27; --all-tables --skip-columns=guid</code></pre>
+$1$2
+<p>Block-editor and page-builder data stores the same path with escaped slashes, so run the escaped form too, again with <code>--dry-run</code> first:</p>
+<pre><code>wp search-replace &#x27;\/wp-content\/uploads\/sites\/3\/&#x27; &#x27;\/wp-content\/uploads\/&#x27; --all-tables --skip-columns=guid --dry-run
+wp search-replace &#x27;\/wp-content\/uploads\/sites\/3\/&#x27; &#x27;\/wp-content\/uploads\/&#x27; --all-tables --skip-columns=guid</code></pre>
 
   <ul>
     <li><strong>Users.</strong> The whole network <code>users</code> table is copied, but only this subsite&rsquo;s role entries are kept. Accounts that never belonged to the subsite arrive with no role. Review Users and delete the ones you do not want, and make sure at least one administrator can log in. Super Administrator status does not carry over.</li>

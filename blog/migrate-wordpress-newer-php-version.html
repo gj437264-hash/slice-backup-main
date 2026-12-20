@@ -106,7 +106,7 @@
             "name": "Why does my site show a white screen instead of an error?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because errors are not displayed by default on production. Turn on WP_DEBUG_LOG, reproduce the problem and read wp-content/debug.log, or read the PHP-FPM or web server error log."
+              "text": "You usually see WordPress's critical error notice, or a blank page if the failure happens before WordPress can render anything. Either way the detail goes to the log, not the screen. Turn on WP_DEBUG_LOG, reproduce the problem and read wp-content/debug.log, or read the PHP-FPM or web server error log."
             }
           }
         ]
@@ -183,7 +183,7 @@
       <div class="post-key">
         <h2>At a glance</h2>
         <ul>
-          <li>Core WordPress supports PHP 8.2 to 8.5 on current releases. Plugins and themes are where upgrades fail.</li>
+          <li>Current WordPress releases run on a wide range of PHP versions and the project recommends a recent one; check the minimum and the compatibility notes for your release. Plugins and themes are where upgrades fail.</li>
           <li>Work through a staged checklist: backup, staging, core, plugin and theme audit, error log, test, switch, verify, rollback plan.</li>
           <li>Slice Backup&rsquo;s restore report flags a few known fatal patterns, and <code>--isolate</code> can deactivate plugins that cannot load. It is a safety net, not a replacement for testing.</li>
         </ul>
@@ -201,7 +201,7 @@
       <tr><td>8.1 (<a href="https://www.php.net/manual/en/migration81.deprecated.php" target="_blank" rel="noopener noreferrer">8.1<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Passing <code>null</code> to non-nullable internal function parameters is deprecated. <code>strftime()</code> and the <code>FILTER_SANITIZE_STRING</code> filter are deprecated. Classes implementing built-in interfaces need matching return types.</td><td>Deprecation notices; &ldquo;Return type of ... should either be compatible&rdquo;.</td></tr>
       <tr><td>8.2 (<a href="https://www.php.net/manual/en/migration82.deprecated.php" target="_blank" rel="noopener noreferrer">8.2<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Dynamic properties are deprecated. <code>${var}</code> string interpolation is deprecated. <code>utf8_encode()</code> and <code>utf8_decode()</code> are deprecated.</td><td>&ldquo;Creation of dynamic property&rdquo; notices, often in huge numbers.</td></tr>
       <tr><td>8.3 (<a href="https://www.php.net/manual/en/migration83.deprecated.php" target="_blank" rel="noopener noreferrer">8.3<span class="sr-only"> (opens in a new tab)</span></a>)</td><td><code>get_class()</code> without arguments is deprecated. Failed <code>unserialize()</code> calls now raise a warning instead of a notice.</td><td>New warnings in the log.</td></tr>
-      <tr><td>8.4 (<a href="https://www.php.net/manual/en/migration84.deprecated.php" target="_blank" rel="noopener noreferrer">8.4<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Implicitly nullable parameter types are deprecated (<code>function f(Foo $x = null)</code>). The <code>E_STRICT</code> constant is deprecated. Some extensions, such as IMAP, moved out of core to PECL.</td><td>Deprecation notices on almost every old plugin; missing extension errors.</td></tr>
+      <tr><td>8.4 (<a href="https://www.php.net/manual/en/migration84.deprecated.php" target="_blank" rel="noopener noreferrer">8.4<span class="sr-only"> (opens in a new tab)</span></a>)</td><td>Implicitly nullable parameter types are deprecated (<code>function f(Foo $x = null)</code>). The <code>E_STRICT</code> constant is deprecated. Some extensions, such as IMAP, moved out of core to PECL.</td><td>Deprecation notices on many older plugins; missing extension errors.</td></tr>
     </tbody>
   </table>
   </div>
@@ -223,7 +223,7 @@ wp theme list --fields=name,status,version,update</code></pre>
 <pre><code>phpcs -p wp-content/plugins wp-content/themes \
   --standard=PHPCompatibilityWP \
   --runtime-set testVersion 8.3- \
-  --extensions=php --ignore=*/vendor/*</code></pre>
+  --extensions=php --ignore=&#x27;*/vendor/*&#x27;</code></pre>
 
     Read errors first and deprecations second. Static analysis does not see data-dependent failures.</li>
     <li><strong>Review the error log</strong> on staging with debugging on, and click through the site while you watch it.
@@ -311,7 +311,7 @@ define( &#x27;WP_DEBUG_DISPLAY&#x27;, false );</code></pre>
   <details class="faq"><summary>Which PHP version should I move to?</summary><p class="faq-a">Current WordPress releases support PHP 8.2 through 8.5, and the WordPress project recommends 8.3 or newer. Pick the newest version your host offers that your plugins and theme pass on staging, and check the PHP project&rsquo;s supported-versions page, because older branches stop receiving security fixes on a published schedule.</p></details>
   <details class="faq"><summary>Can I jump straight from PHP 7.4 to 8.3?</summary><p class="faq-a">Yes, but treat it as one big change. Everything removed in PHP 8.0 and deprecated in 8.1 to 8.3 applies at once, so staging, the error log and a compatibility scan matter more, not less.</p></details>
   <details class="faq"><summary>Does a clean compatibility scan mean the site is safe?</summary><p class="faq-a">No. Static scans find removed functions, syntax changes and many deprecations, but not type errors that only occur with real data at runtime. Exercise the pages that matter on staging.</p></details>
-  <details class="faq"><summary>Why does my site show a white screen instead of an error?</summary><p class="faq-a">Because errors are not displayed by default on production. Turn on <code>WP_DEBUG_LOG</code>, reproduce the problem and read <code>wp-content/debug.log</code>, or read the PHP-FPM or web server error log.</p></details>
+  <details class="faq"><summary>Why does my site show a white screen instead of an error?</summary><p class="faq-a">You usually see WordPress&rsquo;s &ldquo;critical error&rdquo; notice, or a blank page if the failure happens before WordPress can render anything. Either way the detail goes to the log, not the screen. Turn on <code>WP_DEBUG_LOG</code>, reproduce the problem and read <code>wp-content/debug.log</code>, or read the PHP-FPM or web server error log.</p></details>
 </section>
 
 <aside class="post-cta" aria-labelledby="cta-title">

@@ -209,7 +209,7 @@
 <section id="resumable">
   <h2>What &ldquo;resumable&rdquo; backups actually do</h2>
   <p>Instead of one long request, a step-based backup breaks the work into many short ones. Each step does a bounded amount of work, saves where it stopped, and the next step continues from there. No single request needs much memory or time, so the limits above matter much less.</p>
-  <p>Slice Backup works this way. Backups and restores run as background jobs of short steps (20 seconds each by default), and each step records its position. Steps can be driven by the open WordPress admin page, by WordPress loopback requests, or by WP-Cron, so closing the browser does not cancel a running job. Database export and search-replace batches are sized by available memory rather than a fixed number of rows. If a step crashes, for example from running out of memory or a host time limit, it is detected and retried in smaller pieces. Large bundles are uploaded to cloud storage in resumable parts, and browser uploads and downloads are chunked as well.</p>
+  <p>Slice Backup works this way. Backups and restores run as background jobs of short steps (20 seconds each by default), and each step records its position. Steps can be driven by the open WordPress admin page, by WordPress loopback requests, or by WP-Cron, so closing the browser does not cancel a running job. Database export batches are sized by available memory rather than a fixed number of rows. If a step crashes, for example from running out of memory or a host time limit, it is detected and retried in smaller pieces. Large bundles are uploaded to cloud storage in resumable parts, and browser uploads and downloads are chunked as well.</p>
   <p>Our <a href="../index.html#problems">overview of the problems Slice Backup is built around</a> lists the design choices in more detail.</p>
 </section>
 
@@ -247,7 +247,7 @@
 
 <aside class="post-cta" aria-labelledby="cta-title">
   <h2 id="cta-title">Backups that keep going on big sites</h2>
-  <p>Slice Backup runs backups and restores as resumable background jobs, so a host time limit does not lose progress.</p>
+  <p>Slice Backup runs backups and restores as resumable background jobs, so a host time limit does not restart the job from the beginning.</p>
   <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
   <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
 </aside>
