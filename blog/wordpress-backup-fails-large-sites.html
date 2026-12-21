@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7BBVL2P');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google Tag Manager (second container) -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WSW6PN68');</script>
-  <!-- End Google Tag Manager (second container) -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0S4RPLMDXV"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0S4RPLMDXV');</script>
+  <!-- End Google tag -->
   <!--
     NEW POST CHECKLIST (see blog/README.md)
     1. Copy this file to blog/<your-slug>.html  (files starting with "_" are ignored by the blog builder)
@@ -87,22 +86,18 @@
   </script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7BBVL2P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSW6PN68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-row">
-    <a class="brand" href="../index.html">Slice Backup</a>
+    <a class="brand" href="../">Slice Backup</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
     <nav class="nav-links" id="site-nav" aria-label="Main">
-      <a href="../index.html#features">Features</a>
-      <a href="../index.html#how-it-works">How it works</a>
-      <a href="../index.html#screenshots">Screenshots</a>
+      <a href="../#features">Features</a>
+      <a href="../#how-it-works">How it works</a>
+      <a href="../#screenshots">Screenshots</a>
       <a href="../docs.html">Docs</a>
       <a href="../faq.html">FAQ</a>
       <a href="../blog.html">Blog</a>
@@ -116,7 +111,7 @@
 <article class="post">
   <header class="post-hero">
     <div class="wrap post-hero-in">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Why WordPress backups fail on large sites</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="../blog.html">Blog</a> / <span aria-current="page">Why WordPress backups fail on large sites</span></nav>
       <p class="post-meta"><span class="pill">Troubleshooting</span></p>
       <h1>Why WordPress backups fail on large sites, and how to fix it</h1>
       <p class="lead">A backup that worked fine on a small site can start failing as the media library and database grow. The cause is usually one of a handful of server limits. This guide shows how to recognise each one and what to do about it.</p>
@@ -210,7 +205,7 @@
   <h2>What &ldquo;resumable&rdquo; backups actually do</h2>
   <p>Instead of one long request, a step-based backup breaks the work into many short ones. Each step does a bounded amount of work, saves where it stopped, and the next step continues from there. No single request needs much memory or time, so the limits above matter much less.</p>
   <p>Slice Backup works this way. Backups and restores run as background jobs of short steps (20 seconds each by default), and each step records its position. Steps can be driven by the open WordPress admin page, by WordPress loopback requests, or by WP-Cron, so closing the browser does not cancel a running job. Database export batches are sized by available memory rather than a fixed number of rows. If a step crashes, for example from running out of memory or a host time limit, it is detected and retried in smaller pieces. Large bundles are uploaded to cloud storage in resumable parts, and browser uploads and downloads are chunked as well.</p>
-  <p>Our <a href="../index.html#problems">overview of the problems Slice Backup is built around</a> lists the design choices in more detail.</p>
+  <p>Our <a href="../#problems">overview of the problems Slice Backup is built around</a> lists the design choices in more detail.</p>
 <figure class="diagram"><ol class="d-flow" aria-label="How a step-based backup runs"><li><strong>Run one step</strong><span>About 20 seconds of work, sized to the memory available</span></li><li><strong>Save position</strong><span>Written down before the step ends</span></li><li><strong>Queue the next step</strong><span>From the open admin page, a loopback request or WP-Cron</span></li><li class="d-loop"><strong>Repeat until done</strong><span>An interrupted step resumes instead of starting over</span></li></ol><figcaption>One long request becomes many short ones, so no single request has to survive the host&rsquo;s time limit.</figcaption></figure>
 
 </section>
@@ -238,7 +233,7 @@
     <li>Keep a retention policy so old backups do not fill the disk (see the <a href="wordpress-backup-best-practices.html">backup best practices checklist</a>).</li>
     <li>Restore a recent backup on staging at least occasionally.</li>
   </ul>
-  <p>If you want a plugin built around these constraints, <a href="../index.html">Slice Backup</a> is free and open source, and you can read how its jobs run in the <a href="../docs.html#backups">documentation</a>.</p>
+  <p>If you want a plugin built around these constraints, <a href="../">Slice Backup</a> is free and open source, and you can read how its jobs run in the <a href="../docs.html#backups">documentation</a>.</p>
 </section>
 
 <section id="faq" class="post-faq">
@@ -252,7 +247,7 @@
 <aside class="post-cta" aria-labelledby="cta-title">
   <h2 id="cta-title">Backups that keep going on big sites</h2>
   <p>Slice Backup runs backups and restores as resumable background jobs, so a host time limit does not restart the job from the beginning.</p>
-  <a class="btn btn-primary" href="../index.html">See what Slice Backup does</a>
+  <a class="btn btn-primary" href="../">See what Slice Backup does</a>
   <a class="btn btn-ghost" href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">Get it on WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>
 </aside>
       </div>
@@ -303,7 +298,7 @@
 <footer class="footer">
   <div class="wrap foot-row">
     <p>Slice Backup is open source, released under GPL v2 or later.</p>
-    <p><a href="../index.html">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <p><a href="../">Home</a><a href="../docs.html">Documentation</a><a href="../faq.html">FAQ</a><a href="../blog.html">Blog</a><a href="../changelog.html">Changelog</a><a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a><a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">Support<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">Issues<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/gj437264-hash/slice-backup/releases" target="_blank" rel="noopener noreferrer">Releases<span class="sr-only"> (opens in a new tab)</span></a></p>
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="Back to top"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>

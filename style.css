@@ -1261,7 +1261,7 @@ details.faq .faq-a { color: var(--ink-muted); padding: 0 0 1.15rem; margin: 0; }
   box-shadow: 0 0 0 3px var(--brand-light);
 }
 .changelog-entry.is-beta::before { background: var(--ink-muted); box-shadow: 0 0 0 3px var(--bg-surface-raised); }
-.changelog-entry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
+.changelog-entry h2, .changelog-entry h3 { font-size: clamp(1.1rem, 1.6vw, 1.2rem); line-height: 1.3; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
 .ver-date { font-weight: 500; color: var(--ink-muted); font-size: 0.82rem; }
 
 /* ==========================================================================
