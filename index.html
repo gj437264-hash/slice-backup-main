@@ -65,8 +65,8 @@
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "WordPress plugin",
         "operatingSystem": "WordPress",
-        "softwareRequirements": "WordPress 6.2 or higher, PHP 7.4 or higher",
-        "softwareVersion": "2.2.0",
+        "softwareRequirements": "WordPress 6.2 or higher, PHP 8.2 or higher",
+        "softwareVersion": "2.4.0",
         "url": "https://wordpress.org/plugins/slice-backup/",
         "installUrl": "https://wordpress.org/plugins/slice-backup/",
         "downloadUrl": "https://downloads.wordpress.org/plugin/slice-backup.zip",
@@ -84,6 +84,8 @@
           "Site-to-site transfer",
           "Serialization-safe URL replacement for migrations",
           "One-click restore rollback",
+          "Home tab with backup status and step-by-step guides",
+          "Migration tab for export, import and site-to-site transfer",
           "Basic and Advanced views",
           "Backup verification and a health summary",
           "Optional recovery points before plugin, theme and core updates",
@@ -148,7 +150,7 @@
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="badge-row"><span class="pill">v2.2.0</span><span class="pill">On WordPress.org</span><span class="pill">GPL v2+</span><span class="pill">Free, no add-ons</span></div>
+      <div class="badge-row"><span class="pill">v2.4.0</span><span class="pill">On WordPress.org</span><span class="pill">GPL v2+</span><span class="pill">Free, no add-ons</span></div>
       <h1>Back up, restore and migrate WordPress without hitting memory or time limits</h1>
       <p class="lead">Slice Backup runs backups and restores as resumable background jobs made of short steps. Closing the browser or a host time limit doesn't lose progress &mdash; the next step just picks up where the last one stopped.</p>
       <div class="actions">
@@ -189,7 +191,7 @@
       <li><strong>20 sec</strong> per resumable job step</li>
       <li><strong>AES-256-GCM</strong> encryption</li>
       <li><strong>WordPress 6.2+</strong>, tested up to 7.2</li>
-      <li><strong>PHP 7.4+</strong></li>
+      <li><strong>PHP 8.2+</strong></li>
       <li><strong>GPL v2 or later</strong>, free and open source</li>
     </ul>
   </div>
@@ -231,19 +233,21 @@
 <section class="section" id="features">
   <div class="wrap">
     <h2>Everything else you need for a safe move</h2>
-    <p class="section-lead">New in 2.x: Basic and Advanced views, verified backups, recovery points before updates, an address check after moving a site, and restores that respect managed hosting.</p>
+    <p class="section-lead">New in 2.4.0: a Home tab with step-by-step guides, one Migration tab for every way to move a site, a more detailed restore report, and stricter checks on every file and table in a backup.</p>
     <div class="bento">
 <article class="b b-wide"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg></span><h3>Multisite support</h3></div><p>Migrate a whole network, or pull one subsite out as a standalone install with table prefixes rewritten for you.</p><p class="swap"><code>wp_3_posts</code><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg><code class="ok">wp_posts</code></p></article>
-<article class="b"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-redo"/></svg></span><h3>Damaged backups stop safely<span class="pill">New in 2.2.0</span></h3></div><p>A backup that failed verification, no longer matches its checksum or has an incomplete database is stopped before anything on the live site changes. Restoring it anyway is an explicit option.</p></article>
+<article class="b"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-redo"/></svg></span><h3>Damaged backups stop safely<span class="pill">Since 2.2.0</span></h3></div><p>Every file is compared with the checksum stored in the backup while it is unpacked. A damaged backup, or one with an incomplete database, is stopped before anything on the live site changes. Restoring it anyway is an explicit option.</p></article>
 
 <article class="b"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Hardened extraction</h3></div><p>Every path is checked against a canonical jail on Linux and Windows, which blocks Zip Slip / path traversal (CWE-22).</p></article>
+<article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg></span><h3>Home tab and guides<span class="pill">New in 2.4.0</span></h3></div><p>See the last backup, the next scheduled run and the storage used at a glance. Step-by-step guides cover moving to a new host, copying to staging, scheduling and restoring. <a href="docs.html#home-tab">About the Home tab</a></p></article>
+<article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-swap"/></svg></span><h3>One Migration tab<span class="pill">New in 2.4.0</span></h3></div><p>Export, import and site-to-site transfer are now in one place, and every overwrite names the site, the backup and the parts it replaces before it starts. <a href="docs.html#migration">Migration guide</a></p></article>
 <article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></span><h3>One-click restore rollback<span class="pill">Since 1.1.0</span></h3></div><p>Restores stage the database and plugin/theme files, then switch them in atomically while keeping a safety copy. Undo from the Restore tab or <code>wp slice-backup rollback undo</code>.</p></article>
 <article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg></span><h3>Import from a share link<span class="pill">Since 1.1.0</span></h3></div><p>Fetch a bundle directly from a public Google Drive, OneDrive/SharePoint, or Dropbox share link &mdash; no local download first.</p></article>
 <article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Basic and Advanced views<span class="pill">Since 1.2.0</span></h3></div><p>Back up and restore open in a simple Basic view with three backup types. Encryption, cloud storage, site-to-site transfer and choosing exact parts sit under Advanced options. Both views run the same engine with the same settings.</p></article>
 <article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg></span><h3>Verified backups and a health summary<span class="pill">Since 1.2.0</span></h3></div><p>Every backup is read back and checked after it is created. A summary shows the last verified backup, the next scheduled run and whether the host's storage is safe. Run <code>wp slice-backup verify</code> on any stored bundle.</p></article>
 <article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></span><h3>Recovery points before updates<span class="pill">Since 1.2.0</span></h3></div><p>Optional and off by default: before a plugin, theme or core update (including automatic ones), save the database and the one folder about to be replaced, so a bad update can be rolled back.</p></article>
 <article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></span><h3>Address check and redirects<span class="pill">Since 1.2.0</span></h3></div><p>After a restore, see which public addresses are unchanged, moved or missing, with CSV downloads. Optional redirects (off until you turn them on) always point to this site's own address.</p></article>
-<article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Restores on managed hosting<span class="pill">New in 2.2.0</span></h3></div><p>Before a restore starts, Slice Backup checks which folders the host lets it write. A locked part is left out up front, with the reason and steps to upload it by hand, instead of failing file by file halfway through.</p></article>
+<article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Restores on managed hosting<span class="pill">Since 2.2.0</span></h3></div><p>Before a restore starts, Slice Backup checks which folders the host lets it write. A locked part is left out up front, with the reason and steps to upload it by hand, instead of failing file by file halfway through.</p></article>
 <article class="b b-half"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Audited security hardening<span class="pill">Since 2.0.0</span></h3></div><p>Every database statement in a bundle is checked before it runs, site-to-site answers are signed, transfer keys are short-lived and https-only, and a bundle can no longer change your cloud, schedule or transfer settings.</p></article>
 <article class="b b-wide"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Flexible export scopes</h3></div><p>Full site, full site plus WordPress core (turnkey clone), database only, media only, or a custom list of components.</p><ul class="chips"><li>Full site</li><li>Turnkey clone</li><li>Database only</li><li>Media only</li><li>Custom components</li></ul></article>
 <article class="b"><div class="pf-head"><span class="tile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Hooks for developers</h3></div><p>Tune database batching with the <code>slice_backup_chunk_size</code> filter, or run code after a restore with the <code>slice_backup_after_restore</code> action. <a href="docs.html#hooks">Full reference &rarr;</a></p></article>
@@ -310,13 +314,16 @@ wp slice-backup delete backup.zip</code></pre>
     <h2>See the Slice Backup admin screens</h2>
     <p class="section-lead">Everything lives under <strong>Tools &gt; Slice Backup</strong> in your WordPress dashboard. Select a screenshot to open it full size.</p>
     <div class="shots">
-      <figure class="shot"><a href="assets/screenshot-1.jpg"><img src="assets/screenshot-1.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Slice Backup Back up screen showing the backup scope options, a progress bar at 20 percent and a size summary"></a><figcaption><strong>Back up:</strong> choose what to include and follow the progress. The job runs in the background.</figcaption></figure>
-      <figure class="shot"><a href="assets/screenshot-2.jpg"><img src="assets/screenshot-2.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Slice Backup Backups screen listing saved bundles with download, restore and delete actions"></a><figcaption><strong>Saved backups:</strong> download, restore or delete, with encrypted backups marked.</figcaption></figure>
-      <figure class="shot"><a href="assets/screenshot-3.jpg"><img src="assets/screenshot-3.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Slice Backup Restore screen with the selected backup's details and a field for the new site address"></a><figcaption><strong>Restore:</strong> choose a backup, check its details and set the new address.</figcaption></figure>
-      <figure class="shot"><a href="assets/screenshot-4.jpg"><img src="assets/screenshot-4.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Slice Backup restore report listing what was restored, with a button to undo the restore"></a><figcaption><strong>After a restore:</strong> a report of what was restored, and the option to undo it.</figcaption></figure>
-      <figure class="shot"><a href="assets/screenshot-5.jpg"><img src="assets/screenshot-5.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Slice Backup settings for connecting S3-compatible, SFTP or Dropbox cloud storage"></a><figcaption><strong>Cloud storage:</strong> connect your own S3-compatible, SFTP or Dropbox account.</figcaption></figure>
-      <figure class="shot"><a href="assets/screenshot-6.jpg"><img src="assets/screenshot-6.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Slice Backup scheduled backup settings for frequency, retention and notifications"></a><figcaption><strong>Scheduled backups:</strong> frequency, rotation and notifications.</figcaption></figure>
-      <figure class="shot"><a href="assets/screenshot-7.jpg"><img src="assets/screenshot-7.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Slice Backup System tab checking whether the server is ready for backups"></a><figcaption><strong>System check:</strong> see whether the server is ready.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-1.jpg"><img src="assets/screenshot-1.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Home tab of Slice Backup with the backup status, three main actions and a getting-started checklist"></a><figcaption><strong>Home:</strong> backup status, the main actions and a getting-started checklist.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-2.jpg"><img src="assets/screenshot-2.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Back up tab with three backup types and a size estimate for each part"></a><figcaption><strong>Back up:</strong> choose what to include and see the estimated size first.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-3.jpg"><img src="assets/screenshot-3.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Saved backups list with verified and encrypted labels and buttons to download, restore or delete"></a><figcaption><strong>Saved backups:</strong> download, restore or delete, with verified and encrypted backups marked.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-4.jpg"><img src="assets/screenshot-4.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Restore tab showing the details of the chosen backup and which parts will be replaced"></a><figcaption><strong>Restore:</strong> check the backup's details and what it replaces.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-6.jpg"><img src="assets/screenshot-6.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Restore report with the number of files restored, changed links and plugin compatibility results"></a><figcaption><strong>After a restore:</strong> a detailed report, and the option to undo it.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-7.jpg"><img src="assets/screenshot-7.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Migration tab with export, import and a transfer key for moving directly between two sites"></a><figcaption><strong>Migration:</strong> move with a file, or directly between two sites.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-8.jpg"><img src="assets/screenshot-8.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Cloud storage settings with a provider, bucket and access key filled with example values"></a><figcaption><strong>Cloud storage:</strong> connect your own S3-compatible, SFTP or Dropbox account.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-9.jpg"><img src="assets/screenshot-9.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Scheduled backup settings with the next run in site time and local time, rotation and notifications"></a><figcaption><strong>Scheduled backups:</strong> frequency, rotation and notifications.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-10.jpg"><img src="assets/screenshot-10.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="System tab with protection details such as the last verified backup, storage and encryption"></a><figcaption><strong>System:</strong> see how the site is protected and whether the server is ready.</figcaption></figure>
+      <figure class="shot"><a href="assets/screenshot-11.jpg"><img src="assets/screenshot-11.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Back up tab on a multisite network with one site chosen and converted to a standalone site"></a><figcaption><strong>Multisite:</strong> back up the whole network, or turn one site into a standalone site.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -324,10 +331,10 @@ wp slice-backup delete backup.zip</code></pre>
 <section class="section section-tint" id="requirements">
   <div class="wrap">
     <h2>Requirements and compatibility</h2>
-    <p class="section-lead">What the current release (2.2.0) needs, as listed on WordPress.org.</p>
+    <p class="section-lead">What the current release (2.4.0) needs, as listed on WordPress.org.</p>
     <ul class="reqs">
       <li>WordPress 6.2 or higher, tested up to 7.2</li>
-      <li>PHP 7.4 or higher</li>
+      <li>PHP 8.2 or higher (version 2.2.0 is the last one for PHP 7.4 to 8.1)</li>
       <li>Single sites and Multisite networks</li>
       <li>Administrators only (Super Administrators on Multisite)</li>
       <li>GPL v2 or later, with no license key or paid add-ons</li>
@@ -342,7 +349,7 @@ wp slice-backup delete backup.zip</code></pre>
     <h2>Common questions</h2>
     <div class="faq-preview">
       <details class="faq"><summary>Do I need to pay for anything?</summary><p class="faq-a">No. Slice Backup is free and open source, and every feature is built in. Cloud storage is billed separately by your storage provider under your own account.</p></details>
-      <details class="faq"><summary>Where are my backups stored?</summary><p class="faq-a">On your server in a randomly named folder inside <code>wp-content/uploads/slice-backup-temp/</code>, plus a copy in your own cloud storage if you configure it. Nothing is sent to the plugin authors.</p></details>
+      <details class="faq"><summary>Where are my backups stored?</summary><p class="faq-a">On your server in a randomly named folder inside <code>wp-content/uploads/slice-backup-temp/</code> (or a folder you choose outside the website), plus a copy in your own cloud storage if you configure it. Nothing is sent to the plugin authors.</p></details>
       <details class="faq"><summary>What happens if I lose the encryption passphrase?</summary><p class="faq-a">An encrypted backup cannot be opened without its passphrase, and Slice Backup cannot recover a lost one. Keep it somewhere safe.</p></details>
       <details class="faq"><summary>Can I undo a restore?</summary><p class="faq-a">Yes. A restore keeps a safety copy of the replaced database, plugins and themes for 7 days, and you can roll back from the Restore tab. <a href="faq.html">Details in the FAQ</a>.</p></details>
     </div>
@@ -358,7 +365,7 @@ wp slice-backup delete backup.zip</code></pre>
       <li><span>In your dashboard go to <strong>Plugins &rarr; Add New</strong>, search for <strong>Slice Backup</strong> and click <strong>Install Now</strong> &mdash; or get it from the <a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org plugin directory<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
       <li><span>Activate it (network-activate on Multisite), then open <strong>Tools &gt; Slice Backup</strong>. On Multisite that's <strong>Network Admin &gt; Slice Backup</strong>.</span></li>
       <li><span>Create a backup, then restore the bundle on a fresh WordPress install with a different URL to migrate &mdash; or set up cloud storage and a schedule under <strong>Settings</strong> first.</span></li>
-      <li><span>Hit a bug, memory spike or failed restore? Check the <a href="faq.html">FAQ</a> and <a href="docs.html">docs</a>, then ask in the <a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org support forum<span class="sr-only"> (opens in a new tab)</span></a> (or <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">GitHub Issues<span class="sr-only"> (opens in a new tab)</span></a>) with your PHP version and host.</span></li>
+      <li><span>Hit a bug, memory spike or failed restore? Check <a href="docs.html#troubleshooting">Troubleshooting</a> and the <a href="faq.html">FAQ</a>, then ask in the <a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org support forum<span class="sr-only"> (opens in a new tab)</span></a> (or <a href="https://github.com/gj437264-hash/slice-backup/issues" target="_blank" rel="noopener noreferrer">GitHub Issues<span class="sr-only"> (opens in a new tab)</span></a>) with your PHP version and host.</span></li>
     </ol>
     <div class="notice" role="note"><strong>Good practice:</strong> keep a separate backup of any site before you migrate or restore, and try a new setup on staging first. If a restore does go wrong, the safety copy lets you undo it from the Restore tab.</div>
     <div class="cta-band">

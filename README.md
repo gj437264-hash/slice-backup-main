@@ -1,15 +1,15 @@
 # Slice Backup – Backup, Restore & Migration
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759B?logo=wordpress&logoColor=white)](https://wordpress.org/)
-[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/License-GPLv2%2B-blue)](https://www.gnu.org/licenses/gpl-2.0.html)
 
 **Contributors:** gj437264  
 **Tags:** backup, migration, restore, cloud backup, encryption  
 **Requires at least:** 6.2  
 **Tested up to:** 7.2  
-**Requires PHP:** 7.4  
-**Stable tag:** 2.2.0
+**Requires PHP:** 8.2  
+**Stable tag:** 2.4.0
 **License:** GPLv2 or later
 
 Back up, move and restore WordPress sites in resumable steps, encrypted, scheduled, to your own cloud storage or another server.
@@ -591,6 +591,29 @@ slice_backup_after_restore
 ---
 
 ## Changelog
+
+### 2.4.0
+- Fixed: a damaged backup is now found while it is unpacked and stops the restore; before, it could be restored and reported as successful.
+- Fixed: rows or values lost from tables with unusual keys or BIT, FLOAT, invisible or generated columns, from rows with large binary values, and special characters on latin1 sites. Rows are now counted, and a backup with missing rows is marked "Verified (partial)".
+- Fixed: a recovery point is now really made before a WordPress core update.
+- Fixed: foreign keys survive a restore and an undo; undo works when a table has been removed since; look-alike option names can no longer replace this site's settings.
+- Fixed: automatic clean-up only deletes this site's own scheduled backups and never the last good copy; interrupted SFTP and Dropbox uploads are finished or repeated correctly; SFTP folders starting with "/" are used as typed.
+- The Home tab reports honestly whether a copy is in the cloud and whether the web server exposes backups. New `SLICE_BACKUP_DIR` setting to keep backups outside the website.
+- Many smaller fixes: crash safety of the switch-over, more forms of the old address, stricter restore checks, cloud limits, schedule across summer time, shared time limit for recovery points, deactivation and uninstall, redirects.
+- Fixed: a repeated "Undo this restore" could delete plugin or theme folders, and site-to-site transfer failed with plain permalinks.
+- Security fixes for restores: translation files and database statements from a backup are checked strictly, serialized data inside JSON survives an address change, scheduled backups stay queued after a restore, and phpseclib is updated to 3.0.60.
+- Security hardening for the webhook address, SFTP confirmation, S3-compatible endpoints and encrypted backups.
+- Fixed: backups no longer include the safety copy kept from an earlier restore.
+- A more detailed restore report; advanced options start closed.
+- New Home tab, step-by-step guides, a getting-started checklist and a Help tab.
+- Clearer confirmations before a restore or overwrite, and a better layout on phones.
+- Fixed: the redirect tester no longer reports a correct redirect with non-Latin letters as wrong.
+- New Migration tab for export, import and site-to-site transfer.
+- Scheduled backups show the next and last run in site time and your own time.
+- PHP 8.2 or newer is now required. S3 listing and retries are time limited. Added a security contact.
+
+### 2.3.0
+- Security release: restoring a backup you did not make yourself is safer.
 
 ### 2.2.0
 Restores on hosts that manage WordPress for you.

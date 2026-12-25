@@ -9,13 +9,13 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0S4RPLMDXV');</script>
   <!-- End Google tag -->
   <title>Slice Backup Changelog – Version History</title>
-  <meta name="description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.2.0.">
+  <meta name="description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.4.0.">
   <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/changelog.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:site_name" content="Slice Backup">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Slice Backup Changelog – Version History">
-  <meta property="og:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.2.0.">
+  <meta property="og:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.4.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/changelog.html">
   <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Slice Backup Changelog – Version History">
-  <meta name="twitter:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.2.0.">
+  <meta name="twitter:description" content="Version history for Slice Backup, the open-source WordPress backup, restore and migration plugin. Current release: 2.4.0.">
   <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
   <meta name="theme-color" content="#2f5bea">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -89,7 +89,58 @@
 <div class="wrap section" style="max-width:820px;">
 
   <div class="changelog-entry">
-    <h2>2.2.0 <span class="ver-date">Current release &middot; on WordPress.org</span></h2>
+    <h2>2.4.0 <span class="ver-date">Current release &middot; on WordPress.org</span></h2>
+    <p>Security and data-safety release with a new Home tab and Migration tab. Also contains everything in 2.3.0. <strong>Needs PHP 8.2 or newer.</strong></p>
+    <h3>New</h3>
+    <ul>
+      <li><a href="docs.html#home-tab">Home tab</a>, shown first: backup status, the next scheduled run, storage used, the main actions, step-by-step guides and a getting-started checklist.</li>
+      <li><a href="docs.html#migration">Migration tab</a> with export, import and site-to-site transfer in one place.</li>
+      <li>The restore report shows each part's result, the address change, what to check next and the step-by-step log.</li>
+      <li>Confirmations before a restore or an overwrite name the site, the backup and the parts replaced, and say what can be undone.</li>
+      <li>Scheduled backups show the next and last run in the site's time zone and your own.</li>
+      <li><code>SLICE_BACKUP_DIR</code> in <code>wp-config.php</code> keeps backups in a folder outside the website.</li>
+      <li>A Help tab with best practices, and a better layout on phones.</li>
+    </ul>
+    <h3>Data safety</h3>
+    <ul>
+      <li>Every file is compared with the size and checksum stored in the backup while it is unpacked. Before, a damaged file could be restored and reported as successful.</li>
+      <li>Fixed: rows left out or values changed in tables with unusual keys or BIT, FLOAT, invisible or generated columns, very large binary rows, and special characters on sites whose database connection is not UTF-8. WordPress's own tables were not affected by the key problem. Make a new backup if your site uses such tables or such a connection.</li>
+      <li>The rows of each table are counted (up to 500,000). A backup with rows that could not be read is marked "Verified (partial)".</li>
+      <li>Fixed: with recovery points turned on, none was made before a WordPress core update.</li>
+      <li>Foreign keys and CHECK constraints are restored, and undo works when a table has been removed since.</li>
+      <li>Automatic clean-up only deletes this site's own scheduled backups and never the last good copy.</li>
+      <li>Fixed: restoring a database stopped scheduled backups until the schedule was saved again.</li>
+      <li>Backups no longer include the safety copy kept from an earlier restore.</li>
+    </ul>
+    <h3>Security</h3>
+    <ul>
+      <li>Translation files and database statements in a backup are accepted only in the exact form Slice Backup expects, and a crafted backup cannot replace this site's own settings.</li>
+      <li>The saved webhook address is no longer sent to the Settings page.</li>
+      <li>SFTP: the first "Test connection" to a new server only shows its fingerprint. Nothing is sent before you have seen it.</li>
+      <li>S3-compatible storage on plain http or a private network needs a tick box, and cloud metadata addresses are never accepted.</li>
+      <li>An encrypted backup made by this site can no longer be swapped for a plain file of the same name.</li>
+      <li>phpseclib updated from 3.0.58 to 3.0.60, which fixes published security advisories.</li>
+    </ul>
+    <h3>Other fixes</h3>
+    <ul>
+      <li>Site-to-site transfer to a site with plain permalinks was refused as an invalid signature. Update the receiving site.</li>
+      <li>"Undo this restore", started twice, could delete plugin or theme folders.</li>
+      <li>Redirects: "Test these redirects" no longer reports a correct redirect as "somewhere else" when the address has non-Latin letters.</li>
+      <li>Interrupted SFTP and Dropbox uploads are finished or repeated correctly.</li>
+    </ul>
+    <p>The complete list is in <a href="https://plugins.svn.wordpress.org/slice-backup/trunk/changelog.txt" target="_blank" rel="noopener noreferrer">changelog.txt<span class="sr-only"> (opens in a new tab)</span></a>, included with the plugin.</p>
+  </div>
+  <div class="changelog-entry">
+    <h2>2.3.0 <span class="ver-date">Not released separately &middot; part of 2.4.0</span></h2>
+    <p>Restoring a backup you did not make yourself is safer.</p>
+    <ul>
+      <li>A backup can no longer bring its own copy of the plugin's storage folder, PHP code hidden in media or translation folders, or server settings that run code.</li>
+      <li>The values of every database statement are checked as well, so a sub-query that reads another table is skipped and reported.</li>
+      <li>Recovery points before updates are no longer made unencrypted when backups should be encrypted but the passphrase cannot be read.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h2>2.2.0</h2>
     <p>Restores on hosts that manage WordPress for you.</p>
     <ul>
       <li>Before a restore starts, Slice Backup checks which folders it is allowed to write (media library, plugins, themes, must-use plugins, translations, the WordPress folder and WordPress core). A part whose folder the host locks is left out up front, with the reason, instead of failing file by file halfway through. If nothing is left to restore, the restore does not start and says why. The check only reads and can only take parts out of a restore.</li>

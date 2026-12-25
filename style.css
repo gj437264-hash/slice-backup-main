@@ -1395,6 +1395,7 @@ details.faq .faq-a { color: var(--ink-muted); padding: 0 0 1.15rem; margin: 0; }
 
 /* Screenshot lightbox */
 .shot a { cursor: zoom-in; }
+.docs-content .shot { margin: 0 0 1.4rem; }
 .lightbox {
   border: 0; padding: 0; background: transparent; color: #fff;
   max-width: min(96vw, 1400px); max-height: 96vh; width: 100%; margin: auto; overflow: visible;
@@ -1738,3 +1739,10 @@ details.faq .faq-a { color: var(--ink-muted); padding: 0 0 1.15rem; margin: 0; }
 }
 .post-verified::before { content: "\2713\00a0"; font-weight: 800; color: var(--brand-primary); }
 @media (prefers-reduced-motion: reduce) { .read-progress { transition: none; } }
+
+/* Docs layout on small screens. Must stay after the base .docs-layout and .docs-toc rules, which would override it. */
+@media (max-width: 900px) {
+  .docs-layout { grid-template-columns: minmax(0, 1fr); }
+  .docs-toc { position: static; }
+  .docs-toc nav { flex-direction: row; flex-wrap: wrap; }
+}

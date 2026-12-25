@@ -9,13 +9,13 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0S4RPLMDXV');</script>
   <!-- End Google tag -->
   <title>Slice Backup Docs – Backup, Restore, Migration &amp; WP-CLI</title>
-  <meta name="description" content="Slice Backup documentation: install, create backups, restore and migrate, roll back, set up S3/SFTP/Dropbox storage, schedule, encrypt, WP-CLI, REST API and hooks.">
+  <meta name="description" content="Slice Backup documentation: create backups, restore, migrate and undo, set up cloud storage, schedules and encryption, fix problems, and use WP-CLI and REST.">
   <link rel="canonical" href="https://gj437264-hash.github.io/slice-backup-main/docs.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:site_name" content="Slice Backup">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Slice Backup Docs – Backup, Restore, Migration &amp; WP-CLI">
-  <meta property="og:description" content="Slice Backup documentation: install, create backups, restore and migrate, roll back, set up S3/SFTP/Dropbox storage, schedule, encrypt, WP-CLI, REST API and hooks.">
+  <meta property="og:description" content="Slice Backup documentation: create backups, restore, migrate and undo, set up cloud storage, schedules and encryption, fix problems, and use WP-CLI and REST.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gj437264-hash.github.io/slice-backup-main/docs.html">
   <meta property="og:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Slice Backup logo and diagram of a WordPress site being backed up to cloud storage or another server">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Slice Backup Docs – Backup, Restore, Migration &amp; WP-CLI">
-  <meta name="twitter:description" content="Slice Backup documentation: install, create backups, restore and migrate, roll back, set up S3/SFTP/Dropbox storage, schedule, encrypt, WP-CLI, REST API and hooks.">
+  <meta name="twitter:description" content="Slice Backup documentation: create backups, restore, migrate and undo, set up cloud storage, schedules and encryption, fix problems, and use WP-CLI and REST.">
   <meta name="twitter:image" content="https://gj437264-hash.github.io/slice-backup-main/assets/og-image.png">
   <meta name="theme-color" content="#2f5bea">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -86,19 +86,21 @@
 <div class="wrap page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / <span aria-current="page">Documentation</span></nav>
   <h1>Everything about running Slice Backup</h1>
-  <p>Installation, the admin screens, WP-CLI commands, the REST API, developer hooks and the security model &mdash; all in one place. This reflects <strong>version 2.2.0</strong>, the release available on <a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  <p>Installation, the admin screens, WP-CLI commands, the REST API, developer hooks and the security model &mdash; all in one place. This reflects <strong>version 2.4.0</strong>, the release available on <a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 </div>
 
 <div class="wrap docs-layout">
   <aside class="docs-toc">
     <nav aria-label="Documentation sections">
       <a href="#getting-started">Getting started</a>
+      <a href="#home-tab">Home tab &amp; guides</a>
       <a href="#backups">Creating a backup</a>
       <a href="#views">Basic &amp; Advanced views</a>
       <a href="#verification">Verification &amp; health</a>
       <a href="#recovery-points">Recovery points before updates</a>
       <a href="#address-check">Address check &amp; redirects</a>
-      <a href="#restoring">Restoring &amp; migrating</a>
+      <a href="#restoring">Restoring a backup</a>
+      <a href="#migration">Migration tab</a>
       <a href="#rollback">Rollback &amp; safety copy</a>
       <a href="#link-import">Import from a share link</a>
       <a href="#multisite">Multisite</a>
@@ -113,6 +115,7 @@
       <a href="#rest-api">REST API</a>
       <a href="#hooks">Hooks &amp; filters</a>
       <a href="#security">Security</a>
+      <a href="#troubleshooting">Troubleshooting</a>
       <a href="#uninstall">Uninstalling</a>
     </nav>
   </aside>
@@ -121,13 +124,14 @@
 
 <section id="getting-started">
   <h2>Getting started</h2>
-  <p>Slice Backup requires <strong>WordPress 6.2+</strong> (tested up to 7.2) and <strong>PHP 7.4+</strong>. It is a single plugin with no required add-ons.</p>
+  <p>Slice Backup requires <strong>WordPress 6.2+</strong> (tested up to 7.2) and <strong>PHP 8.2+</strong>. It is a single plugin with no required add-ons.</p>
   <h3>Install</h3>
   <ol>
-    <li>In your dashboard go to <strong>Plugins &rarr; Add New</strong>, search for <strong>Slice Backup</strong>, then click <strong>Install Now</strong>. You can also get it from the <a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org plugin directory<span class="sr-only"> (opens in a new tab)</span></a>. Requires WordPress 6.2+ and PHP 7.4+.</li>
+    <li>In your dashboard go to <strong>Plugins &rarr; Add New</strong>, search for <strong>Slice Backup</strong>, then click <strong>Install Now</strong>. You can also get it from the <a href="https://wordpress.org/plugins/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org plugin directory<span class="sr-only"> (opens in a new tab)</span></a>. Requires WordPress 6.2+ and PHP 8.2+.</li>
     <li>Activate it. On Multisite, <strong>network-activate</strong> it instead.</li>
     <li>Open <strong>Tools &gt; Slice Backup</strong> (on Multisite: <strong>Network Admin &gt; Slice Backup</strong>).</li>
   </ol>
+  <div class="callout callout-warn"><strong>PHP 7.4 to 8.1.</strong> Since 2.4.0 the plugin needs PHP 8.2. On older PHP, WordPress keeps version 2.2.0, which does not have the later security fixes. Ask your host for PHP 8.3 or newer: PHP 8.2 stops getting security updates at the end of 2026.</div>
   <div class="callout callout-info"><strong>Who can use it.</strong> Only administrators can open Slice Backup. On Multisite, only Super Administrators can &mdash; every action is also capability-checked and nonce-verified on the backend, so hiding the menu is not the only line of defense.</div>
   <h3>Moving a whole site</h3>
   <ol>
@@ -136,19 +140,32 @@
     <li>Upload the backup bundle, or select it from configured cloud storage, pull it from the source site, or paste a share link.</li>
     <li>Restore it, replacing the old URL with the new one.</li>
   </ol>
+  <p>The <a href="#migration">Migration tab</a> has all of these ways to move a site in one place.</p>
+</section>
+
+<section id="home-tab">
+  <h2>Home tab &amp; guides <span class="pill">New in 2.4.0</span></h2>
+  <p>Slice Backup opens on the <strong>Home</strong> tab. It shows whether the site is protected, the last backup, the next scheduled run and the space used by backups, with three main actions: <strong>Migrate / Export</strong>, <strong>Import / Restore</strong> and <strong>Back up now</strong>.</p>
+  <figure class="shot"><a href="assets/screenshot-1.jpg"><img src="assets/screenshot-1.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Home tab of Slice Backup with the backup status, three main actions and a getting-started checklist"></a><figcaption><strong>Home:</strong> backup status, the main actions and a getting-started checklist.</figcaption></figure>
+  <ul>
+    <li><strong>What do you want to do?</strong> starts a step-by-step guide: move to a new host, copy to staging, schedule backups or restore the site. Each guide checks the server first and says what to do next.</li>
+    <li><strong>Getting started</strong> is a short checklist. You can dismiss it.</li>
+    <li>Home warns you when backups are only on this server, and when the web server would hand out a backup to anyone who has its address.</li>
+    <li>The <strong>Help</strong> tab has best practices and short help topics.</li>
+  </ul>
 </section>
 
 <section id="views">
   <h2>Basic and Advanced views <span class="pill">Since 1.2.0</span></h2>
   <p>The Back up and Restore tabs open in a simple <strong>Basic</strong> view: three backup types (everything, content and settings only, files only), restore from an upload or a saved backup, and a clear progress indicator. Everything else is under <strong>Advanced options</strong> on each tab: encryption, cloud storage, sending to another site, choosing exactly which parts to include, restoring from cloud storage, a link or another site, and editing the site addresses.</p>
-  <p>Both views run the same engine with the same request, so a backup made in Basic is as complete and restorable as one made in Advanced. Options saved under Settings (for example encrypting by default, copying to cloud storage or a schedule) still apply in Basic, which lists them before you start. Your choice of view is remembered in your browser only. A Getting started panel and a contextual Help tab explain each screen.</p>
+  <p>Both views run the same engine with the same request, so a backup made in Basic is as complete and restorable as one made in Advanced. Options saved under Settings (for example encrypting by default, copying to cloud storage or a schedule) still apply in Basic, which lists them before you start. Advanced options start closed each time you open the page.</p>
 </section>
 <section id="verification">
   <h2>Verification &amp; health summary <span class="pill">Since 1.2.0</span></h2>
   <p>After a backup is created, Slice Backup reads it back and checks that the archive is complete: its structure, every file against its stored checksum, the end of the database file, the encrypted data (decrypted in memory only) and the size of the copy in cloud storage. A backup is marked:</p>
   <ul>
     <li><strong>Verified</strong> &mdash; every check passed.</li>
-    <li><strong>Verified (partial)</strong> &mdash; something could not be checked, for example very large files or a cloud copy that could not be confirmed.</li>
+    <li><strong>Verified (partial)</strong> &mdash; something could not be checked, for example very large files, a cloud copy that could not be confirmed, or a database table with rows that could not be read (the table is named).</li>
     <li><strong>Verification failed</strong> &mdash; the backup is kept, not deleted, and the newest verified backup is never removed by rotation.</li>
   </ul>
   <p>Verification shows that the file is intact; it does not test a restore on this server. It can be turned off under Settings &rarr; General (<code>--no-verify</code> skips it for one WP-CLI export), and a stored bundle can be checked at any time:</p>
@@ -160,7 +177,7 @@
   <p>Under <strong>Settings &rarr; Before updates</strong> (off by default), Slice Backup saves a small recovery point just before WordPress updates a plugin, a theme or core, including bulk and automatic updates. It contains the database plus only the plugin or theme folder about to be replaced (core updates save the database only).</p>
   <ul>
     <li>To roll one item back, restore the recovery point from the Restore tab and select the database and the plugin or theme.</li>
-    <li>It is made inside the update request, so a folder over 100&nbsp;MB is skipped, the database is left out above 150&nbsp;MB (the files are still saved), and it takes at most about 25 seconds.</li>
+    <li>It is made inside the update request, so a folder over 100&nbsp;MB is skipped, the database is left out above 150&nbsp;MB (the files are still saved), and it takes at most about 25 seconds for all updates you start together.</li>
     <li>It never stops an update and does not replace full or scheduled backups. The newest 10 recovery points are kept by default; other backups are never deleted by this.</li>
   </ul>
 </section>
@@ -201,10 +218,10 @@
 </section>
 
 <section id="restoring">
-  <h2>Restoring &amp; migrating</h2>
+  <h2>Restoring a backup</h2>
   <p>Upload a bundle (in chunked, resumable pieces, so size isn't limited by your browser or PHP's upload limits), pick it from cloud storage, pull it from another site, or paste a share link &mdash; then choose which components to restore.</p>
   <h3>Domain replacement</h3>
-  <p>Slice Backup replaces the old URL with the new one across text columns in the database <strong>without calling <code>unserialize()</code></strong>. A tokenizer recalculates serialized string lengths (including multi-byte UTF-8 and emoji) so serialized PHP arrays and objects stay valid, and it handles both JSON-escaped and plain, <code>http://</code> and <code>https://</code> URLs. This avoids the PHP object-injection risk (CWE-502) that comes with unserializing untrusted data.</p>
+  <p>Slice Backup replaces the old URL with the new one across text columns in the database <strong>without calling <code>unserialize()</code></strong>. A tokenizer recalculates serialized string lengths (including multi-byte UTF-8 and emoji) so serialized PHP arrays and objects stay valid, and it handles <code>http://</code>, <code>https://</code> and scheme-less (<code>//</code>) URLs, JSON-escaped ones and addresses written inside other addresses. This avoids the PHP object-injection risk (CWE-502) that comes with unserializing untrusted data.</p>
   <h3>Table prefix differences</h3>
   <p>If the backup's table prefix differs from the destination's (for example restoring a multisite subsite as a standalone install), the prefix is rewritten automatically during restore.</p>
   <h3>PHP compatibility protection</h3>
@@ -215,7 +232,7 @@
     <li>Everything that was changed is listed in the restore report.</li>
   </ul>
   <p>This lets a restore to a server with a different PHP version leave you with a working, browsable site instead of a fatal error.</p>
-  <h3>Restore preflight on managed hosts <span class="pill">New in 2.2.0</span></h3>
+  <h3>Restore preflight on managed hosts <span class="pill">Since 2.2.0</span></h3>
   <p>Before a restore starts, Slice Backup checks which folders it is allowed to write: the media library, plugins, themes, must-use plugins, translations, the WordPress folder (server config files) and WordPress core. A part whose folder the host does not let the site change is left out up front, with the reason, instead of failing file by file halfway through, and the rest of the restore carries on.</p>
   <ul>
     <li>The Restore screen greys out a locked part and shows why (for example "Your host does not let this site change wp-content/themes.").</li>
@@ -223,11 +240,34 @@
     <li>The report lists each server config file or must-use plugin file that could not be written, and a part that was left out appears under "Not restored" with the steps to upload it by hand from the backup.</li>
     <li>If nothing is left to restore, the restore does not start and says why. The check only reads and can only take parts out of a restore, never add one.</li>
   </ul>
-  <h3>Damaged backups <span class="pill">Changed in 2.2.0</span></h3>
-  <p>If a backup failed its verification check, no longer matches its checksum, or its database cannot be imported completely (a table WordPress needs could not be built or filled, or the database file is cut off), the restore stops <strong>before anything on the live site is changed</strong> and says why. To restore such a backup anyway, tick <strong>Restore even if the backup looks damaged</strong> under Advanced options (<code>--allow-damaged</code> in WP-CLI). A restore started by another site never does.</p>
+  <h3>Damaged backups <span class="pill">Changed in 2.4.0</span></h3>
+  <p>While a backup is unpacked, every file is compared with the size and checksum stored in it. If a file does not match, the backup failed its verification check, or its database cannot be imported completely (a table WordPress needs could not be built or filled, or the database file is cut off), the restore stops <strong>before anything on the live site is changed</strong> and says why. To restore such a backup anyway, tick <strong>Restore even if the backup looks damaged</strong> under Advanced options (<code>--allow-damaged</code> in WP-CLI). A restore started by another site never does.</p>
   <h3>What a restore will not copy</h3>
   <p>Every statement of a bundle's database file is checked before it runs; a statement that touches anything beyond its own staging table is skipped and reported. Restoring media or translations does not copy PHP files, <code>.user.ini</code> or <code>php.ini</code> from a bundle, and a <code>.htaccess</code> or <code>web.config</code> is copied only when it protects a folder; each file left out is listed in the report. A bundle is refused before anything is written if its declared sizes do not fit the free disk space or it holds more than 2 million entries. A bundle never changes this site's own Slice Backup settings, cloud destination, schedule, webhook, transfer key or redirect rules.</p>
   <div class="callout callout-info"><strong>You'll likely be logged out.</strong> A database restore replaces users and session data, so existing sessions usually become invalid. Log back in with an account from the restored site once the job finishes &mdash; the restore itself keeps running in the background regardless.</div>
+</section>
+
+<section id="migration">
+  <h2>Migration tab <span class="pill">New in 2.4.0</span></h2>
+  <p>The Migration tab holds every way to move a site. All of them use the same backup and restore as the other tabs.</p>
+  <figure class="shot"><a href="assets/screenshot-7.jpg"><img src="assets/screenshot-7.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Migration tab with export, import and a transfer key for moving directly between two sites"></a><figcaption><strong>Migration:</strong> move with a file, or directly between two sites.</figcaption></figure>
+  <h3>Move with a backup file</h3>
+  <p>This works everywhere, also when the two servers cannot reach each other.</p>
+  <ol>
+    <li>On the old site, choose <strong>Export this site</strong>, create the backup and download it.</li>
+    <li>On the new server, install WordPress and Slice Backup.</li>
+    <li>Choose <strong>Import a backup file</strong> and upload the file, or <strong>Import from a link</strong> if it is behind a public <a href="#link-import">share link</a>.</li>
+    <li>Check the backup's details, tick the confirmation and choose <strong>Restore now</strong>. The old address is replaced with the new one.</li>
+    <li>Log in with an account from the old site, then read the restore report.</li>
+  </ol>
+  <h3>Move directly between two sites</h3>
+  <p>Both sites need Slice Backup and https. The key always comes from the site that is being connected to:</p>
+  <ul>
+    <li><strong>Send this site to another site:</strong> create the transfer key on the other site, paste it here, choose <strong>Check key</strong>, and decide whether the backup is restored there straight away.</li>
+    <li><strong>Fetch another site to this one:</strong> create the key on the other site and paste it here. The backup is saved on this site, and you restore it when you are ready.</li>
+  </ul>
+  <p>Before another site is overwritten, a confirmation names that site and the parts replaced there. Keys, limits and WP-CLI commands are described under <a href="#transfer">Site-to-site transfer</a>.</p>
+  <div class="callout callout-warn"><strong>Keep the key private.</strong> Anyone who has it can overwrite or copy the site that made it. Choose a short validity and revoke the key when the transfer is done.</div>
 </section>
 
 <section id="rollback">
@@ -236,8 +276,10 @@
   <ul>
     <li>If a step crashes partway (out of memory, a host time limit), it's detected and retried in smaller pieces instead of repeating indefinitely or leaving a half-applied restore.</li>
     <li>After a restore finishes, you can <strong>undo it</strong> from the Restore tab, or discard the safety copy once you're confident the restore is good.</li>
-    <li>Every restore produces a detailed, downloadable report of what happened and any follow-up action needed (for example, plugins that are incompatible with this PHP version).</li>
+    <li>Every restore produces a detailed, downloadable report: the result of each part, the address change, plugins that are incompatible with this PHP version, what to check next and a step-by-step log.</li>
   </ul>
+  <figure class="shot"><a href="assets/screenshot-6.jpg"><img src="assets/screenshot-6.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Restore report with the number of files restored, changed links and plugin compatibility results"></a><figcaption><strong>After a restore:</strong> a detailed report, and the option to undo it.</figcaption></figure>
+  <div class="callout callout-info"><strong>What undo covers.</strong> Undo puts back the database, plugins and themes for 7 days. Media, must-use plugins, translations, WordPress core and server config files are copied straight into place and cannot be undone, so make a full backup first if you may need them.</div>
   <p>From WP-CLI:</p>
   <pre><code>wp slice-backup rollback          <span class="c"># shows safety-copy status</span>
 wp slice-backup rollback undo     <span class="c"># puts the database, plugins and themes back</span>
@@ -267,6 +309,8 @@ wp slice-backup rollback discard  <span class="c"># deletes the safety copy</spa
   </ul>
   <pre><code><span class="c"># Export subsite #3 as a standalone bundle</span>
 wp slice-backup export --subsite=3 --standalone</code></pre>
+  <figure class="shot"><a href="assets/screenshot-11.jpg"><img src="assets/screenshot-11.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Back up tab on a multisite network with one site chosen and converted to a standalone site"></a><figcaption><strong>Multisite:</strong> back up the whole network, or turn one site into a standalone site.</figcaption></figure>
+  <div class="callout callout-warn" id="multisite-plugins"><strong>After moving one site out of a network, activate its plugins again.</strong> Plugins that were <em>network-activated</em> are not in the site's own list of active plugins, so they are inactive on the standalone site, and Slice Backup is usually one of them. Open the Plugins screen on the new site and activate Slice Backup and any other plugin the site needs. The restore report and "Undo this restore" are available again as soon as Slice Backup is active. A restore never changes which plugins are active by itself.</div>
 </section>
 
 <section id="cloud-storage">
@@ -274,10 +318,10 @@ wp slice-backup export --subsite=3 --standalone</code></pre>
   <p>Slice Backup works with storage you already have an account with &mdash; there's no proprietary Slice Backup cloud, license key, or storage resale. The settings screen links to each provider's signup, pricing and key-creation pages, and a <strong>Test Connection</strong> button writes, lists and then deletes a test file so you know access actually works before you rely on it. Large bundles upload in resumable, multi-part pieces.</p>
 
   <h3 id="cloud-s3">S3-compatible storage</h3>
-  <p>Amazon S3, Cloudflare R2, Google Cloud Storage (via HMAC keys), Wasabi, Backblaze B2, DigitalOcean Spaces, MinIO, and other S3-compatible endpoints. A small built-in SigV4 signer talks to the API directly, so no AWS SDK is bundled.</p>
+  <p>Amazon S3, Cloudflare R2, Google Cloud Storage (via HMAC keys), Wasabi, Backblaze B2, DigitalOcean Spaces, MinIO, and other S3-compatible endpoints. A small built-in SigV4 signer talks to the API directly, so no AWS SDK is bundled. Your own endpoint on plain http or on a private network is accepted only after you tick <strong>My storage server is on my own network, or uses plain http</strong>.</p>
 
   <h3 id="cloud-sftp">SFTP / SSH servers</h3>
-  <p>Password authentication, or private-key authentication with OpenSSH or PEM keys (including passphrase-protected keys). No password or key is sent to a server until its host key has been confirmed: click <strong>Test connection</strong>, check the fingerprint and save the settings. If the key ever changes, the connection is refused rather than silently trusted, which protects against man-in-the-middle attacks. An SFTP destination saved before 2.1.0 that never stored a fingerprint must be tested once and saved again. A saved password or key is never sent to a different server: if you change the destination, enter it again.</p>
+  <p>Password authentication, or private-key authentication with OpenSSH or PEM keys (including passphrase-protected keys). No password or key is sent to a server until its host key has been confirmed: the first <strong>Test connection</strong> to a new server only shows its fingerprint. Check it with your host, click <strong>Test connection</strong> again to log in, then save the settings. If the key ever changes, the connection is refused rather than silently trusted, which protects against man-in-the-middle attacks. An SFTP destination saved before 2.1.0 that never stored a fingerprint must be tested once and saved again. A saved password or key is never sent to a different server: if you change the destination, enter it again.</p>
 
   <h3 id="cloud-dropbox">Dropbox</h3>
   <p>Connects to your own Dropbox application using OAuth 2 with PKCE &mdash; no app secret is stored, only an encrypted refresh token. Files are written to that application's App folder, not your whole Dropbox. Setup steps are shown directly on the settings screen.</p>
@@ -290,9 +334,10 @@ wp slice-backup export --subsite=3 --standalone</code></pre>
     <li>Encrypt the backup and/or upload it to your configured cloud storage automatically.</li>
     <li>Delete the local copy once the cloud upload succeeds.</li>
     <li>Email you after every run, or only on failure.</li>
-    <li>POST a JSON summary to a webhook &mdash; Slack, Discord, Zapier, or anything that accepts a POST (sent with <code>wp_safe_remote_post()</code>, which blocks requests to internal/private addresses).</li>
+    <li>POST a JSON summary to a webhook &mdash; Slack, Discord, Zapier, or anything that accepts a POST (sent with <code>wp_safe_remote_post()</code>, which blocks requests to internal/private addresses). The saved address is treated as a secret and is not shown again.</li>
   </ul>
-  <p>Use <strong>Run scheduled backup now</strong> to test a schedule's settings without waiting for the timer.</p>
+  <p>Use <strong>Run scheduled backup now</strong> to test a schedule's settings without waiting for the timer. The next and last run are shown in the site's time zone and in your own.</p>
+  <figure class="shot"><a href="assets/screenshot-9.jpg"><img src="assets/screenshot-9.jpg" width="1200" height="844" loading="lazy" decoding="async" alt="Scheduled backup settings with the next run in site time and local time, rotation and notifications"></a><figcaption><strong>Scheduled backups:</strong> frequency, rotation and notifications.</figcaption></figure>
   <h3>Grandfather-Father-Son retention</h3>
   <p>Configure how many of the newest backups to keep for each of the last <strong>N days</strong>, <strong>N weeks</strong>, and <strong>N months</strong>; older ones are pruned automatically, locally and in cloud storage. Manual backups are never touched by this rule &mdash; only backups the schedule itself created.</p>
 </section>
@@ -302,13 +347,13 @@ wp slice-backup export --subsite=3 --standalone</code></pre>
   <p>Move a backup directly between two WordPress sites without downloading the archive to your computer.</p>
   <h3>Push (from the source site)</h3>
   <ol>
-    <li>On the <strong>receiving</strong> site, go to <strong>Settings &rarr; Site-to-site Transfer</strong> and create a transfer key, valid for 1 hour by default and up to 7 days. It stops working as soon as the other site has started the restore, and it is only accepted for sites on https.</li>
-    <li>On the <strong>source</strong> site, enable <strong>Send directly to another site</strong> and enter that key.</li>
+    <li>On the <strong>receiving</strong> site, open the <strong>Migration</strong> tab and create a transfer key, valid for 1 hour by default and up to 7 days. It stops working as soon as the other site has started the restore, and it is only accepted for sites on https.</li>
+    <li>On the <strong>source</strong> site, paste that key under <strong>Migration &rarr; Send this site to another site</strong>.</li>
     <li>Optionally, have it restore automatically on the destination once the transfer completes.</li>
   </ol>
   <h3>Pull (from the destination site)</h3>
   <ol>
-    <li>Go to <strong>Restore &rarr; From another site</strong>.</li>
+    <li>Go to <strong>Migration &rarr; Fetch another site to this one</strong>.</li>
     <li>Enter the source site's transfer key and start the transfer.</li>
   </ol>
   <p>Every request is authenticated with <strong>HMAC-SHA256</strong> computed over the HTTP method, route, body, a timestamp and a single-use nonce; old, replayed, modified or unsigned requests are rejected. Since 2.1.0 the receiving site signs every answer too, and the sending site checks it before using a chunk, size, file name or job state. Addresses that point at this server, a private network or an unusual port are refused, and the other site is contacted with WordPress's safe HTTP rules. Two local or intranet sites need <code>add_filter( 'slice_backup_peer_allow_insecure', '__return_true' );</code> and both must run 2.1 or later. Transfer keys can be revoked at any time.</p>
@@ -362,7 +407,7 @@ wp slice-backup export --push=slicebk1.eyJ1Ijoi... --push-restore</code></pre>
       <tr><td><code>/status</code></td><td>GET</td><td>Current job status/progress.</td></tr>
     </tbody>
   </table></div>
-  <p>The <code>/peer/*</code> routes power site-to-site transfer. They're HMAC-signed with a transfer key rather than Application Passwords, and aren't meant to be called directly &mdash; use the <strong>Push/Pull</strong> UI or <code>wp slice-backup push</code>/<code>pull</code>/<code>export --push</code> instead.</p>
+  <p>The <code>/peer/*</code> routes power site-to-site transfer. They're HMAC-signed with a transfer key rather than Application Passwords, and aren't meant to be called directly &mdash; use the <strong>Migration</strong> tab, <code>wp slice-backup pull</code> or <code>wp slice-backup export --push</code> instead.</p>
 </section>
 
 <section id="hooks">
@@ -405,6 +450,7 @@ add_action( 'slice_backup_after_restore', function () {
     <li>Bundles get long, random filenames.</li>
     <li>The temporary backup directory (<code>wp-content/uploads/slice-backup-temp/</code>) is blocked from direct web access on supported Apache and IIS configurations.</li>
     <li>The System tab tests whether bundles can be downloaded directly over the web, and gives you the rule to add for servers (like Nginx) it can't configure automatically.</li>
+    <li>To keep backups outside the website, create a folder that no website serves and PHP can write to, and add <code>define( 'SLICE_BACKUP_DIR', '/home/me/backups' );</code> to <code>wp-config.php</code>. Existing backups are moved there when the server can do it in one step; otherwise the System tab tells you which files to move.</li>
   </ul>
   <h3>Archive security</h3>
   <ul>
@@ -415,6 +461,37 @@ add_action( 'slice_backup_after_restore', function () {
   </ul>
   <h3>Does Slice Backup send data anywhere?</h3>
   <p>Only to destinations you explicitly configure: your own cloud storage, your SFTP server, your Dropbox app, another WordPress site you created a transfer key for, your notification email address, or your webhook URL. <strong>Slice Backup never sends backup data to its authors.</strong></p>
+</section>
+
+<section id="troubleshooting">
+  <h2>Troubleshooting</h2>
+  <p>Start with the <strong>System</strong> tab: anything that needs fixing is listed first, with what to do. <strong>Copy report</strong> gives you text you can send to your host or post in the support forum.</p>
+  <h3>A backup or restore stops with a time-out or memory error</h3>
+  <p>Lower <strong>Seconds per work step</strong> or <strong>Database rows read at a time</strong> under <strong>Settings &rarr; General</strong>, then try again. A job that was interrupted continues from its last saved position; from the command line, use <code>wp slice-backup resume</code>.</p>
+  <h3>"Another backup or restore is already running"</h3>
+  <p>Only one job runs at a time. Wait for it, or cancel it on the progress bar. If the page is gone, <code>wp slice-backup resume --cancel</code> ends it. Cancelling a restore before the switch-over leaves the database, plugins and themes as they were.</p>
+  <h3>"This backup is damaged"</h3>
+  <p>The file no longer matches the checksums stored in it, so the restore stopped before changing the live site. Download or upload the backup again, or use another one. An interrupted download is a common cause.</p>
+  <h3>"Wrong passphrase"</h3>
+  <p>Use the passphrase that was set when the backup was made; a later change does not apply to older backups. <code>wp slice-backup verify</code> with a wrong passphrase also ends with "Verification failed", which then says nothing about the file. A lost passphrase cannot be recovered.</p>
+  <h3>Logged out after a restore</h3>
+  <p>This is expected when the database is restored: the users come from the backup. Log in with an account from the site the backup was made on.</p>
+  <h3>Slice Backup is missing after a restore</h3>
+  <p>The restored database decides which plugins are active. Activate Slice Backup on the Plugins screen to see the report and undo the restore. This is usual after <a href="#multisite-plugins">moving one site out of a network</a>.</p>
+  <h3>A part of the restore is greyed out or "Not restored"</h3>
+  <p>The host does not let the site change that folder, which is common on managed WordPress hosting. The report says how to upload that part by hand from the backup.</p>
+  <h3>The transfer key is refused</h3>
+  <p>Check that the key was copied completely, has not expired and was not used for a restore already. Both sites need https, and their clocks may differ by at most 5 minutes. If the servers cannot reach each other, <a href="#migration">move with a backup file</a>.</p>
+  <h3>Cloud storage does not connect</h3>
+  <p>Use <strong>Test connection</strong>: it shows the provider's own error. The access key needs permission to list, read, write and delete in the bucket. For SFTP, the first test only shows the fingerprint; test again to log in. See <a href="#cloud-storage">Cloud storage</a>.</p>
+  <h3>Scheduled backups run late or not at all</h3>
+  <p>WP-Cron runs when people visit the site, and some hosts switch it off. Add a server cron job that calls <code>wp-cron.php</code> every 5 minutes. See <a href="#scheduling">Scheduling</a>.</p>
+  <h3>The System tab says backups are reachable from the web</h3>
+  <p>Your web server ignores the <code>.htaccess</code> protection, which is normal for Nginx. Ask your host to add the rule shown there, or <a href="#security">keep backups outside the website</a>.</p>
+  <h3>The update to 2.4.0 is not offered</h3>
+  <p>The site runs PHP 7.4 to 8.1, and 2.4.0 needs PHP 8.2. Ask your host for PHP 8.3 or newer, then update.</p>
+  <h3>Still stuck?</h3>
+  <p>Ask in the <a href="https://wordpress.org/support/plugin/slice-backup/" target="_blank" rel="noopener noreferrer">WordPress.org support forum<span class="sr-only"> (opens in a new tab)</span></a> with your PHP version, your host and the copied report. Remove anything private first. Please report security problems by email instead, as described in the plugin's readme.</p>
 </section>
 
 <section id="uninstall">
